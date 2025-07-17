@@ -1,0 +1,43 @@
+{
+    "home_screen": {
+        "Home": "Home",
+        "Default": "Default",
+        "Interactive": "Interactive",
+        "Settings": "Settings"
+    },
+    "settings": {
+        "Settings": "Settings",
+        "Back": "Back"
+    },
+    "default": {
+        "Default": "Default",
+        "More": "More",
+        "Back": "Back"
+    },
+    "default_details": {
+        "DefaultDetails": "DefaultDetails",
+        "Details": "Details"
+    },
+    "interactive": {
+        "Interactive": "Interactive"
+    },
+    "street_map": {
+        "StreetMap": "StreetMap",
+        "Back": "Back",
+        "Next": "Next"
+    },
+    "museum_info": {
+        "MuseumInfo": "MuseumInfo",
+        "Back": "Back",
+        "Next": "Next"
+    },
+    "questionnaire": {
+        "Questionnaire": "Questionnaire",
+        "Back": "Back",
+        "Next": "Next"
+    },
+    "indoor_map": {
+        "IndoorMap": "IndoorMap",
+        "Back": "Back"
+    }
+}

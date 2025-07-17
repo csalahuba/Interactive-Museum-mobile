@@ -1,0 +1,43 @@
+{
+    "home_screen": {
+        "Home": "Kezdőlap",
+        "Default": "Alap",
+        "Interactive": "Interaktív",
+        "Settings": "Beállítások"
+    },
+    "settings": {
+        "Settings": "Beállítások",
+        "Back": "Vissza"
+    },
+    "default": {
+        "Default": "Alap",
+        "More": "Tovább",
+        "Back": "Vissza"
+    },
+    "default_details": {
+        "DefaultDetails": "Részletek",
+        "Details": "Részletek"
+    },
+    "interactive": {
+        "Interactive": "Interaktív"
+    },
+    "street_map": {
+        "StreetMap": "Utcai térkép",
+        "Back": "Vissza",
+        "Next": "Előre"
+    },
+    "museum_info": {
+        "MuseumInfo": "Múzeum információ",
+        "Back": "Vissza",
+        "Next": "Előre"
+    },
+    "questionnaire": {
+        "Questionnaire": "Kérdőív",
+        "Back": "Vissza",
+        "Next": "Előre"
+    },
+    "indoor_map": {
+        "IndoorMap": "Belső térkép",
+        "Back": "Vissza"
+    }
+}

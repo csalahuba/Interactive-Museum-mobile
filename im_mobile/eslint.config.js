@@ -1,10 +1,32 @@
-// https://docs.expo.dev/guides/using-eslint/
-const { defineConfig } = require('eslint/config');
-const expoConfig = require('eslint-config-expo/flat');
+import js from '@eslint/js';
+import eslintPluginReact from 'eslint-plugin-react';
+import eslintPluginReactNative from 'eslint-plugin-react-native';
 
-module.exports = defineConfig([
-  expoConfig,
+export default [
+  js.configs.recommended,
   {
-    ignores: ['dist/*'],
+    files: ['**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      parser: '@typescript-eslint/parser',
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+    },
+    plugins: {
+      react: eslintPluginReact,
+      'react-native': eslintPluginReactNative,
+    },
+    rules: {
+      'react-native/no-unused-styles': 'warn',
+      'react-native/no-inline-styles': 'warn',
+      'react-native/no-color-literals': 'warn',
+      'react-native/no-raw-text': 'warn',
+      'react-native/split-platform-components': 'warn',
+      'react-native/no-single-element-style-arrays': 'warn',
+    },
   },
-]);
+];
