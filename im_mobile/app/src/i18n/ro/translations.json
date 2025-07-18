@@ -1,5 +1,5 @@
 {
-    "home_screen": {
+    "homeScreen": {
         "Home": "Pagină de start",
         "Default": "Bază",
         "Interactive": "Interactiv",
@@ -14,19 +14,19 @@
         "More": "Detalii",
         "Back": "Înapoi"
     },
-    "default_details": {
+    "defaultDetails": {
         "DefaultDetails": "Detalii",
         "Details": "Detalii"
     },
     "interactive": {
         "Interactive": "Interactiv"
     },
-    "street_map": {
+    "streetMap": {
         "StreetMap": "Hartă",
         "Back": "Înapoi",
         "Next": "Înainte"
     },
-    "museum_info": {
+    "museumInfo": {
         "MuseumInfo": "Informații despre muzeul",
         "Back": "Înapoi",
         "Next": "Înainte"
@@ -36,7 +36,7 @@
         "Back": "Înapoi",
         "Next": "Înainte"
     },
-    "indoor_map": {
+    "indoorMap": {
         "IndoorMap": "Hartă de interior",
         "Back": "Înapoi"
     }

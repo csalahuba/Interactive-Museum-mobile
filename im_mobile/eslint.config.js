@@ -21,12 +21,14 @@ export default [
       'react-native': eslintPluginReactNative,
     },
     rules: {
-      'react-native/no-unused-styles': 'warn',
-      'react-native/no-inline-styles': 'warn',
-      'react-native/no-color-literals': 'warn',
-      'react-native/no-raw-text': 'warn',
-      'react-native/split-platform-components': 'warn',
-      'react-native/no-single-element-style-arrays': 'warn',
+      'react-native/no-unused-styles': 'error',
+      'react-native/no-inline-styles': 'error',
+      'react-native/no-color-literals': 'error',
+      'react-native/no-raw-text': 'error',
+      'react-native/split-platform-components': 'error',
+      'react-native/no-single-element-style-arrays': 'error',
+      'react-native/no-empty-function': 'error',
+      'react-native/linebreak/style': 'error'
     },
   },
 ];

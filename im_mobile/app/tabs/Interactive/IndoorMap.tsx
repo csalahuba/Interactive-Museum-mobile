@@ -6,7 +6,7 @@ export default function IndoorMap() {
     const { t } = useTranslation();
     return (
         <View>
-            <Text>{t('indoor_map.IndoorMap')}</Text>
+            <Text>{t('indoorMap.IndoorMap')}</Text>
         </View>
     );
 }

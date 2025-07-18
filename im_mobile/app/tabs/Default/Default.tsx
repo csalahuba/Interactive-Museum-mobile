@@ -1,6 +1,6 @@
-import { useRouter } from "expo-router";
-import { useTranslation } from "react-i18next";
-import { Button, FlatList, Text, View } from "react-native";
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { Button, FlatList, Text, View } from 'react-native';
 
 const objects = [
   { id: '1', title: 'kard', detail: 'asdfghjkl' },
@@ -23,9 +23,7 @@ export default function Default() {
             <Button title={t('default.More')} onPress={() => router.push('/tabs/Default/DefaultDetails/DefaultDetails')}></Button>
           </View>
         )} />
-      <View>
-        <Button title={t('default.Back')} onPress={() => router.push('/')} />
-      </View>
+      <Button title={t('default.Back')} onPress={() => router.push('/')} />
     </View>
   );
 }

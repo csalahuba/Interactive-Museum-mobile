@@ -1,5 +1,5 @@
 {
-    "home_screen": {
+    "homeScreen": {
         "Home": "Home",
         "Default": "Default",
         "Interactive": "Interactive",
@@ -14,19 +14,19 @@
         "More": "More",
         "Back": "Back"
     },
-    "default_details": {
+    "defaultDetails": {
         "DefaultDetails": "DefaultDetails",
         "Details": "Details"
     },
     "interactive": {
         "Interactive": "Interactive"
     },
-    "street_map": {
+    "streetMap": {
         "StreetMap": "StreetMap",
         "Back": "Back",
         "Next": "Next"
     },
-    "museum_info": {
+    "museumInfo": {
         "MuseumInfo": "MuseumInfo",
         "Back": "Back",
         "Next": "Next"
@@ -36,7 +36,7 @@
         "Back": "Back",
         "Next": "Next"
     },
-    "indoor_map": {
+    "indoorMap": {
         "IndoorMap": "IndoorMap",
         "Back": "Back"
     }

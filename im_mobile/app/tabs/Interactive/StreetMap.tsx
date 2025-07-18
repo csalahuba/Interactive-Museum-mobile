@@ -7,9 +7,9 @@ export default function StreetMap() {
     const { t } = useTranslation();
     return (
         <View>
-            <Text>{t('street_map.StreetMap')}</Text>
-            <Button title={t('street_map.Back')} onPress={() => router.push('/')} />
-            <Button title={t('street_map.Next')} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} />
+            <Text>{t('streetMap.StreetMap')}</Text>
+            <Button title={t('streetMap.Back')} onPress={() => router.push('/')} />
+            <Button title={t('streetMap.Next')} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} />
         </View>
     );
 }

@@ -8,8 +8,8 @@ export default function MuseumInfo() {
     const { t } = useTranslation();
     return (
         <View>
-            <Text>{t('museum_info.MuseumInfo')}</Text>
-            <Button title={t('museum_info.Next')} onPress={() => router.push('/tabs/Interactive/Questionnaire')} />
+            <Text>{t('museumInfo.MuseumInfo')}</Text>
+            <Button title={t('museumInfo.Next')} onPress={() => router.push('/tabs/Interactive/Questionnaire')} />
         </View>
     );
 }
