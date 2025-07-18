@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import parser from '@typescript-eslint/parser';
 import eslintPluginReact from 'eslint-plugin-react';
 import eslintPluginReactNative from 'eslint-plugin-react-native';
 
@@ -9,11 +10,14 @@ export default [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      parser: '@typescript-eslint/parser',
+      parser: parser,
       parserOptions: {
         ecmaFeatures: {
           jsx: true,
         },
+      },
+      globals: {
+        console: 'readonly',
       },
     },
     plugins: {
@@ -27,8 +31,6 @@ export default [
       'react-native/no-raw-text': 'error',
       'react-native/split-platform-components': 'error',
       'react-native/no-single-element-style-arrays': 'error',
-      'react-native/no-empty-function': 'error',
-      'react-native/linebreak/style': 'error'
     },
   },
 ];
