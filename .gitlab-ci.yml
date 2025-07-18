@@ -5,6 +5,7 @@ lint:
   stage: lint
   image: node:18
   script:
+    - cd im_mobile
     - npm ci
     - npm run lint
   only:
