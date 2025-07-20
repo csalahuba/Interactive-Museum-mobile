@@ -31,6 +31,12 @@ export default [
       'react-native/no-raw-text': 'error',
       'react-native/split-platform-components': 'error',
       'react-native/no-single-element-style-arrays': 'error',
+      'semi': ['error', 'always'],
+      'no-unused-vars': ['error', {
+        vars: 'all',
+        args: 'after-used',
+        ignoreRestSiblings: false,
+      }],
     },
   },
 ];
