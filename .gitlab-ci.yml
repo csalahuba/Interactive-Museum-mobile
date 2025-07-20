@@ -6,7 +6,6 @@ lint:
   image: node:18
   script:
     - npm install -g expo-cli
-    - cd im_mobile
     - npm ci
     - npm run lint
   only:
