@@ -10,7 +10,7 @@ export const getMuseums = (museumId?: number, artifactId?: number, museumName?: 
         .catch((error => {
             console.error("Error in getMuseums: " + error);
             throw error;
-        }))
+        }));
 }
 
 

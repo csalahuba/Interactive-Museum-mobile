@@ -5,7 +5,7 @@ export type BeaconDto = {
     txPower?: number,
     powerFromOneMeter?: number,
     label: string
-}
+};
 
 type Beacons = {
     Id: number,
@@ -15,7 +15,7 @@ type Beacons = {
     TxPower?: number,
     PowerFromOneMeter?: number,
     Label: string
-}
+};
 
 export type ArtifactDtoIn = {
     Id: number,
@@ -27,7 +27,7 @@ export type ArtifactDtoIn = {
     Labels: Array<{ key: string, value: string }>,
     MuseumId: number,
     Beacon?: Beacons
-}
+};
 
 export type ArtifactDtoOut = {
     Id: number,
@@ -39,7 +39,7 @@ export type ArtifactDtoOut = {
     Labels: Array<{ key: string, value: string }>,
     MuseumId?: number,
     Beacon?: BeaconDto
-}
+};
 
 export type MuseumDto = {
     Id: number,
@@ -50,4 +50,4 @@ export type MuseumDto = {
     Longitude: number,
     Artifacts: Array<ArtifactDtoOut>,
     Beacons: Array<BeaconDto>
-}
+};
