@@ -6,7 +6,6 @@ import i18n from './src/i18n/Translation';
 export default function Settings() {
     const router = useRouter();
     const { t } = useTranslation();
-    const a = 5
     return (
         <View>
             <Text>{t('settings.Settings')}</Text>
