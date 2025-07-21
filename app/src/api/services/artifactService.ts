@@ -10,5 +10,5 @@ export const getArtifacts = (id?: number, museumName?: string, latitude?: number
             console.error("Error in getArtifacts: " + error);
             throw error;
         });
-}
+};
 

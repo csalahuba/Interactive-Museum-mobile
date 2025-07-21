@@ -11,7 +11,7 @@ export const getBeacons = (id?: string, minor?: number, major?: number, label?: 
             console.error("Error in GetBeacons: " + error);
             throw error;
         });
-}
+};
 
 export const addBeacons = (beacons: Array<BeaconDto>) => {
     return apiClient.post(ENDPOINTS.beacon, beacons)
@@ -20,7 +20,7 @@ export const addBeacons = (beacons: Array<BeaconDto>) => {
             console.error("Error in AddBeacons: " + error);
             throw error;
         });
-}
+};
 
 export const updateBeacons = (beacons: Array<BeaconDto>) => {
     return apiClient.put(ENDPOINTS.beacon, beacons)
@@ -29,7 +29,7 @@ export const updateBeacons = (beacons: Array<BeaconDto>) => {
             console.error("Error in UpdateBeacons: " + error);
             throw error;
         });
-}
+};
 
 export const deleteBeacons = (beacons: Array<BeaconDto>) => {
     return apiClient.delete(ENDPOINTS.beacon, { params: beacons })
@@ -38,4 +38,4 @@ export const deleteBeacons = (beacons: Array<BeaconDto>) => {
             console.error("Error in DeleteBeacons: " + error);
             throw error;
         });
-}
+};

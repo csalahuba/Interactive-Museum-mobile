@@ -11,6 +11,6 @@ export const getMuseums = (museumId?: number, artifactId?: number, museumName?: 
             console.error("Error in getMuseums: " + error);
             throw error;
         }));
-}
+};
 
 

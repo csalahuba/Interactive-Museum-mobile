@@ -7,7 +7,7 @@ const objects = [
   { id: '2', title: 'csontváz', detail: 'qwertyuiop' },
   { id: '3', title: 'váza', detail: 'zxcvbnm' },
   { id: '4', title: 'pergamen tekercs', detail: 'mnbvcxz' },
-]
+];
 
 export default function Default() {
   const router = useRouter();
