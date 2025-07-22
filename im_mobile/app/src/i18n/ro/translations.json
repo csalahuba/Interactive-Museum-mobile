@@ -1,0 +1,43 @@
+{
+    "homeScreen": {
+        "Home": "Pagină de start",
+        "Default": "Bază",
+        "Interactive": "Interactiv",
+        "Settings": "Setări"
+    },
+    "settings": {
+        "Settings": "Setări",
+        "Back": "Înapoi"
+    },
+    "default": {
+        "Default": "Bază",
+        "More": "Detalii",
+        "Back": "Înapoi"
+    },
+    "defaultDetails": {
+        "DefaultDetails": "Detalii",
+        "Details": "Detalii"
+    },
+    "interactive": {
+        "Interactive": "Interactiv"
+    },
+    "streetMap": {
+        "StreetMap": "Hartă",
+        "Back": "Înapoi",
+        "Next": "Înainte"
+    },
+    "museumInfo": {
+        "MuseumInfo": "Informații despre muzeul",
+        "Back": "Înapoi",
+        "Next": "Înainte"
+    },
+    "questionnaire": {
+        "Questionnaire": "Chestionar",
+        "Back": "Înapoi",
+        "Next": "Înainte"
+    },
+    "indoorMap": {
+        "IndoorMap": "Hartă de interior",
+        "Back": "Înapoi"
+    }
+}
