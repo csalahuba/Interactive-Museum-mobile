@@ -1,7 +1,9 @@
-export const ENDPOINTS = {
-    museum: '/Museum',
-    beacon: '/Beacon',
-    artifact: '/Artifact',
-    moveBetweenMuseums: '/Artifact/MoveBetweenMuseums',
-    moveInsideMuseum: '/Artifact/MoveInsideMuseum'
+const ENDPOINTS = {
+    museum: '/api/Museum',
+    beacon: '/api/Beacon',
+    artifact: '/api/Artifact',
+    moveBetweenMuseums: '/api/Artifact/move-between-museums',
+    moveInsideMuseum: '/api/Artifact/move-inside-museum'
 };
+
+export default ENDPOINTS;

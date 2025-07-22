@@ -5,7 +5,7 @@ const errorHandler = (error: any) => {
         console.warn(`${status}: ${statusText}`);
     }
     else {
-        console.warn("Network error!");
+        console.warn('Network/Client error!  ' + error);
     }
 };
 

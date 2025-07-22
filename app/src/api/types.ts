@@ -51,3 +51,12 @@ export type MuseumDto = {
     Artifacts: Array<ArtifactDtoOut>,
     Beacons: Array<BeaconDto>
 };
+
+type myTypes = {
+    BeaconDto: BeaconDto,
+    ArtifactDtoIn: ArtifactDtoIn,
+    ArtifactDtoOut: ArtifactDtoOut,
+    MuseumDto: MuseumDto
+};
+
+export default myTypes;

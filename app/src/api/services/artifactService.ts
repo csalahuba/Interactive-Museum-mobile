@@ -1,11 +1,13 @@
 import apiClient from "../client";
-import { ENDPOINTS } from "../endpoint";
+import ENDPOINTS from "../endpoint";
 import errorHandler from "../errorHandler";
 import { ArtifactDtoIn, BeaconDto } from "../types";
 
+
+
 export const getArtifacts = (id?: number, museumName?: string, latitude?: number, longitude?: number, artifactId?: number, artifactName?: string) => {
     return apiClient.get(ENDPOINTS.artifact, {
-        params: { id, museumName, latitude, longitude, artifactId, artifactName }
+        params: { id: id, museumName: museumName, latitude: latitude, longitude: longitude, artifactId: artifactId, artifactName: artifactName }
     })
         .then((response) => response)
         .catch((error) => {
@@ -33,7 +35,7 @@ export const updateArtifacts = (artifacts: Array<ArtifactDtoIn>) => {
 };
 
 export const moveArtifactBetweenMuseums = (artifactId: number, toMuseum: number, beacon: BeaconDto) => {
-    return apiClient.put(ENDPOINTS.moveBetweenMuseums, { artifactId, toMuseum, beacon })
+    return apiClient.put(ENDPOINTS.moveBetweenMuseums, { artifactId: artifactId, toMuseum: toMuseum, beacon: beacon })
         .then((response) => response)
         .catch((error) => {
             errorHandler(error);
@@ -42,7 +44,7 @@ export const moveArtifactBetweenMuseums = (artifactId: number, toMuseum: number,
 };
 
 export const moveArtifactInsideMuseum = (artifactId: number, toRoom?: number, toFloor?: number, beacon?: BeaconDto) => {
-    return apiClient.put(ENDPOINTS.moveInsideMuseum, { artifactId, toRoom, toFloor, beacon })
+    return apiClient.put(ENDPOINTS.moveInsideMuseum, { artifactId: artifactId, toRoom: toRoom, toFloor: toFloor, beacon: beacon })
         .then((response) => response)
         .catch((error) => {
             errorHandler(error);
@@ -61,3 +63,13 @@ export const deleteArtifacts = (artifactIds: Array<number>) => {
         });
 };
 
+const artifactService = {
+    getArtifacts,
+    addArtifacts,
+    updateArtifacts,
+    moveArtifactBetweenMuseums,
+    moveArtifactInsideMuseum,
+    deleteArtifacts
+};
+
+export default artifactService;

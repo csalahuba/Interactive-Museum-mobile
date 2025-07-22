@@ -1,8 +1,17 @@
 import { useRouter } from 'expo-router';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, View } from 'react-native';
+import { getBeacons } from './src/api/services/beaconService';
 
 export default function Home() {
+  useEffect(() => {
+    getBeacons()
+      .then((response) => {
+        console.log(JSON.stringify(response.data));
+      });
+  });
+
   const router = useRouter();
   const { t } = useTranslation();
   return (

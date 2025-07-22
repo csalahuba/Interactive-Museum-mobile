@@ -1,11 +1,11 @@
 import apiClient from "../client";
-import { ENDPOINTS } from "../endpoint";
+import ENDPOINTS from "../endpoint";
 import errorHandler from "../errorHandler";
 import { BeaconDto } from "../types";
 
 export const getBeacons = (id?: string, minor?: number, major?: number, label?: string, txPower?: number, powerFromOneMeter?: number) => {
     return apiClient.get(ENDPOINTS.beacon, {
-        params: { id, minor, major, label, txPower, powerFromOneMeter }
+        params: { id: id, minor: minor, major: major, label: label, txPower: txPower, powerFromOneMeter: powerFromOneMeter }
     })
         .then((response) => response)
         .catch((error) => {
@@ -40,3 +40,12 @@ export const deleteBeacons = (beacons: Array<BeaconDto>) => {
             throw error;
         });
 };
+
+const beaconService = {
+    getBeacons,
+    addBeacons,
+    updateBeacons,
+    deleteBeacons
+};
+
+export default beaconService;
