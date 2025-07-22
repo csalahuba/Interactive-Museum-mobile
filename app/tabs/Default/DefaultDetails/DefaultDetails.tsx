@@ -7,5 +7,5 @@ export default function DefaultDetails() {
         <View>
             <Text>{t('defaultDetails.DefaultDetails')}</Text>
         </View>
-    )
+    );
 }

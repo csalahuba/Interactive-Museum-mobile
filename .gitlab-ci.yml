@@ -1,0 +1,13 @@
+stages:
+  - lint
+
+lint:
+  stage: lint
+  image: node:18
+  script:
+    - npm install -g expo-cli
+    - npm ci
+    - npm run lint
+  only:
+    - merge_requests
+    - branches

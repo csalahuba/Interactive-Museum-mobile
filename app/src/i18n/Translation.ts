@@ -5,15 +5,11 @@ import hu from './hu/translations.json';
 import languageDetector from './LanguageDetector';
 import ro from './ro/translations.json';
 
-
 const resources = {
   'hu': { translation: hu },
   'ro': { translation: ro },
   'en': { translation: en }
 };
-
-
-
 
 i18n
   .use(languageDetector)
