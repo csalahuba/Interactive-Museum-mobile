@@ -1,11 +1,13 @@
+import { ToastAndroid } from "react-native";
+
 const errorHandler = (error: any) => {
     if (error.response) {
         const status = error.response.status;
         const statusText = error.response.statusText;
-        console.warn(`${status}: ${statusText}`);
+        ToastAndroid.show(`${statusText}`, ToastAndroid.LONG);
     }
     else {
-        console.warn('Network/Client error!  ' + error);
+        ToastAndroid.show('Network/Client error!', ToastAndroid.LONG);
     }
 };
 
