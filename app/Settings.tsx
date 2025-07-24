@@ -10,12 +10,9 @@ export default function Settings() {
     return (
         <View>
             <Text>{t('settings.Settings')}</Text>
-            // eslint-disable-next-line react-native-a11y/has-accessibility-props
-            <Button backgroundColor={color.button_bg} onPress={() => i18n.changeLanguage('hu')} >HU</Button>
-            // eslint-disable-next-line react-native-a11y/has-accessibility-props
-            <Button backgroundColor={color.button_bg} onPress={() => i18n.changeLanguage('ro')} >RO</Button>
-            // eslint-disable-next-line react-native-a11y/has-accessibility-props
-            <Button backgroundColor={color.button_bg} onPress={() => i18n.changeLanguage('en')} >EN</Button>
+            <Button backgroundColor={color.button_bg} onPress={() => i18n.changeLanguage('hu')} ><Text>HU</Text></Button>
+            <Button backgroundColor={color.button_bg} onPress={() => i18n.changeLanguage('ro')} ><Text>RO</Text></Button>
+            <Button backgroundColor={color.button_bg} onPress={() => i18n.changeLanguage('en')} ><Text>EN</Text></Button>
             <Button backgroundColor={color.button_bg} onPress={() => router.push('/')} >{t('settings.Back')}</Button>
         </View>
     );
