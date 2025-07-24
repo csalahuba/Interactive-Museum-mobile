@@ -10,10 +10,10 @@ export default function Settings() {
     return (
         <View>
             <Text>{t('settings.Settings')}</Text>
-            <Button backgroundColor={color.button_bg} onPress={() => i18n.changeLanguage('hu')} ><Text>HU</Text></Button>
-            <Button backgroundColor={color.button_bg} onPress={() => i18n.changeLanguage('ro')} ><Text>RO</Text></Button>
-            <Button backgroundColor={color.button_bg} onPress={() => i18n.changeLanguage('en')} ><Text>EN</Text></Button>
-            <Button backgroundColor={color.button_bg} onPress={() => router.push('/')} >{t('settings.Back')}</Button>
+            <Button backgroundColor={color.light.background_button} onPress={() => i18n.changeLanguage('hu')} ><Text>HU</Text></Button>
+            <Button backgroundColor={color.light.background_button} onPress={() => i18n.changeLanguage('ro')} ><Text>RO</Text></Button>
+            <Button backgroundColor={color.light.background_button} onPress={() => i18n.changeLanguage('en')} ><Text>EN</Text></Button>
+            <Button backgroundColor={color.light.background_button} onPress={() => router.push('/')} >{t('settings.Back')}</Button>
         </View>
     );
 }

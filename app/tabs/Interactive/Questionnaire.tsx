@@ -9,7 +9,7 @@ export default function Questionnaire() {
     return (
         <View>
             <Text>{t('questionnaire.Questionnaire')}</Text>
-            <Button backgroundColor={color.button_bg} onPress={() => router.push('/tabs/Interactive/IndoorMap')} >{t('questionnaire.Next')}</Button>
+            <Button backgroundColor={color.light.background_button} onPress={() => router.push('/tabs/Interactive/IndoorMap')} >{t('questionnaire.Next')}</Button>
         </View>
     );
 }
