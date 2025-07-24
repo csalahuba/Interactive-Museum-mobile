@@ -9,8 +9,8 @@ export default function StreetMap() {
     return (
         <View>
             <Text>{t('streetMap.StreetMap')}</Text>
-            <Button backgroundColor={color.button_bg} onPress={() => router.push('/')} >{t('streetMap.Back')}</Button>
-            <Button backgroundColor={color.button_bg} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} >{t('streetMap.Next')}</Button>
+            <Button backgroundColor={color.light.background_button} onPress={() => router.push('/')} >{t('streetMap.Back')}</Button>
+            <Button backgroundColor={color.light.background_button} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} >{t('streetMap.Next')}</Button>
         </View>
     );
 }

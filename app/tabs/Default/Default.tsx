@@ -22,10 +22,10 @@ export default function Default() {
         renderItem={({ item }) => (
           <View>
             <Text>{item.title}</Text>
-            <Button backgroundColor={color.button_bg} onPress={() => router.push('/tabs/Default/DefaultDetails/DefaultDetails')}>{t('default.More')}</Button>
+            <Button backgroundColor={color.light.background_button} onPress={() => router.push('/tabs/Default/DefaultDetails/DefaultDetails')}>{t('default.More')}</Button>
           </View>
         )} />
-      <Button backgroundColor={color.button_bg} onPress={() => router.push('/')} >{t('default.Back')}</Button>
+      <Button backgroundColor={color.light.background_button} onPress={() => router.push('/')} >{t('default.Back')}</Button>
     </View>
   );
 }
