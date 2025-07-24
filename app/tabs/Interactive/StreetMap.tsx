@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Text, View } from 'react-native';
+import { Button, Text, View } from 'tamagui';
+import color from '../../src/design/color';
 
 export default function StreetMap() {
     const router = useRouter();
@@ -8,8 +9,8 @@ export default function StreetMap() {
     return (
         <View>
             <Text>{t('streetMap.StreetMap')}</Text>
-            <Button title={t('streetMap.Back')} onPress={() => router.push('/')} />
-            <Button title={t('streetMap.Next')} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} />
+            <Button backgroundColor={color.button_bg} onPress={() => router.push('/')} >{t('streetMap.Back')}</Button>
+            <Button backgroundColor={color.button_bg} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} >{t('streetMap.Next')}</Button>
         </View>
     );
 }
