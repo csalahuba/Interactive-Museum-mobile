@@ -1,16 +1,23 @@
 
 const color = {
-    button_bg: '$blue5',
-    button_bg_hover: '$blue7',
-    button_text: '$black',
-
-    alert_error: '$red6',
-    alert_success: '$green6',
-
-    background_primary: '$white',
-    background_secondary: '$gray3',
-
-    border_color: '$black',
+    light: {
+        text: '#11181C',
+        background: '$white',
+        background_button: '$blue5',
+        background_button_pressed: '$blue3',
+        icon: '#687076',
+        tabIconDefault: '#687076',
+        tabIconSelected: '#0a7ea4'
+    },
+    dark: {
+        text: '#ECEDEE',
+        background: '$black',
+        background_button: '$blue8',
+        background_button_pressed: '$blue9',
+        icon: '#9BA1A6',
+        tabIconDefault: '#9BA1A6',
+        tabIconSelected: '$white'
+    }
 };
 
 export default color;
