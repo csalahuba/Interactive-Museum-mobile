@@ -1,26 +1,21 @@
-import themes from '@/src/design/themes/themes';
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import AppProvider from '../src/provider/TamaguiProvider';
+import { TamaguiProvider } from 'tamagui';
+import config from '../tamagui.config';
 
 export default function RootLayout() {
   const { t } = useTranslation();
-  try {
-    return (
-      <SafeAreaProvider>
-        <AppProvider>
-          <Stack screenOptions={{ headerBackVisible: false, headerStyle: { backgroundColor: themes.light.secondary }, contentStyle: { backgroundColor: themes.light.primary } }}>
-            <Stack.Screen name='index' options={{ title: t('homeScreen.Home') }} />
-            <Stack.Screen name='tabs' options={{ headerShown: false }} />
-            <Stack.Screen name='Settings' options={{ title: t('settings.Settings') }} />
-          </Stack>
-        </AppProvider>
-      </SafeAreaProvider>
-    );
-  }
-  catch (error) {
-    console.error('Error in Rootlayout: ', error);
-    throw error;
-  }
+  return (
+    <SafeAreaProvider>
+      <TamaguiProvider config={config}>
+        <Stack screenOptions={{ headerBackVisible: false }}>
+          <Stack.Screen name='index' options={{ title: t('homeScreen.Home') }} />
+          <Stack.Screen name='tabs' options={{ headerShown: false }} />
+          <Stack.Screen name='Settings' options={{ title: t('settings.Settings') }} />
+        </Stack>
+      </TamaguiProvider>
+    </SafeAreaProvider>
+
+  );
 }

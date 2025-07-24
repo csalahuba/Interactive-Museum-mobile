@@ -6,23 +6,23 @@ import { getBeacons } from '../src/api/services/beaconService';
 import MyButton from '../src/components/MyButton';
 
 export default function Home() {
-  const [beaconData, setBeaconData] = useState("");
+    const [beaconData, setBeaconData] = useState("");
 
-  useEffect(() => {
-    getBeacons()
-      .then((response) => {
-        setBeaconData(JSON.stringify(response.data));
-      });
-  });
+    useEffect(() => {
+        getBeacons()
+            .then((response) => {
+                setBeaconData(JSON.stringify(response.data));
+            });
+    });
 
-  const router = useRouter();
-  const { t } = useTranslation();
-  return (
-    <View>
-      <MyButton title={t('homeScreen.Default')} onPress={() => router.push('/tabs/Default/Default')} />
-      <MyButton title={t('homeScreen.Interactive')} onPress={() => router.push('/tabs/Interactive/StreetMap')} />
-      <MyButton title={t('homeScreen.Settings')} onPress={() => router.push('/Settings')} />
-      <Text>{beaconData}</Text>
-    </View>
-  );
+    const router = useRouter();
+    const { t } = useTranslation();
+    return (
+        <View>
+            <MyButton title={t('homeScreen.Default')} onPress={() => router.push('/tabs/Default/Default')} />
+            <MyButton title={t('homeScreen.Interactive')} onPress={() => router.push('/tabs/Interactive/StreetMap')} />
+            <MyButton title={t('homeScreen.Settings')} onPress={() => router.push('/Settings')} />
+            <Text>{beaconData}</Text>
+        </View>
+    );
 }
