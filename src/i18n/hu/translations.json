@@ -23,6 +23,9 @@
     },
     "streetMap": {
         "StreetMap": "Utcai térkép",
+        "Latitude": "Szélesség",
+        "Longitude": "Hosszúság",
+        "LocationNotFound": "A helyszín nem meghatározható",
         "Back": "Vissza",
         "Next": "Előre"
     },
