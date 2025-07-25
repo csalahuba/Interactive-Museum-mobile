@@ -2,7 +2,11 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
 <<<<<<< HEAD
+<<<<<<< HEAD
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
+=======
+    <mapping directory="" vcs="Git" />
+>>>>>>> 04f4701 (Pulled in the prebuildApp branch and implemented Google maps for the street view)
 =======
     <mapping directory="" vcs="Git" />
 >>>>>>> 04f4701 (Pulled in the prebuildApp branch and implemented Google maps for the street view)
