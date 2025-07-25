@@ -1,3 +1,4 @@
+import React from "react";
 import { TamaguiProvider } from "tamagui";
 import config from '../design/tamagui.config';
 
