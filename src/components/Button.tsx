@@ -1,3 +1,4 @@
+import React from "react";
 import { Button, Text } from "tamagui";
 import color from "../design/tokens/color";
 
