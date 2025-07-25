@@ -1,6 +1,8 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Button, FlatList, Text, View } from 'react-native';
+import { FlatList } from 'react-native';
+import { Button, Text, View } from 'tamagui';
+import color from '../../../src/design/tokens/color';
 
 const objects = [
   { id: '1', title: 'kard', detail: 'asdfghjkl' },
@@ -20,10 +22,10 @@ export default function Default() {
         renderItem={({ item }) => (
           <View>
             <Text>{item.title}</Text>
-            <Button title={t('default.More')} onPress={() => router.push('/tabs/Default/DefaultDetails/DefaultDetails')}></Button>
+            <Button backgroundColor={color.light.buttonPrimary} onPress={() => router.push('/tabs/Default/DefaultDetails/DefaultDetails')}>{t('default.More')}</Button>
           </View>
         )} />
-      <Button title={t('default.Back')} onPress={() => router.push('/')} />
+      <Button backgroundColor={color.light.buttonPrimary} onPress={() => router.push('/')} >{t('default.Back')}</Button>
     </View>
   );
 }

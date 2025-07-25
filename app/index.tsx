@@ -1,8 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Text, View } from 'react-native';
-import { getBeacons } from './src/api/services/beaconService';
+import { Text, View } from 'tamagui';
+import { getBeacons } from '../src/api/services/beaconService';
+import MyButton from '../src/components/Button';
 
 export default function Home() {
   const [beaconData, setBeaconData] = useState("");
@@ -18,9 +19,9 @@ export default function Home() {
   const { t } = useTranslation();
   return (
     <View>
-      <Button title={t('homeScreen.Default')} onPress={() => router.push('/tabs/Default/Default')} />
-      <Button title={t('homeScreen.Interactive')} onPress={() => router.push('/tabs/Interactive/StreetMap')} />
-      <Button title={t('homeScreen.Settings')} onPress={() => router.push('/Settings')} />
+      <MyButton title={t('homeScreen.Default')} onPress={() => router.push('/tabs/Default/Default')} />
+      <MyButton title={t('homeScreen.Interactive')} onPress={() => router.push('/tabs/Interactive/StreetMap')} />
+      <MyButton title={t('homeScreen.Settings')} onPress={() => router.push('/Settings')} />
       <Text>{beaconData}</Text>
     </View>
   );
