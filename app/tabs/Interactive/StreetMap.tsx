@@ -27,6 +27,7 @@ export default function StreetMap() {
 
 
     return (
+<<<<<<< HEAD
         <SafeAreaView style={styles.container}>
             <Text>{t('streetMap.StreetMap')}</Text>
             {location ? (
@@ -48,6 +49,14 @@ export default function StreetMap() {
             <Button backgroundColor={themes.light.button} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} >{t('streetMap.Next')}</Button>
         </SafeAreaView>
 
+=======
+        <View flex={1}>
+            <Text>{t('streetMap.StreetMap')}</Text>
+
+            <Button backgroundColor={color.light.buttonPrimary} onPress={() => router.push('/')} >{t('streetMap.Back')}</Button>
+            <Button backgroundColor={color.light.buttonPrimary} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} >{t('streetMap.Next')}</Button>
+        </View>
+>>>>>>> 58c289a (Basic button component added)
     );
 }
 
