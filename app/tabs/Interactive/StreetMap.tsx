@@ -25,9 +25,9 @@ export default function StreetMap() {
         <View>
             <Text>{t('streetMap.StreetMap')}</Text>
             {location ? (
-                <Text>Latitude: {location.latitude}, Longitude: {location.longitude}</Text>
+                <Text>{t('streetMap.Latitude')}: {location.latitude}, {t('streetMap.Longitude')}: {location.longitude}</Text>
             ) : (
-                <Text>Location not found</Text>
+                <Text>{t('streetMap.LocationNotFound')}</Text>
             )}
             <Button title={t('streetMap.Back')} onPress={() => router.push('/')} />
             <Button title={t('streetMap.Next')} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} />

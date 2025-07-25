@@ -25,7 +25,7 @@
         "StreetMap": "Hartă",
         "Latitude": "Lățime",
         "Longitude": "Lungime",
-        "Location not found": "Locația nu a fost găsită",
+        "LocationNotFound": "Locația nu a fost găsită",
         "Back": "Înapoi",
         "Next": "Înainte"
     },
