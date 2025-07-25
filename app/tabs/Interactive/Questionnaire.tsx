@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Button, Text, View } from 'tamagui';
-import color from '../../src/design/color';
+import color from '../../../src/design/tokens/color';
 
 export default function Questionnaire() {
     const router = useRouter();
@@ -9,7 +9,7 @@ export default function Questionnaire() {
     return (
         <View>
             <Text>{t('questionnaire.Questionnaire')}</Text>
-            <Button backgroundColor={color.light.background_button} onPress={() => router.push('/tabs/Interactive/IndoorMap')} >{t('questionnaire.Next')}</Button>
+            <Button backgroundColor={color.light.buttonPrimary} onPress={() => router.push('/tabs/Interactive/IndoorMap')} >{t('questionnaire.Next')}</Button>
         </View>
     );
 }

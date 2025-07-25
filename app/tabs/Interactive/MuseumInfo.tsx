@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Button, Text, View } from 'tamagui';
-import color from '../../src/design/color';
+import color from '../../../src/design/tokens/color';
 
 
 export default function MuseumInfo() {
@@ -10,7 +10,7 @@ export default function MuseumInfo() {
     return (
         <View>
             <Text>{t('museumInfo.MuseumInfo')}</Text>
-            <Button backgroundColor={color.light.background_button} onPress={() => router.push('/tabs/Interactive/Questionnaire')} >{t('museumInfo.Next')}</Button>
+            <Button backgroundColor={color.light.buttonPrimary} onPress={() => router.push('/tabs/Interactive/Questionnaire')} >{t('museumInfo.Next')}</Button>
         </View>
     );
 }
