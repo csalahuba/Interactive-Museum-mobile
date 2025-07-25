@@ -22,7 +22,7 @@ export default function StreetMap() {
     }, []);
 
     return (
-        <View>
+        <View flex={1}>
             <Text>{t('streetMap.StreetMap')}</Text>
             {location ? (
                 <Text>{t('streetMap.Latitude')}: {location.latitude}, {t('streetMap.Longitude')}: {location.longitude}</Text>
