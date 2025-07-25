@@ -1,8 +1,10 @@
+import { GoogleMaps } from 'expo-maps';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, NativeModules } from 'react-native';
-import { Text, View } from 'tamagui';
+import { NativeModules } from 'react-native';
+import { Button, Text, View } from 'tamagui';
+import color from '../../../src/design/tokens/color';
 
 const { GPSModule } = NativeModules;
 
@@ -22,15 +24,16 @@ export default function StreetMap() {
     }, []);
 
     return (
-        <View flex={1}>
+        <View>
             <Text>{t('streetMap.StreetMap')}</Text>
             {location ? (
                 <Text>{t('streetMap.Latitude')}: {location.latitude}, {t('streetMap.Longitude')}: {location.longitude}</Text>
             ) : (
                 <Text>{t('streetMap.LocationNotFound')}</Text>
             )}
-            <Button title={t('streetMap.Back')} onPress={() => router.push('/')} />
-            <Button title={t('streetMap.Next')} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} />
+            <GoogleMaps.View style={{ flex: 1 }} />
+            <Button backgroundColor={color.light.buttonPrimary} onPress={() => router.push('/')} >{t('streetMap.Back')}</Button>
+            <Button backgroundColor={color.light.buttonPrimary} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} >{t('streetMap.Next')}</Button>
         </View>
     );
 }
