@@ -23,6 +23,9 @@
     },
     "streetMap": {
         "StreetMap": "StreetMap",
+        "Latitude": "Latitude",
+        "Longitude": "Longitude",
+        "Location not found": "Location not found",
         "Back": "Back",
         "Next": "Next"
     },
