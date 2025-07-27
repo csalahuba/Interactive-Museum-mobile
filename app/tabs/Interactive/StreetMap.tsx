@@ -27,31 +27,29 @@ export default function StreetMap() {
 
 
     return (
-        <View>
-            <SafeAreaView style={styles.container}>
-                <Text>{t('streetMap.StreetMap')}</Text>
-                {location ? (
-                    <Text>{t('streetMap.Latitude')}: {location.latitude}, {t('streetMap.Longitude')}: {location.longitude}</Text>
-                ) : (
-                    <Text>{t('streetMap.LocationNotFound')}</Text>
-                )}
+        <SafeAreaView style={styles.container}>
+            <Text>{t('streetMap.StreetMap')}</Text>
+            {location ? (
+                <Text>{t('streetMap.Latitude')}: {location.latitude}, {t('streetMap.Longitude')}: {location.longitude}</Text>
+            ) : (
+                <Text>{t('streetMap.LocationNotFound')}</Text>
+            )}
+            <View style={styles.mapContainer}>
                 <GoogleMaps.View
-                    style={styles.mapContainer}
+                    style={{ flex: 1 }}
                     cameraPosition={{
                         coordinates: {
                             latitude: location?.latitude ?? 47.4979,
-                            longitude: location?.longitude ?? 19.0402
+                            longitude: location?.longitude ?? 19.0402,
                         },
-                        zoom: 10
+                        zoom: 15,
                     }}
                 />
-                <Button backgroundColor={themes.light.button} onPress={() => router.push('/')} >{t('streetMap.Back')}</Button>
-                <Button backgroundColor={themes.light.button} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} >{t('streetMap.Next')}</Button>
-            </SafeAreaView>
-
+            </View>
             <Button backgroundColor={themes.light.button} onPress={() => router.push('/')} >{t('streetMap.Back')}</Button>
             <Button backgroundColor={themes.light.button} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} >{t('streetMap.Next')}</Button>
-        </View>
+        </SafeAreaView>
+
     );
 }
 

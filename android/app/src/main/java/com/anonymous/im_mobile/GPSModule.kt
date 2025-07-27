@@ -15,8 +15,13 @@ class GPSModule(reactContext: ReactApplicationContext) : ReactContextBaseJavaMod
 
     @ReactMethod
     fun getCurrentLocation(promise: Promise) {
+<<<<<<< HEAD
         val dummyLatitude = 46.539681
         val dummyLongitude = 24.544838
+=======
+        val dummyLatitude = 46.539726
+        val dummyLongitude = 24.544719
+>>>>>>> 171e8d5 (Resolved the incompatible AltBeacon lib, and th google maps finally appears)
 
         val result: WritableMap = Arguments.createMap()
         result.putDouble("latitude", dummyLatitude)
