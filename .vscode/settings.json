@@ -11,6 +11,10 @@
     "source.fixAll.eslint": "explicit"
   },
   "editor.formatOnSave": true,
+<<<<<<< HEAD
   "java.configuration.updateBuildConfiguration": "automatic",
+=======
+  "java.configuration.updateBuildConfiguration": "interactive",
+>>>>>>> c16254a (Google Maps apears but its blank)
   "java.compile.nullAnalysis.mode": "automatic"
 }

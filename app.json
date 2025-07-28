@@ -56,7 +56,6 @@
     "experiments": {
       "typedRoutes": true
     },
-    "entryPoint": "./app/_layout.tsx",
     "extra": {
       "router": {},
       "eas": {
