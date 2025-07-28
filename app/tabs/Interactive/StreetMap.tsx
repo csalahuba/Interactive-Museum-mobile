@@ -1,12 +1,10 @@
 import themes from '@/src/design/themes/themes';
 import { GoogleMaps } from 'expo-maps';
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NativeModules, SafeAreaView, StyleSheet } from 'react-native';
+import { SafeAreaView, StyleSheet } from 'react-native';
 import { Button, Text, View } from 'tamagui';
 
-const { GPSModule } = NativeModules;
 
 
 export default function StreetMap() {
