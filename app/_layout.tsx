@@ -1,13 +1,25 @@
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import AppProvider from '../src/provider/TamaguiProvider';
 
 export default function RootLayout() {
   const { t } = useTranslation();
-  return (
-    <Stack screenOptions={{ headerBackVisible: false }}>
-      <Stack.Screen name='index' options={{ title: t('homeScreen.Home') }} />
-      <Stack.Screen name='tabs' options={{ headerShown: false }} />
-      <Stack.Screen name='Settings' options={{ title: t('settings.Settings') }} />
-    </Stack>
-  );
+  try {
+    return (
+      <SafeAreaProvider>
+        <AppProvider>
+          <Stack screenOptions={{ headerBackVisible: false }}>
+            <Stack.Screen name='index' options={{ title: t('homeScreen.Home') }} />
+            <Stack.Screen name='tabs' options={{ headerShown: false }} />
+            <Stack.Screen name='Settings' options={{ title: t('settings.Settings') }} />
+          </Stack>
+        </AppProvider>
+      </SafeAreaProvider>
+    );
+  }
+  catch (error) {
+    console.error('Error in Rootlayout: ', error);
+    throw error;
+  }
 }
