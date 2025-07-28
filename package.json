@@ -9,8 +9,7 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "lint": "expo lint",
-    "tsc": "tsc"
+    "lint": "expo lint"
   },
   "dependencies": {
     "@expo/vector-icons": "14.1.0",
@@ -55,7 +54,9 @@
     "react-native-simple-toast": "^3.3.2",
     "react-native-web": "0.20.0",
     "react-native-webview": "^13.13.5",
-    "tamagui": "^1.132.11"
+    "tamagui": "^1.132.11",
+    "expo-location": "~18.1.6",
+    "expo-dev-client": "~5.2.4"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",
