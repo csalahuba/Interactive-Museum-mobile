@@ -41,6 +41,7 @@
     },
     "indoorMap": {
         "IndoorMap": "Hartă de interior",
+        "ScanningIsActive": "Scanarea este activă",
         "Back": "Înapoi"
     }
 }
