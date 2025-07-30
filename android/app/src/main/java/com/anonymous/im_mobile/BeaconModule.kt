@@ -23,7 +23,7 @@ class BeaconModule(reactContext: ReactApplicationContext) :
     init {
         beaconManager.beaconParsers.clear()
         beaconManager.beaconParsers.add(
-            BeaconParser().setBeaconLayout("m:2-3=be ac,i:4-19,i:20-21,i:22-23,p:24-24")
+            BeaconParser().setBeaconLayout("m:2-3=0215,i:4-19,i:20-21,i:22-23,p:24-24")
         )
     }
     override fun getApplicationContext(): Context {
