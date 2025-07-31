@@ -15,6 +15,7 @@ async function requestPermissions() {
                 PermissionsAndroid.PERMISSIONS.ACCESS_BACKGROUND_LOCATION,
                 PermissionsAndroid.PERMISSIONS.BLUETOOTH_SCAN,
                 PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT,
+                PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS
             ]);
 
             const allGranted = Object.values(granted).every(v => v === PermissionsAndroid.RESULTS.GRANTED);
@@ -34,21 +35,16 @@ export default function IndoorMap() {
         let subscription: EmitterSubscription | undefined;
 
         async function init() {
-            console.log("[Beacon] Init start");
             const hasPermission = await requestPermissions();
-            console.log("[Beacon] Permissions granted:", hasPermission);
             if (!hasPermission) {
                 Toast.show("Not all permissions granted", Toast.SHORT);
                 return;
             }
 
             try {
-                console.log("[Beacon] Starting foreground service...");
                 await BeaconModule.startScanning();
-                console.log("[Beacon] Foreground service started");
                 Toast.show("Beacon scan started", Toast.SHORT);
             } catch (e) {
-                console.error("[Beacon] Failed to start scanning", e);
                 Toast.show("Start scan error: " + e, Toast.LONG);
             }
 
