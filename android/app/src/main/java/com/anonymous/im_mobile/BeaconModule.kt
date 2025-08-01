@@ -16,6 +16,7 @@ class BeaconModule(reactContext: ReactApplicationContext) :
     fun startScanning(promise: Promise) {
         try {
             val intent = Intent(context, BeaconForegroundService::class.java)
+            BeaconForegroundService.sharedReactContext = context
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
                 (currentActivity ?: context).startForegroundService(intent)
             } else {

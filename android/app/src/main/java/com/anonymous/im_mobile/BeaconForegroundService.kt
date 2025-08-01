@@ -13,8 +13,14 @@ import org.altbeacon.beacon.*
 class BeaconForegroundService : Service(), BeaconConsumer {
 
     private lateinit var beaconManager: BeaconManager
-    private var reactContext: ReactApplicationContext? = null
     private var isScanning = false
+
+    companion object {
+        var sharedReactContext: ReactApplicationContext? = null
+    }
+
+    private val reactContext
+        get() = sharedReactContext
 
     override fun onCreate() {
         super.onCreate()
