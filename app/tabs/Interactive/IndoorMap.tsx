@@ -1,3 +1,5 @@
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useNavigation } from 'expo-router';
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { EmitterSubscription } from 'react-native';
@@ -15,7 +17,7 @@ async function requestPermissions() {
                 PermissionsAndroid.PERMISSIONS.ACCESS_BACKGROUND_LOCATION,
                 PermissionsAndroid.PERMISSIONS.BLUETOOTH_SCAN,
                 PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT,
-                PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS
+                PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
             ]);
 
             const allGranted = Object.values(granted).every(v => v === PermissionsAndroid.RESULTS.GRANTED);
@@ -30,6 +32,7 @@ async function requestPermissions() {
 
 export default function IndoorMap() {
     const { t } = useTranslation();
+    const navigation = useNavigation<NativeStackNavigationProp<any>>();
 
     useEffect(() => {
         let subscription: EmitterSubscription | undefined;
@@ -55,11 +58,15 @@ export default function IndoorMap() {
 
         init();
 
-        return () => {
-            console.log("[Beacon] Cleaning up");
+        const unsubscribe = navigation.addListener('beforeRemove', () => {
+            console.log("[IndoorMap] Navigation away — stopping foreground service");
             subscription?.remove();
             BeaconModule.stopScanning();
             Toast.show("Beacon scan stopped", Toast.SHORT);
+        });
+
+        return () => {
+            unsubscribe();
         };
     }, []);
 
