@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import themes from '@/src/design/themes/themes';
 import { GoogleMaps } from 'expo-maps';
+=======
+import MyButton from '@/src/components/MyButton';
+>>>>>>> 270e8b8 (Style is added)
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
