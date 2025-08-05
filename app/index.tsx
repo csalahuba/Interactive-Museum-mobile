@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'tamagui';
 import { getBeacons } from '../src/api/services/beaconService';
-import MyButton from '../src/components/Button';
+import MyButton from '../src/components/MyButton';
 
 export default function Home() {
   const [beaconData, setBeaconData] = useState("");

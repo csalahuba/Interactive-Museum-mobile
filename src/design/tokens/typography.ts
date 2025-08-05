@@ -1,30 +1,25 @@
-const typography = {
-    fonts: {
-        body: 'System',
-        heading: 'System',
-        mono: 'Courier'
-    },
-    fontSizes: {
-        xs: 12,
-        sm: 14,
-        md: 16,
-        true: 16,
-        lg: 20,
+import { createFont } from "tamagui";
+
+const typography = createFont({
+    family: 'Spartan, sans-serif',
+    size: {
+        s: 12,
+        m: 16,
+        l: 20,
         xl: 24,
-        '2xl': 30,
-        '3xl': 36
+        true: 16,
     },
-    fontWeights: {
+    weight: {
         regular: '400',
-        medium: '500',
-        bold: '700'
+        bold: '700',
     },
-    lineHeights: {
-        tight: 1.2,
-        normal: 1.5,
-        true: 1.5,
-        relaxed: 1.75
-    }
-};
+    lineHeight: {
+        s: 16,
+        m: 24,
+        l: 28,
+        xl: 32,
+        true: 16,
+    },
+});
 
 export default typography;

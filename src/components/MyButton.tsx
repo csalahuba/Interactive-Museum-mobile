@@ -1,6 +1,7 @@
 import React from "react";
 import { Button, Text } from "tamagui";
-import color from "../design/tokens/color";
+import themes from "../design/themes/themes";
+import spacing from "../design/tokens/spacing";
 
 type MyButtonProps = {
     title: string,
@@ -10,11 +11,12 @@ type MyButtonProps = {
 const MyButton: React.FC<MyButtonProps> = ({ title, onPress }) => {
     return (
         <Button
-            backgroundColor={color.light.buttonPrimary}
-            hoverStyle={{ backgroundColor: color.light.buttonPrimaryPressed }}
+            backgroundColor={themes.light.button}
+            hoverStyle={{ backgroundColor: themes.light.tab_active }}
             onPress={onPress}
+            height={spacing.size.xl}
         >
-            <Text color={color.light.textInverse}>{title}</Text>
+            <Text color={themes.light.text}>{title}</Text>
         </Button>
     );
 };

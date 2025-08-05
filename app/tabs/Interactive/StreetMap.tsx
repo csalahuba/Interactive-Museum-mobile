@@ -1,10 +1,10 @@
+import MyButton from '@/src/components/MyButton';
 import { GoogleMaps } from 'expo-maps';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NativeModules, SafeAreaView, StyleSheet } from 'react-native';
-import { Button, Text } from 'tamagui';
-import color from '../../../src/design/tokens/color';
+import { Text } from 'tamagui';
 
 const { GPSModule } = NativeModules;
 
@@ -44,8 +44,8 @@ export default function StreetMap() {
                     zoom: 10
                 }}
             />
-            <Button backgroundColor={color.light.buttonPrimary} onPress={() => router.push('/')} >{t('streetMap.Back')}</Button>
-            <Button backgroundColor={color.light.buttonPrimary} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} >{t('streetMap.Next')}</Button>
+            <MyButton title={t('streetMap.Back')} onPress={() => router.push('/')} />
+            <MyButton title={t('streetMap.Next')} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} />
         </SafeAreaView>
 
     );
