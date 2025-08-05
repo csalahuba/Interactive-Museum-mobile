@@ -24,7 +24,7 @@
       ],
       "config": {
         "googleMaps": {
-          "apiKey": "AIzaSyB-29jdBrk6UUBoNaI_jGFLb06s_zucmTo"
+          "apiKey": "process.env.AIzaSyB-29jdBrk6UUBoNaI_jGFLb06s_zucmTo"
         }
       }
     },
@@ -50,6 +50,12 @@
         {
           "requestLocationPermission": true,
           "locationPermission": "Allow $(PRODUCT_NAME) to use your location"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location."
         }
       ]
     ],

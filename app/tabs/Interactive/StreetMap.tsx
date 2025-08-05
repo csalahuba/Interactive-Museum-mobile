@@ -1,49 +1,83 @@
 import MyButton from '@/src/components/MyButton';
-import { GoogleMaps } from 'expo-maps';
+import mapStyle from '@/src/constants/mapStyle.json';
+import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NativeModules, SafeAreaView, StyleSheet } from 'react-native';
-import { Text } from 'tamagui';
-
-const { GPSModule } = NativeModules;
+import { SafeAreaView, StyleSheet } from 'react-native';
+import MapView, { PROVIDER_GOOGLE, Region } from 'react-native-maps';
+import Toast from 'react-native-simple-toast';
 
 
 export default function StreetMap() {
     const router = useRouter();
     const { t } = useTranslation();
 
-    const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null);
+    const [location, setLocation] = useState<Location.LocationObject | null>(null);
+    const mapRef = useRef<MapView>(null);
 
     useEffect(() => {
-        GPSModule.getCurrentLocation()
-            .then((loc: { latitude: number; longitude: number }) => {
-                setLocation(loc);
-            })
-            .catch((error: any) => {
-                console.error('GPSModule error:', error);
-            });
+        let subscription: Location.LocationSubscription;
+
+        async function watchLocation() {
+            let { status } = await Location.requestForegroundPermissionsAsync();
+            if (status !== 'granted') {
+                Toast.show('Permission to access location was denied', Toast.LONG);
+                return;
+            }
+
+            subscription = await Location.watchPositionAsync(
+                {
+                    accuracy: Location.Accuracy.Highest,
+                    timeInterval: 1000,
+                    distanceInterval: 1,
+                },
+                (loc) => {
+                    setLocation(loc);
+                }
+            );
+        }
+        watchLocation();
+
+        return () => {
+            subscription?.remove();
+        };
     }, []);
+
+    useEffect(() => {
+        if (location && mapRef.current) {
+            mapRef.current.animateCamera({
+                center: {
+                    latitude: location.coords.latitude,
+                    longitude: location.coords.longitude,
+                },
+                pitch: 0,
+                zoom: 17,
+            }, { duration: 1000 });
+        }
+    }, []);
+
+    const region: Region = {
+        latitude: location?.coords.latitude ?? 47.4979,
+        longitude: location?.coords.longitude ?? 19.0402,
+        latitudeDelta: 0.005,
+        longitudeDelta: 0.005,
+    };
 
 
     return (
         <SafeAreaView style={styles.container}>
-            <Text>{t('streetMap.StreetMap')}</Text>
-            {location ? (
-                <Text>{t('streetMap.Latitude')}: {location.latitude}, {t('streetMap.Longitude')}: {location.longitude}</Text>
-            ) : (
-                <Text>{t('streetMap.LocationNotFound')}</Text>
-            )}
-            <GoogleMaps.View
+
+            <MapView
+                ref={mapRef}
+                provider={PROVIDER_GOOGLE}
+                initialRegion={region}
                 style={styles.mapContainer}
-                cameraPosition={{
-                    coordinates: {
-                        latitude: location?.latitude ?? 47.4979,
-                        longitude: location?.longitude ?? 19.0402
-                    },
-                    zoom: 10
-                }}
-            />
+                showsUserLocation
+                showsMyLocationButton
+                customMapStyle={mapStyle}
+            >
+            </MapView>
             <MyButton title={t('streetMap.Back')} onPress={() => router.push('/')} />
             <MyButton title={t('streetMap.Next')} onPress={() => router.push('/tabs/Interactive/MuseumInfo')} />
         </SafeAreaView>
@@ -52,6 +86,14 @@ export default function StreetMap() {
 }
 
 const styles = StyleSheet.create({
+    circleMarker: {
+        width: 20,
+        height: 20,
+        borderRadius: 10,
+        backgroundColor: '#0066ffff',
+        borderWidth: 2,
+        borderColor: '#ffffff',
+    },
     container: {
         flex: 1,
         padding: 10
