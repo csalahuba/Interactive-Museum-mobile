@@ -16,6 +16,7 @@ import expo.modules.ReactNativeHostWrapper
 
 class MainApplication : Application(), ReactApplication {
 
+<<<<<<< HEAD
   override val reactNativeHost: ReactNativeHost = ReactNativeHostWrapper(
 <<<<<<< HEAD
     this,
@@ -41,6 +42,19 @@ class MainApplication : Application(), ReactApplication {
             // packages.add(MyReactNativePackage())
             return packages
           }
+=======
+  override val reactNativeHost: ReactNativeHost =
+          ReactNativeHostWrapper(
+                  this,
+                  object : DefaultReactNativeHost(this) {
+                    override fun getPackages(): List<ReactPackage> {
+                      val packages = PackageList(this).packages
+                      // Packages that cannot be autolinked yet can be added manually here, for
+                      // example:
+                      // packages.add(MyReactNativePackage())
+                      return packages
+                    }
+>>>>>>> a52c6f2 (Chaged the expo-maps to react-native-maps, added current position, and custom map style)
 
                     override fun getJSMainModuleName(): String = ".expo/.virtual-metro-entry"
 
