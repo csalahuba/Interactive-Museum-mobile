@@ -49,7 +49,7 @@
         "elementType": "labels.text",
         "stylers": [
             {
-                "visibility": "off"
+                "visibility": "on"
             }
         ]
     },
@@ -64,7 +64,7 @@
                 "lightness": 20
             },
             {
-                "color": "#98290e"
+                "color": "#000000"
             }
         ]
     },
@@ -73,13 +73,13 @@
         "elementType": "labels.text.stroke",
         "stylers": [
             {
-                "weight": 2
+                "weight": 0.5
             },
             {
                 "visibility": "on"
             },
             {
-                "color": "#d4b78f"
+                "color": "#000000"
             }
         ]
     },
@@ -118,7 +118,7 @@
                 "visibility": "on"
             },
             {
-                "color": "#98290e"
+                "color": "#000000"
             }
         ]
     },
@@ -130,7 +130,7 @@
                 "visibility": "off"
             },
             {
-                "color": "#d4b78f"
+                "color": "#CBBD93"
             }
         ]
     },
@@ -181,7 +181,7 @@
                 "visibility": "on"
             },
             {
-                "color": "#d4b78f"
+                "color": "#FFFFE7"
             }
         ]
     },
@@ -191,6 +191,27 @@
         "stylers": [
             {
                 "visibility": "off"
+            }
+        ]
+    },
+    {
+        "featureType": "landscape.natural.terrain",
+        "elementType": "geometry",
+        "stylers": [
+            {
+                "visibility": "on"
+            },
+            {
+                "lightness": -2000
+            },
+            {
+                "saturation": -3000
+            },
+            {
+                "gamma": 10
+            },
+            {
+                "color": "#000000"
             }
         ]
     },
@@ -211,7 +232,7 @@
                 "saturation": "-25"
             },
             {
-                "color": "#f2d3a3"
+                "color": "#FFFFE7"
             }
         ]
     },
@@ -256,7 +277,7 @@
                 "visibility": "on"
             },
             {
-                "color": "#908d5c"
+                "color": "#56874c"
             }
         ]
     },
@@ -273,15 +294,6 @@
         ]
     },
     {
-        "featureType": "poi.place_of_worship",
-        "elementType": "geometry.fill",
-        "stylers": [
-            {
-                "visibility": "on"
-            }
-        ]
-    },
-    {
         "featureType": "road.highway",
         "elementType": "geometry.fill",
         "stylers": [
@@ -289,7 +301,7 @@
                 "visibility": "on"
             },
             {
-                "color": "#684e2a"
+                "color": "#424131"
             }
         ]
     },
@@ -301,7 +313,7 @@
                 "visibility": "on"
             },
             {
-                "color": "#684e2a"
+                "color": "#424131"
             }
         ]
     },
@@ -313,7 +325,7 @@
                 "visibility": "on"
             },
             {
-                "color": "#684e2a"
+                "color": "#424131"
             }
         ]
     },
@@ -334,7 +346,7 @@
                 "visibility": "on"
             },
             {
-                "color": "#967f5e"
+                "color": "#424131"
             }
         ]
     },
@@ -346,7 +358,7 @@
                 "visibility": "on"
             },
             {
-                "color": "#967f5e"
+                "color": "#424131"
             }
         ]
     },
@@ -406,7 +418,7 @@
                 "lightness": -20
             },
             {
-                "color": "#a8ac91"
+                "color": "#85bade"
             }
         ]
     }

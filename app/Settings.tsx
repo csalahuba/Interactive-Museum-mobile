@@ -14,7 +14,7 @@ export default function Settings() {
             <MyButton title='HU' onPress={() => i18n.changeLanguage('hu')} />
             <MyButton title='RO' onPress={() => i18n.changeLanguage('ro')} />
             <MyButton title='EN' onPress={() => i18n.changeLanguage('en')} />
-            <MyButton title={t('settings.Back')} onPress={() => router.push('/')} />
+            <MyButton title={t('settings.Back')} onPress={() => router.push('/ChoseMode')} />
         </View>
     );
 }
