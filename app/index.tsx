@@ -108,14 +108,6 @@ export default function StreetMap() {
 }
 
 const styles = StyleSheet.create({
-    circleMarker: {
-        width: 20,
-        height: 20,
-        borderRadius: 10,
-        backgroundColor: '#0066ffff',
-        borderWidth: 2,
-        borderColor: '#ffffff',
-    },
     container: {
         flex: 1,
         padding: 10
