@@ -20,7 +20,7 @@ export default function TabLayout() {
                 onPress={props.onPress}
                 style={tabButtonStyle(focused)}
               >
-                <Text>{t('default.Default')}</Text>
+                <Text style={tabStyle.text}>{t('default.Default')}</Text>
               </TouchableOpacity>
             );
           },
@@ -35,7 +35,7 @@ export default function TabLayout() {
                 onPress={props.onPress}
                 style={tabButtonStyle(focused)}
               >
-                <Text>{t('interactive.Interactive')}</Text>
+                <Text style={tabStyle.text}>{t('interactive.Interactive')}</Text>
               </TouchableOpacity>
             );
           },
@@ -52,6 +52,9 @@ const tabStyle = {
     elevation: 0,
     borderTopWidth: 0,
     height: 60,
+  },
+  text: {
+    color: themes.light.text
   }
 };
 
@@ -64,3 +67,4 @@ const tabButtonStyle = (focused: boolean) => ({
   alignItems: 'center',
   justifyContent: 'center',
 });
+

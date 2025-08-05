@@ -12,7 +12,9 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <AppProvider>
           <Stack screenOptions={{ headerBackVisible: false, headerStyle: { backgroundColor: themes.light.secondary }, contentStyle: { backgroundColor: themes.light.primary } }}>
-            <Stack.Screen name='index' options={{ title: t('homeScreen.Home') }} />
+            <Stack.Screen name='index' options={{ title: t('homeScreen.Home'), headerBackVisible: false }} />
+            <Stack.Screen name='MuseumInfo' options={{ title: 'MuseumInfo' }} />
+            <Stack.Screen name='ChoseMode' options={{ title: 'ChoseMode' }} />
             <Stack.Screen name='tabs' options={{ headerShown: false }} />
             <Stack.Screen name='Settings' options={{ title: t('settings.Settings') }} />
           </Stack>

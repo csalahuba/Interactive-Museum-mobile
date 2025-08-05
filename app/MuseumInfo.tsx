@@ -10,7 +10,8 @@ export default function MuseumInfo() {
     return (
         <View>
             <Text>{t('museumInfo.MuseumInfo')}</Text>
-            <MyButton title={t('museumInfo.Next')} onPress={() => router.push('/tabs/Interactive/Questionnaire')} />
+            <MyButton title={t('museumInfo.Next')} onPress={() => router.push('/ChoseMode')} />
+            <MyButton title={t('default.Back')} onPress={() => router.push('/')} />
         </View>
     );
 }

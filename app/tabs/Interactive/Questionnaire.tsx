@@ -10,6 +10,7 @@ export default function Questionnaire() {
         <View>
             <Text>{t('questionnaire.Questionnaire')}</Text>
             <MyButton title={t('questionnaire.Next')} onPress={() => router.push('/tabs/Interactive/IndoorMap')} />
+            <MyButton title={t('default.Back')} onPress={() => router.push('/ChoseMode')} />
         </View>
     );
 }

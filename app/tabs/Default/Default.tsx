@@ -25,7 +25,7 @@ export default function Default() {
             <MyButton title={t('default.More')} onPress={() => router.push('/tabs/Default/DefaultDetails/DefaultDetails')} />
           </View>
         )} />
-      <MyButton title={t('default.Back')} onPress={() => router.push('/')} />
+      <MyButton title={t('default.Back')} onPress={() => router.push('/ChoseMode')} />
     </View>
   );
 }

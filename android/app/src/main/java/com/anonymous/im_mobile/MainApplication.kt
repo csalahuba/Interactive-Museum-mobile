@@ -16,9 +16,8 @@ import expo.modules.ReactNativeHostWrapper
 
 class MainApplication : Application(), ReactApplication {
 
-<<<<<<< HEAD
-  override val reactNativeHost: ReactNativeHost = ReactNativeHostWrapper(
-<<<<<<< HEAD
+
+override val reactNativeHost: ReactNativeHost = ReactNativeHostWrapper(
     this,
     object : DefaultReactNativeHost(this) {
       override fun getPackages(): List<ReactPackage> {
@@ -33,36 +32,6 @@ class MainApplication : Application(), ReactApplication {
       override val isNewArchEnabled: Boolean = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED
       override val isHermesEnabled: Boolean = BuildConfig.IS_HERMES_ENABLED
     }
-=======
-        this,
-        object : DefaultReactNativeHost(this) {
-          override fun getPackages(): List<ReactPackage> {
-            val packages = PackageList(this).packages
-            // Packages that cannot be autolinked yet can be added manually here, for example:
-            // packages.add(MyReactNativePackage())
-            return packages
-          }
-=======
-  override val reactNativeHost: ReactNativeHost =
-          ReactNativeHostWrapper(
-                  this,
-                  object : DefaultReactNativeHost(this) {
-                    override fun getPackages(): List<ReactPackage> {
-                      val packages = PackageList(this).packages
-                      // Packages that cannot be autolinked yet can be added manually here, for
-                      // example:
-                      // packages.add(MyReactNativePackage())
-                      return packages
-                    }
->>>>>>> a52c6f2 (Chaged the expo-maps to react-native-maps, added current position, and custom map style)
-
-                    override fun getJSMainModuleName(): String = ".expo/.virtual-metro-entry"
-
-                    override fun getUseDeveloperSupport(): Boolean = BuildConfig.DEBUG
-
-          override val isNewArchEnabled: Boolean = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED
-          override val isHermesEnabled: Boolean = BuildConfig.IS_HERMES_ENABLED
-      }
   )
 
   override val reactHost: ReactHost
