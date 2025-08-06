@@ -1,7 +1,8 @@
+import MyText from '@/src/components/MyText';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'tamagui';
+import { View } from 'tamagui';
 import { getBeacons } from '../src/api/services/beaconService';
 import MyButton from '../src/components/MyButton';
 
@@ -23,7 +24,7 @@ export default function Home() {
       <MyButton title={t('homeScreen.Interactive')} onPress={() => router.push('/tabs/Interactive/Questionnaire')} />
       <MyButton title={t('homeScreen.Settings')} onPress={() => router.push('/Settings')} />
       <MyButton title={t('default.Back')} onPress={() => router.push('/MuseumInfo')} />
-      <Text>{beaconData}</Text>
+      <MyText>{beaconData}</MyText>
     </View>
   );
 }

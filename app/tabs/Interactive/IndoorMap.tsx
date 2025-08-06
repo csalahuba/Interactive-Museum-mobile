@@ -1,12 +1,13 @@
+import MyText from '@/src/components/MyText';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'tamagui';
+import { View } from 'tamagui';
 
 
 export default function IndoorMap() {
     const { t } = useTranslation();
     return (
         <View>
-            <Text>{t('indoorMap.IndoorMap')}</Text>
+            <MyText>{t('indoorMap.IndoorMap')}</MyText>
         </View>
     );
 }
