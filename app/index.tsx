@@ -3,7 +3,6 @@ import mapStyle from '@/src/constants/mapStyle.json';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Image, SafeAreaView, StyleSheet, View } from 'react-native';
 import MapView, { Marker, PROVIDER_GOOGLE, Region } from 'react-native-maps';
 import Toast from 'react-native-simple-toast';
@@ -11,7 +10,6 @@ import Toast from 'react-native-simple-toast';
 
 export default function StreetMap() {
     const router = useRouter();
-    const { t } = useTranslation();
     const [museumData, setMuseumData] = useState([]);
 
     const [location, setLocation] = useState<Location.LocationObject | null>(null);
@@ -21,9 +19,9 @@ export default function StreetMap() {
         getMuseums()
             .then((response) => {
                 setMuseumData(response);
-                console.log(JSON.stringify(response))
+                console.log(JSON.stringify(response));
             })
-            .catch((err) => {
+            .catch(() => {
                 Toast.show("Can't load museums!", Toast.LONG);
             });
     }, []);
@@ -124,6 +122,7 @@ const styles = StyleSheet.create({
     mapContainer: {
         flex: 1
     },
+    // eslint-disable-next-line react-native/no-color-literals
     markerBubble: {
         width: 50,
         height: 50,
