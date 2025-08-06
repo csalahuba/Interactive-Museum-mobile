@@ -2,8 +2,7 @@ import MyButton from '@/src/components/MyButton';
 import mapStyle from '@/src/constants/mapStyle.json';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useEffect, useRef, useState } from 'react';
 import { SafeAreaView, StyleSheet } from 'react-native';
 import MapView, { PROVIDER_GOOGLE, Region } from 'react-native-maps';
 import Toast from 'react-native-simple-toast';
@@ -11,10 +10,22 @@ import Toast from 'react-native-simple-toast';
 
 export default function StreetMap() {
     const router = useRouter();
-    const { t } = useTranslation();
+    const [museumData, setMuseumData] = useState([]);
 
     const [location, setLocation] = useState<Location.LocationObject | null>(null);
     const mapRef = useRef<MapView>(null);
+
+    useEffect(() => {
+        getMuseums()
+            .then((response) => {
+                setMuseumData(response);
+                console.log(JSON.stringify(response));
+            })
+            .catch(() => {
+                Toast.show("Can't load museums!", Toast.LONG);
+            });
+    }, []);
+
 
     useEffect(() => {
         let subscription: Location.LocationSubscription;
@@ -91,5 +102,21 @@ const styles = StyleSheet.create({
     },
     mapContainer: {
         flex: 1
-    }
+    },
+    // eslint-disable-next-line react-native/no-color-literals
+    markerBubble: {
+        width: 50,
+        height: 50,
+        borderRadius: 25,
+        backgroundColor: '#CBBD93',
+        justifyContent: 'center',
+        alignItems: 'center',
+        elevation: 4
+    },
+    markerImage: {
+        width: 44,
+        height: 44,
+        borderRadius: 22,
+        resizeMode: 'cover',
+    },
 });
