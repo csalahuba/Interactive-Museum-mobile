@@ -1,11 +1,12 @@
+import MyText from '@/src/components/MyText';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'tamagui';
+import { View } from 'tamagui';
 
 export default function DefaultDetails() {
     const { t } = useTranslation();
     return (
         <View>
-            <Text>{t('defaultDetails.DefaultDetails')}</Text>
+            <MyText>{t('defaultDetails.DefaultDetails')}</MyText>
         </View>
     );
 }

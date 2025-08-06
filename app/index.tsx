@@ -2,35 +2,12 @@ import MyButton from '@/src/components/MyButton';
 import mapStyle from '@/src/constants/mapStyle.json';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView, StyleSheet } from 'react-native';
 import MapView, { PROVIDER_GOOGLE, Region } from 'react-native-maps';
 import Toast from 'react-native-simple-toast';
 
-<<<<<<< HEAD
-export default function Home() {
-    const [beaconData, setBeaconData] = useState("");
-
-    useEffect(() => {
-        getBeacons()
-            .then((response) => {
-                setBeaconData(JSON.stringify(response.data));
-            });
-    });
-
-    const router = useRouter();
-    const { t } = useTranslation();
-    return (
-        <View>
-            <MyButton title={t('homeScreen.Default')} onPress={() => router.push('/tabs/Default/Default')} />
-            <MyButton title={t('homeScreen.Interactive')} onPress={() => router.push('/tabs/Interactive/StreetMap')} />
-            <MyButton title={t('homeScreen.Settings')} onPress={() => router.push('/Settings')} />
-            <Text>{beaconData}</Text>
-        </View>
-    );
-}
-=======
 
 export default function StreetMap() {
     const router = useRouter();
@@ -116,4 +93,3 @@ const styles = StyleSheet.create({
         flex: 1
     }
 });
->>>>>>> 43a9ace (Changed the navigation and changed the map style)
