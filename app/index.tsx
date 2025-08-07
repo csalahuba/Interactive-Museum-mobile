@@ -1,13 +1,12 @@
 import { getMuseums } from '@/src/api/services/museumService';
-import MyButton from '@/src/components/MyButton';
 import mapStyle from '@/src/constants/mapStyle.json';
 import themes from '@/src/design/themes/themes';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, SafeAreaView, StyleSheet, View } from 'react-native';
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import { Image, SafeAreaView, StyleSheet, TextInput, View } from 'react-native';
+import MapView, { Marker, PROVIDER_GOOGLE, Region } from 'react-native-maps';
 import Toast from 'react-native-simple-toast';
 
 
@@ -15,6 +14,8 @@ export default function StreetMap() {
     const { t } = useTranslation();
     const router = useRouter();
     const [museumData, setMuseumData] = useState([]);
+    const [searchQuery, setSearchQuery] = useState('');
+
     const [location, setLocation] = useState<Location.LocationObject | null>(null);
     const mapRef = useRef<MapView>(null);
 
@@ -26,15 +27,30 @@ export default function StreetMap() {
     });
 
     useEffect(() => {
-        getMuseums(getBoundingBox(region).latMin, getBoundingBox(region).lonMin, getBoundingBox(region).latMax, getBoundingBox(region).lonMax)
-            .then((response) => {
-                setMuseumData(response);
-                console.log(JSON.stringify(response));
-            })
-            .catch(() => {
-                Toast.show("Can't load museums!", Toast.LONG);
-            });
-    }, [region]);
+        setSearchQuery(searchQuery.trim());
+
+        if (region.latitudeDelta < 0.05 && searchQuery === '') {
+            getMuseums(undefined, undefined, undefined, undefined, getBoundingBox(region).latMin, getBoundingBox(region).lonMin, getBoundingBox(region).latMax, getBoundingBox(region).lonMax)
+                .then((response) => {
+                    setMuseumData(response);
+                    console.log(JSON.stringify(response));
+                })
+                .catch(() => {
+                    setMuseumData([]);
+                    Toast.show("Can't load museums!", Toast.LONG);
+                });
+        } else if (region.latitudeDelta < 0.05 && searchQuery !== '') {
+            getMuseums(undefined, undefined, searchQuery, undefined, undefined, undefined, undefined, undefined)
+                .then((response) => {
+                    setMuseumData(response);
+                    console.log(JSON.stringify(response));
+                })
+                .catch(() => {
+                    setMuseumData([]);
+                    Toast.show("Can't load museums!", Toast.LONG);
+                });
+        }
+    }, [region, searchQuery]);
 
 
     useEffect(() => {
@@ -80,7 +96,6 @@ export default function StreetMap() {
 
     return (
         <SafeAreaView style={styles.container}>
-
             <MapView
                 ref={mapRef}
                 provider={PROVIDER_GOOGLE}
@@ -90,8 +105,11 @@ export default function StreetMap() {
                 showsMyLocationButton
                 customMapStyle={mapStyle}
                 onRegionChangeComplete={(newRegion) => {
-                    setRegion(newRegion);
+                    if (hasRegionChangedSignificantly(region, newRegion)) {
+                        setRegion(newRegion);
+                    }
                 }}
+
             >
                 {region.latitudeDelta < 0.05 && museumData ? museumData.map((museum: any, index) => (
                     <Marker
@@ -114,7 +132,12 @@ export default function StreetMap() {
                     </Marker>
                 )) : null}
             </MapView>
-            <MyButton title={t('streetMap.Next')} onPress={() => router.push('/MuseumInfo')} />
+            <TextInput
+                placeholder='Search Museum'
+                placeholderTextColor={themes.light.text}
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+                style={{ position: "absolute", top: 22, backgroundColor: '#CBBD93DD', width: 300, height: 40, left: 10, color: themes.light.text, borderRadius: 20 }} />
         </SafeAreaView>
 
     );
@@ -131,6 +154,14 @@ function getBoundingBox(region: any) {
         lonMax: region.longitude + lonDelta,
     };
 }
+
+function hasRegionChangedSignificantly(oldRegion: Region, newRegion: Region): boolean {
+    const latDiff = Math.abs(oldRegion.latitude - newRegion.latitude);
+    const lonDiff = Math.abs(oldRegion.longitude - newRegion.longitude);
+
+    return latDiff > 0.002 || lonDiff > 0.002;
+}
+
 
 const styles = StyleSheet.create({
     container: {
