@@ -1,22 +1,32 @@
+import { getMuseums } from '@/src/api/services/museumService';
 import MyButton from '@/src/components/MyButton';
 import mapStyle from '@/src/constants/mapStyle.json';
+import themes from '@/src/design/themes/themes';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { SafeAreaView, StyleSheet } from 'react-native';
-import MapView, { PROVIDER_GOOGLE, Region } from 'react-native-maps';
+import { useTranslation } from 'react-i18next';
+import { Image, SafeAreaView, StyleSheet, View } from 'react-native';
+import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import Toast from 'react-native-simple-toast';
 
 
 export default function StreetMap() {
+    const { t } = useTranslation();
     const router = useRouter();
     const [museumData, setMuseumData] = useState([]);
-
     const [location, setLocation] = useState<Location.LocationObject | null>(null);
     const mapRef = useRef<MapView>(null);
 
+    const [region, setRegion] = useState({
+        latitude: location?.coords.latitude ?? 46.539621,
+        longitude: location?.coords.longitude ?? 24.544759,
+        latitudeDelta: 0.005,
+        longitudeDelta: 0.005,
+    });
+
     useEffect(() => {
-        getMuseums()
+        getMuseums(getBoundingBox(region).latMin, getBoundingBox(region).lonMin, getBoundingBox(region).latMax, getBoundingBox(region).lonMax)
             .then((response) => {
                 setMuseumData(response);
                 console.log(JSON.stringify(response));
@@ -24,7 +34,7 @@ export default function StreetMap() {
             .catch(() => {
                 Toast.show("Can't load museums!", Toast.LONG);
             });
-    }, []);
+    }, [region]);
 
 
     useEffect(() => {
@@ -68,31 +78,58 @@ export default function StreetMap() {
         }
     }, []);
 
-    const region: Region = {
-        latitude: location?.coords.latitude ?? 47.4979,
-        longitude: location?.coords.longitude ?? 19.0402,
-        latitudeDelta: 0.005,
-        longitudeDelta: 0.005,
-    };
-
-
     return (
         <SafeAreaView style={styles.container}>
 
             <MapView
                 ref={mapRef}
                 provider={PROVIDER_GOOGLE}
-                initialRegion={region}
+                region={region}
                 style={styles.mapContainer}
                 showsUserLocation
                 showsMyLocationButton
                 customMapStyle={mapStyle}
+                onRegionChangeComplete={(newRegion) => {
+                    setRegion(newRegion);
+                }}
             >
+                {region.latitudeDelta < 0.05 && museumData ? museumData.map((museum: any, index) => (
+                    <Marker
+                        key={index}
+                        coordinate={{
+                            latitude: museum.latitude,
+                            longitude: museum.longitude
+                        }}
+                        onPress={() => router.push({
+                            pathname: '/MuseumInfo',
+                            params: { museum: JSON.stringify(museum) }
+                        })}
+                    >
+                        <View style={styles.markerBubble}>
+                            <Image
+                                source={{ uri: `data:image/jpeg;base64,${museum.museumImages[0]}` }}
+                                style={styles.markerImage}
+                            />
+                        </View>
+                    </Marker>
+                )) : null}
             </MapView>
             <MyButton title={t('streetMap.Next')} onPress={() => router.push('/MuseumInfo')} />
         </SafeAreaView>
 
     );
+}
+
+function getBoundingBox(region: any) {
+    const latDelta = region.latitudeDelta / 2;
+    const lonDelta = region.longitudeDelta / 2;
+
+    return {
+        latMin: region.latitude - latDelta,
+        latMax: region.latitude + latDelta,
+        lonMin: region.longitude - lonDelta,
+        lonMax: region.longitude + lonDelta,
+    };
 }
 
 const styles = StyleSheet.create({
@@ -103,12 +140,11 @@ const styles = StyleSheet.create({
     mapContainer: {
         flex: 1
     },
-    // eslint-disable-next-line react-native/no-color-literals
     markerBubble: {
         width: 50,
         height: 50,
         borderRadius: 25,
-        backgroundColor: '#CBBD93',
+        backgroundColor: themes.light.tab_active,
         justifyContent: 'center',
         alignItems: 'center',
         elevation: 4

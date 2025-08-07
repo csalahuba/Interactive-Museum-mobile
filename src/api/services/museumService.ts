@@ -1,11 +1,11 @@
 import apiClient from "../client";
 import ENDPOINTS from "../endpoint";
 import errorHandler from "../errorHandler";
-import { BeaconDto, MuseumDto } from "../types";
+import { MuseumDto } from "../types";
 
-export const getMuseums = (museumId?: number, artifactId?: number, museumName?: string, artifactName?: string, floor?: number, room?: number, labels?: Array<string>, beacon?: BeaconDto) => {
+export const getMuseums = (museumId?: number, artifactId?: number, museumName?: string, artifactName?: string, latitudeMin?: number, longitudeMin?: number, latitudeMax?: number, longitudeMax?: number) => {
     return apiClient.get(ENDPOINTS.museum, {
-        params: { museumId: museumId, artifactId: artifactId, museumName: museumName, artifactName: artifactName, floor: floor, room: room, labels: labels, beacon: beacon }
+        params: { museumId: museumId, artifactId: artifactId, museumName: museumName, artifactName: artifactName, latitudeMin: latitudeMin, longitudeMin: longitudeMin, latitudeMax: latitudeMax, longitudeMax: longitudeMax }
     })
         .then((response) => response.data)
         .catch((error => {
