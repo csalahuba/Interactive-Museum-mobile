@@ -5,7 +5,7 @@ import { MuseumDto } from "../types";
 
 export const getMuseums = (museumId?: number, artifactId?: number, museumName?: string, artifactName?: string, latitudeMin?: number, longitudeMin?: number, latitudeMax?: number, longitudeMax?: number) => {
     return apiClient.get(ENDPOINTS.museum, {
-        params: { museumId: museumId, artifactId: artifactId, museumName: museumName, artifactName: artifactName, latitudeMin: latitudeMin, longitudeMin: longitudeMin, latitudeMax: latitudeMax, longitudeMax: longitudeMax }
+        params: { id: museumId, museumName: museumName, latitudeMin: latitudeMin, longitudeMin: longitudeMin, latitudeMax: latitudeMax, longitudeMax: longitudeMax, artifactId: artifactId, artifactName: artifactName }
     })
         .then((response) => response.data)
         .catch((error => {
