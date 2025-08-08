@@ -5,6 +5,7 @@ import mapStyle from '@/src/constants/mapStyle.json';
 import streetMapStyle from '@/src/design/styles/streetMapStyle';
 import themes from '@/src/design/themes/themes';
 import { getBoundingBox, hasRegionChangedSignificantly } from '@/src/utils/streetMapFunctions';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -13,6 +14,7 @@ import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import Toast from 'react-native-simple-toast';
 import { Button, Text } from 'tamagui';
 
+const MUSEUM_KEY = 'chosen-museum';
 
 export default function StreetMap() {
     const router = useRouter();
@@ -144,10 +146,10 @@ export default function StreetMap() {
                             latitude: museum.latitude,
                             longitude: museum.longitude
                         }}
-                        onPress={() => router.push({
-                            pathname: '/MuseumInfo',
-                            params: { museum: JSON.stringify(museum) }
-                        })}
+                        onPress={async () => {
+                            await AsyncStorage.setItem(MUSEUM_KEY, JSON.stringify(museum));
+                            router.push('/MuseumInfo')
+                        }}
                     >
                         <MyMarker museum={museum} />
                     </Marker>
