@@ -1,9 +1,9 @@
 import { getMuseums } from '@/src/api/services/museumService';
 import MyMarker from '@/src/components/MyMarker';
-import MyText from '@/src/components/MyText';
 import MyTextInput from '@/src/components/MyTextInput';
 import mapStyle from '@/src/constants/mapStyle.json';
 import streetMapStyle from '@/src/design/styles/streetMapStyle';
+import themes from '@/src/design/themes/themes';
 import { getBoundingBox, hasRegionChangedSignificantly } from '@/src/utils/streetMapFunctions';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
@@ -11,7 +11,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { SafeAreaView } from 'react-native';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import Toast from 'react-native-simple-toast';
-import { Button } from 'tamagui';
+import { Button, Text } from 'tamagui';
 
 
 export default function StreetMap() {
@@ -159,8 +159,8 @@ export default function StreetMap() {
                 onChangeText={setSearchQuery} />
             {searchQuery !== '' &&
                 (<>
-                    <Button style={streetMapStyle.prevButton} onPress={() => focusOnMuseum(museumIndex, 'Prev')}><MyText>Prev</MyText></Button>
-                    <Button style={streetMapStyle.nextButton} onPress={() => focusOnMuseum(museumIndex, 'Next')}><MyText>Next</MyText></Button>
+                    <Button style={streetMapStyle.prevButton} onPress={() => focusOnMuseum(museumIndex, 'Prev')}><Text color={themes.light.text}>Prev</Text></Button>
+                    <Button style={streetMapStyle.nextButton} onPress={() => focusOnMuseum(museumIndex, 'Next')}><Text color={themes.light.text}>Next</Text></Button>
                 </>)}
         </SafeAreaView>
 
