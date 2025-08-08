@@ -8,13 +8,15 @@ import { useTranslation } from 'react-i18next';
 import { Image, SafeAreaView, StyleSheet, TextInput, View } from 'react-native';
 import MapView, { Marker, PROVIDER_GOOGLE, Region } from 'react-native-maps';
 import Toast from 'react-native-simple-toast';
+import { Button } from 'tamagui';
 
 
 export default function StreetMap() {
     const { t } = useTranslation();
     const router = useRouter();
-    const [museumData, setMuseumData] = useState([]);
+    const [museumData, setMuseumData] = useState<any[]>([]);
     const [searchQuery, setSearchQuery] = useState('');
+    const [museumIndex, setMuseumIndex] = useState(0);
 
     const [location, setLocation] = useState<Location.LocationObject | null>(null);
     const mapRef = useRef<MapView>(null);
@@ -26,8 +28,16 @@ export default function StreetMap() {
         longitudeDelta: 0.005,
     });
 
+    const searchRegion = {
+        latitude: location?.coords.latitude ?? null,
+        longitude: location?.coords.longitude ?? null,
+        latitudeDelta: 0.18,
+        longitudeDelta: 0.18,
+    };
+
     useEffect(() => {
         setSearchQuery(searchQuery.trim());
+        setMuseumIndex(0);
 
         if (region.latitudeDelta < 0.05 && searchQuery === '') {
             getMuseums(undefined, undefined, undefined, undefined, getBoundingBox(region).latMin, getBoundingBox(region).lonMin, getBoundingBox(region).latMax, getBoundingBox(region).lonMax)
@@ -40,7 +50,7 @@ export default function StreetMap() {
                     Toast.show("Can't load museums!", Toast.LONG);
                 });
         } else if (region.latitudeDelta < 0.05 && searchQuery !== '') {
-            getMuseums(undefined, undefined, searchQuery, undefined, undefined, undefined, undefined, undefined)
+            getMuseums(undefined, undefined, searchQuery, undefined, getBoundingBox(searchRegion).latMin, getBoundingBox(searchRegion).lonMin, getBoundingBox(searchRegion).latMax, getBoundingBox(searchRegion).lonMax)
                 .then((response) => {
                     setMuseumData(response);
                     console.log(JSON.stringify(response));
@@ -138,6 +148,39 @@ export default function StreetMap() {
                 value={searchQuery}
                 onChangeText={setSearchQuery}
                 style={{ position: "absolute", top: 22, backgroundColor: '#CBBD93DD', width: 300, height: 40, left: 10, color: themes.light.text, borderRadius: 20 }} />
+            {searchQuery !== '' &&
+                (<><Button style={{ position: 'absolute', backgroundColor: '#CBBD93DD', top: 680, height: 30, left: 100, color: themes.light.text }}
+                    onPress={() => {
+                        mapRef.current?.animateCamera({
+                            center: {
+                                latitude: museumData[museumIndex].latitude,
+                                longitude: museumData[museumIndex].longitude,
+                            },
+                            pitch: 0,
+                            zoom: 17,
+                        }, { duration: 1000 });
+                        if (museumIndex === 0)
+                            setMuseumIndex(museumData.length - 1);
+                        else
+                            setMuseumIndex(museumIndex - 1);
+                    }}>Prev</Button>
+                    <Button style={{ position: 'absolute', backgroundColor: '#CBBD93DD', top: 680, height: 30, left: 220, color: themes.light.text }}
+                        onPress={() => {
+                            mapRef.current?.animateCamera({
+                                center: {
+                                    latitude: museumData[museumIndex].latitude,
+                                    longitude: museumData[museumIndex].longitude,
+                                },
+                                pitch: 0,
+                                zoom: 17,
+                            }, { duration: 1000 });
+                            if (museumIndex === museumData.length - 1)
+                                setMuseumIndex(0);
+                            else
+                                setMuseumIndex(museumIndex + 1);
+                        }}
+                    >Next</Button></>)
+            }
         </SafeAreaView>
 
     );
