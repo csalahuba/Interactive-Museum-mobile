@@ -6,6 +6,7 @@ const color = {
     tab_inactive: '#EEE8D0',
     text: '#000000',
     border: '#000000',
+    map_components: '#CBBD93DD',
 };
 
 export default color;
