@@ -3,9 +3,9 @@ import ENDPOINTS from "../endpoint";
 import errorHandler from "../errorHandler";
 import { BeaconDto, MuseumDto } from "../types";
 
-export const getMuseums = (museumId?: number, artifactId?: number, museumName?: string, artifactName?: string, floor?: number, room?: number, labels?: Array<string>, beacon?: BeaconDto) => {
+export const getMuseums = (id?: number, artifactId?: number, museumName?: string, artifactName?: string, floor?: number, room?: number, labels?: Array<string>, beacon?: BeaconDto) => {
     return apiClient.get(ENDPOINTS.museum, {
-        params: { museumId: museumId, artifactId: artifactId, museumName: museumName, artifactName: artifactName, floor: floor, room: room, labels: labels, beacon: beacon }
+        params: { id: id, artifactId: artifactId, museumName: museumName, artifactName: artifactName, floor: floor, room: room, labels: labels, beacon: beacon }
     })
         .then((response) => response.data)
         .catch((error => {

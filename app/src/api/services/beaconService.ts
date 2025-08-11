@@ -3,9 +3,9 @@ import ENDPOINTS from "../endpoint";
 import errorHandler from "../errorHandler";
 import { BeaconDto } from "../types";
 
-export const getBeacons = (id?: string, minor?: number, major?: number, label?: string, txPower?: number, powerFromOneMeter?: number) => {
+export const getBeacons = (id?: string, minor?: number, major?: number, label?: string, txPower?: number, powerFromOneMeter?: number, coordinateX?: number, coordinateY?: number) => {
     return apiClient.get(ENDPOINTS.beacon, {
-        params: { id: id, minor: minor, major: major, label: label, txPower: txPower, powerFromOneMeter: powerFromOneMeter }
+        params: { id: id, minor: minor, major: major, label: label, txPower: txPower, powerFromOneMeter: powerFromOneMeter, coordinateX: coordinateX, coordinateY: coordinateY }
     })
         .then((response) => response)
         .catch((error) => {
