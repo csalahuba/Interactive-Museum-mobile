@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Dimensions, StyleSheet } from "react-native";
 import themes from "../themes/themes";
 
 const loadingScreenStyle = StyleSheet.create({
@@ -14,6 +14,11 @@ const loadingScreenStyle = StyleSheet.create({
         opacity: 0.8,
         width: 150,
         alignSelf: 'center'
+    },
+    videoView: {
+        flex: 1,
+        height: Dimensions.get('window').height,
+        width: Dimensions.get('window').width + 74
     }
 });
 

@@ -6,13 +6,12 @@ import { SplashScreen, Stack } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, StyleSheet } from 'react-native';
+import { ActivityIndicator } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { View } from 'tamagui';
-import { clearTimeout, setTimeout } from "timers";
 import AppProvider from '../src/provider/TamaguiProvider';
 
-const videoSource = '../assets/videos/backgroundVideo.mp4';
+const videoSource = require('../assets/videos/backgroundVideo.mp4');
 
 export default function RootLayout() {
   const { t } = useTranslation();
@@ -41,9 +40,9 @@ export default function RootLayout() {
     return (
       <AppProvider>
         <View style={loadingScreenStyle.container}>
-          <VideoView player={player} style={StyleSheet.absoluteFill} onLayout={onVideoReady} allowsFullscreen allowsPictureInPicture nativeControls={false} />
+          <VideoView player={player} style={loadingScreenStyle.videoView} onLayout={onVideoReady} allowsFullscreen allowsPictureInPicture nativeControls={false} />
           <View style={loadingScreenStyle.overlay}>
-            <MyTitle title={'Interactive museum'} marginBottom={380} marginTop={250} />
+            <MyTitle title={'Interactive\n  museum'} marginBottom={430} marginTop={250} />
             {isLoading ? (
               <ActivityIndicator size="large" color={themes.light.primary} />
             ) : (

@@ -4,12 +4,11 @@ import { useRouter } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet } from 'react-native';
 import { Text, View } from 'tamagui';
 import { getBeacons } from '../src/api/services/beaconService';
 import MyButton from '../src/components/MyButton';
 
-const videoSource = '../assets/videos/backgroundVideo.mp4';
+const videoSource = require('../assets/videos/backgroundVideo.mp4');
 
 export default function Home() {
   const [beaconData, setBeaconData] = useState("");
@@ -31,13 +30,13 @@ export default function Home() {
   const { t } = useTranslation();
   return (
     <View style={chooseModeStyle.container}>
-      <VideoView player={player} style={StyleSheet.absoluteFill} allowsFullscreen allowsPictureInPicture nativeControls={false}></VideoView>
-      <MyTitle title={'Choose mode'} marginTop={150} />
+      <VideoView player={player} style={chooseModeStyle.videoView} allowsFullscreen allowsPictureInPicture nativeControls={false}></VideoView>
+      <MyButton title={t('default.Back')} style={chooseModeStyle.back_button} onPress={() => router.push('/MuseumInfo')} />
       <View style={chooseModeStyle.overlay}>
+        <MyTitle title={'Choose mode'} marginTop={150} marginBottom={50} />
         <MyButton title={t('homeScreen.Default')} style={chooseModeStyle.buttons} onPress={() => router.push('/tabs/Default/Default')} />
         <MyButton title={t('homeScreen.Interactive')} style={chooseModeStyle.buttons} onPress={() => router.push('/tabs/Interactive/Questionnaire')} />
         <MyButton title={t('homeScreen.Settings')} style={chooseModeStyle.buttons} onPress={() => router.push('/Settings')} />
-        <MyButton title={t('default.Back')} style={chooseModeStyle.buttons} onPress={() => router.push('/MuseumInfo')} />
         <Text>{beaconData}</Text>
       </View>
     </View>

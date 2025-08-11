@@ -16,7 +16,7 @@ const MyTitle: React.FC<MyTextProps> = ({ title, marginTop, marginBottom }) => {
             fontSize={typography.size.xxl}
             fontWeight={typography.weight.bold}
             fontFamily={typography.family}
-            lineHeight={typography.lineHeight.xl}
+            lineHeight={typography.lineHeight.xxl}
             marginTop={marginTop ? marginTop : null}
             marginBottom={marginBottom ? marginBottom : null}
             alignSelf="center"

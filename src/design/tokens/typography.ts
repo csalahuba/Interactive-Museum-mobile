@@ -7,7 +7,7 @@ const typography = createFont({
         m: 16,
         l: 20,
         xl: 24,
-        xxl: 36,
+        xxl: 44,
         true: 16,
     },
     weight: {
@@ -19,6 +19,7 @@ const typography = createFont({
         m: 24,
         l: 28,
         xl: 32,
+        xxl: 44,
         true: 16,
     },
 });
