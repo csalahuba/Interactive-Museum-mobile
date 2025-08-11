@@ -7,6 +7,7 @@ const color = {
     text: '#000000',
     border: '#000000',
     map_components: '#CBBD93DD',
+    video_background: '#000000'
 };
 
 export default color;

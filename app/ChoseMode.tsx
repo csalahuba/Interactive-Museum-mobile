@@ -9,7 +9,7 @@ import { Text, View } from 'tamagui';
 import { getBeacons } from '../src/api/services/beaconService';
 import MyButton from '../src/components/MyButton';
 
-const videoSource = require('../assets/videos/backgroundVideo.mp4');
+const videoSource = '../assets/videos/backgroundVideo.mp4';
 
 export default function Home() {
   const [beaconData, setBeaconData] = useState("");
@@ -32,7 +32,7 @@ export default function Home() {
   return (
     <View style={chooseModeStyle.container}>
       <VideoView player={player} style={StyleSheet.absoluteFill} allowsFullscreen allowsPictureInPicture nativeControls={false}></VideoView>
-      <MyTitle marginTop={150}>Choose mode</MyTitle>
+      <MyTitle title={'Choose mode'} marginTop={150} />
       <View style={chooseModeStyle.overlay}>
         <MyButton title={t('homeScreen.Default')} style={chooseModeStyle.buttons} onPress={() => router.push('/tabs/Default/Default')} />
         <MyButton title={t('homeScreen.Interactive')} style={chooseModeStyle.buttons} onPress={() => router.push('/tabs/Interactive/Questionnaire')} />

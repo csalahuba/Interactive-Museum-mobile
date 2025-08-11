@@ -9,9 +9,10 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { View } from 'tamagui';
+import { clearTimeout, setTimeout } from "timers";
 import AppProvider from '../src/provider/TamaguiProvider';
 
-const videoSource = require('../assets/videos/backgroundVideo.mp4');
+const videoSource = '../assets/videos/backgroundVideo.mp4';
 
 export default function RootLayout() {
   const { t } = useTranslation();
@@ -42,7 +43,7 @@ export default function RootLayout() {
         <View style={loadingScreenStyle.container}>
           <VideoView player={player} style={StyleSheet.absoluteFill} onLayout={onVideoReady} allowsFullscreen allowsPictureInPicture nativeControls={false} />
           <View style={loadingScreenStyle.overlay}>
-            <MyTitle marginBottom={380} marginTop={250}>Interactive Museum</MyTitle>
+            <MyTitle title={'Interactive museum'} marginBottom={380} marginTop={250} />
             {isLoading ? (
               <ActivityIndicator size="large" color={themes.light.primary} />
             ) : (

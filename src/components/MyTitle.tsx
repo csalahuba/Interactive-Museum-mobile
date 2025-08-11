@@ -4,12 +4,12 @@ import themes from "../design/themes/themes";
 import typography from "../design/tokens/typography";
 
 type MyTextProps = {
-    children: React.ReactNode,
+    title: string,
     marginTop?: number,
     marginBottom?: number
 };
 
-const MyTitle: React.FC<MyTextProps> = ({ children, marginTop, marginBottom }) => {
+const MyTitle: React.FC<MyTextProps> = ({ title, marginTop, marginBottom }) => {
     return (
         <Text
             color={themes.light.primary}
@@ -21,7 +21,7 @@ const MyTitle: React.FC<MyTextProps> = ({ children, marginTop, marginBottom }) =
             marginBottom={marginBottom ? marginBottom : null}
             alignSelf="center"
         >
-            {children}
+            {title}
         </Text>
     );
 };

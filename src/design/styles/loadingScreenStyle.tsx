@@ -1,9 +1,10 @@
 import { StyleSheet } from "react-native";
+import themes from "../themes/themes";
 
 const loadingScreenStyle = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: 'black',
+        backgroundColor: themes.light.video_background,
     },
     overlay: {
         position: 'absolute',
