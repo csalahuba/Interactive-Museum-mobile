@@ -148,7 +148,7 @@ export default function StreetMap() {
                         }}
                         onPress={async () => {
                             await AsyncStorage.setItem(MUSEUM_KEY, JSON.stringify(museum));
-                            router.push('/MuseumInfo')
+                            router.push('/MuseumInfo');
                         }}
                     >
                         <MyMarker museum={museum} />
