@@ -1,5 +1,4 @@
 import { StyleSheet } from "react-native";
-import themes from "../themes/themes";
 
 const loadingScreenStyle = StyleSheet.create({
     container: {
@@ -7,21 +6,13 @@ const loadingScreenStyle = StyleSheet.create({
         backgroundColor: 'black',
     },
     overlay: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: 'rgba(0,0,0,0.4)',
+        position: 'absolute',
+        alignSelf: 'center',
     },
-    title: {
-        fontSize: 32,
-        color: themes.light.primary,
-        fontWeight: 'bold',
-        marginBottom: 40,
-    },
-    activityIndicator: {
-        height: 30,
-        width: 30,
-        color: themes.light.primary
+    button: {
+        opacity: 0.8,
+        width: 150,
+        alignSelf: 'center'
     }
 });
 
