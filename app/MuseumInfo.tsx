@@ -20,7 +20,7 @@ export default function MuseumInfo() {
                     setMuseum(JSON.parse(mus));
             })
             .catch((e) => {
-                console.error('Language detection failed:', e);
+                console.error('Can\'t load museum:', e);
             });
     }, []);
 
