@@ -9,6 +9,11 @@ const artifactDetailStyle = StyleSheet.create({
         borderColor: themes.light.border,
         borderRadius: 12,
         margin: 5
+    },
+    ImageScroll: {
+        backgroundColor: themes.light.secondary,
+        margin: 5,
+        borderRadius: 8
     }
 });
 
