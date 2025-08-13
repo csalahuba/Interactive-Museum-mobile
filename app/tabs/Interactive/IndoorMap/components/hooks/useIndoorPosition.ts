@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { NativeEventEmitter, NativeModules } from "react-native";
+import beaconService from "../../../../../src/api/services/beaconService";
 import { KalmanFilter } from "../KalmanFilter";
-import { getBeacons } from "../../../../../src/api/services/beaconService";
-const MAX_DISTANCE = 8;
 
-function weightedCentroid(beacons: string | any[]) {
+const MAX_DISTANCE = 8;
+const MIN_BEACONS_FOR_POSITION = 3;
+
+function weightedCentroid(beacons: any[]) {
     if (beacons.length === 0) return null;
 
     const WEIGHT_EXPONENT = 1.5;
@@ -28,50 +30,72 @@ function weightedCentroid(beacons: string | any[]) {
     return totalWeight > 0 ? { x: x / totalWeight, y: y / totalWeight } : null;
 }
 
-export function useIndoorPosition(museumId?: number) {
+export function useIndoorPosition() {
     const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
-    const [beaconMeta, setBeaconMeta] = useState<any[]>([]); // Beacon metaadatok
+    const [beaconMeta, setBeaconMeta] = useState<any[]>([]);
+    const lastBeacons = useRef<any[]>([]);
     const kalmanX = useRef(new KalmanFilter({ R: 1, Q: 3 }));
     const kalmanY = useRef(new KalmanFilter({ R: 1, Q: 3 }));
 
-    // Beacon metaadatok lekérése a beaconService-ből
     useEffect(() => {
         async function fetchBeaconMeta() {
             try {
-                const beacons = await getBeacons(); // Opcionális szűrőket is megadhatsz, pl. { museumId }
-                setBeaconMeta(beacons.data); // Feltételezve, hogy a getBeacons a response.data-ban adja vissza az adatokat
-            } catch (error) {
-                console.error("Hiba a beacon metaadatok lekérdezésekor:", error);
+                const response = await beaconService.getBeacons();
+                const metaData = (response.data || []).map((b: any) => ({
+                    id: b.id,
+                    uuid: b.uuid,
+                    major: b.major,
+                    minor: b.minor,
+                    x: b.coordinateX,
+                    y: b.coordinateY
+                }));
+                setBeaconMeta(metaData);
+            } catch (err) {
+                console.error("Beacon metaadatok betöltése sikertelen:", err);
             }
         }
+
         fetchBeaconMeta();
-    }, [museumId]);
+    }, []);
 
     useEffect(() => {
+        if (beaconMeta.length === 0) return;
+
         const eventEmitter = new NativeEventEmitter(NativeModules.BeaconScanner);
         const subscription = eventEmitter.addListener("onBeaconsDetected", (data) => {
-            const beacons = data
-                .filter((beacon: { distance: number }) => beacon.distance > 0 && beacon.distance <= MAX_DISTANCE)
-                .map((beacon: { uuid: string; major: number; minor: number; distance: any }) => {
+            const detected = data
+                .filter((b: any) => b.distance > 0 && b.distance <= MAX_DISTANCE)
+                .map((b: any) => {
                     const meta = beaconMeta.find(
-                        (b) => b.uuid === beacon.uuid && b.major === beacon.major && b.minor === beacon.minor
+                        (m) => m.major === b.major && m.minor === b.minor
                     );
                     if (!meta) return null;
-                    return {
-                        id: `${beacon.uuid}-${beacon.major}-${beacon.minor}`,
-                        x: meta.x,
-                        y: meta.y,
-                        r: beacon.distance
-                    };
+                    return { x: meta.x, y: meta.y, r: b.distance };
                 })
-                .filter(Boolean);
-            console.log("Detected beacons:", beacons);
-            const newPos = weightedCentroid(beacons);
+                .filter((b: any) => b !== null);
 
-            if (newPos) {
-                const filteredX = kalmanX.current.filter(newPos.x);
-                const filteredY = kalmanY.current.filter(newPos.y);
-                setPosition({ x: filteredX, y: filteredY });
+            detected.forEach((beacon: { x: any; y: any; r: any; }) => {
+                const index = lastBeacons.current.findIndex(
+                    (b) => b.x === beacon.x && b.y === beacon.y
+                );
+                if (index >= 0) {
+                    lastBeacons.current[index].r = beacon.r;
+                } else {
+                    lastBeacons.current.push(beacon);
+                }
+            });
+
+            const beaconsForPosition = [...lastBeacons.current]
+                .sort((a, b) => a.r - b.r)
+                .slice(0, MIN_BEACONS_FOR_POSITION);
+
+            if (beaconsForPosition.length >= MIN_BEACONS_FOR_POSITION) {
+                const newPos = weightedCentroid(beaconsForPosition);
+                if (newPos) {
+                    const filteredX = kalmanX.current.filter(newPos.x);
+                    const filteredY = kalmanY.current.filter(newPos.y);
+                    setPosition({ x: filteredX, y: filteredY });
+                }
             }
         });
 

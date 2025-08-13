@@ -2,9 +2,15 @@ import React from 'react';
 import { Circle, Text } from 'react-native-svg';
 
 type Beacon = {
-    id: string | number;
-    x: number;
-    y: number;
+    id: number;
+    uuid: string;
+    major: number;
+    minor: number;
+    rssi: number;
+    distance: number;
+    lastSeen: number;
+    coordinateX: number;
+    coordinateY: number;
 };
 
 type Room = {
@@ -43,8 +49,6 @@ function meterToSvgCoords(
     const svgX = (mapWidthSvg / safeMapWidthMeters) * xMeters;
     const svgY = (mapHeightSvg / safeMapHeightMeters) * yMeters;
 
-    console.log('worldToSvgCoords:', { xMeters, yMeters, svgX, svgY, mapWidthMeters, mapHeightMeters });
-
     return { svgX, svgY };
 }
 
@@ -57,21 +61,18 @@ export default function OverlayPoints({
     svgWidth,
     svgHeight,
 }: OverlayPointsProps) {
-    console.log('OverlayPoints:', { beacons, rooms, user, mapWidthMeters, mapHeightMeters });
-
     return (
         <>
-            {beacons.length > 0 ? (
+            {beacons.length > 0 &&
                 beacons.map(b => {
                     const { svgX, svgY } = meterToSvgCoords(
-                        b.x,
-                        b.y,
+                        b.coordinateX,
+                        b.coordinateY,
                         mapWidthMeters,
                         mapHeightMeters,
                         svgWidth,
                         svgHeight
                     );
-                    console.log('Rendering beacon:', { id: b.id, svgX, svgY });
                     return (
                         <Circle
                             key={b.id}
@@ -84,10 +85,8 @@ export default function OverlayPoints({
                         />
                     );
                 })
-            ) : (
-                console.log('No beacons to render')
-            )}
-            {rooms.length > 0 ? (
+            }
+            {rooms.length > 0 &&
                 rooms.map(r => {
                     const { svgX, svgY } = meterToSvgCoords(
                         r.x,
@@ -97,7 +96,6 @@ export default function OverlayPoints({
                         svgWidth,
                         svgHeight
                     );
-                    console.log('Rendering room:', { id: r.id, name: r.name, svgX, svgY });
                     return (
                         <Text
                             key={r.id}
@@ -106,39 +104,30 @@ export default function OverlayPoints({
                             fontSize={16}
                             fill="green"
                             textAnchor="middle"
-                        >
-                            {r.name}
-                        </Text>
-                    );
-                })
-            ) : (
-                console.log('No rooms to render')
-            )}
-            {user ? (
-                (() => {
-                    const { svgX, svgY } = meterToSvgCoords(
-                        user.x,
-                        user.y,
-                        mapWidthMeters,
-                        mapHeightMeters,
-                        svgWidth,
-                        svgHeight
-                    );
-                    console.log('Rendering user position:', { svgX, svgY });
-                    return (
-                        <Circle
-                            cx={svgX}
-                            cy={svgY}
-                            r={10}
-                            fill="red"
-                            stroke="white"
-                            strokeWidth={1}
                         />
                     );
-                })()
-            ) : (
-                console.log('No user position to render')
-            )}
+                })
+            }
+            {user && (() => {
+                const { svgX, svgY } = meterToSvgCoords(
+                    user.x,
+                    user.y,
+                    mapWidthMeters,
+                    mapHeightMeters,
+                    svgWidth,
+                    svgHeight
+                );
+                return (
+                    <Circle
+                        cx={svgX}
+                        cy={svgY}
+                        r={10}
+                        fill="red"
+                        stroke="white"
+                        strokeWidth={1}
+                    />
+                );
+            })()}
         </>
     );
 }

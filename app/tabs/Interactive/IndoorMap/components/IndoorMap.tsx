@@ -1,15 +1,16 @@
+/* eslint-disable react-native/no-color-literals */
 /* eslint-disable react-native/no-inline-styles */
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import type { EmitterSubscription } from 'react-native';
-import { NativeModules, PermissionsAndroid, Platform, View } from 'react-native';
+import { NativeModules, PermissionsAndroid, Platform, Text, View } from 'react-native';
+import base64 from 'react-native-base64';
 import Toast from 'react-native-simple-toast';
-import { G, Svg } from 'react-native-svg';
+import { G, Svg, SvgXml } from 'react-native-svg';
 import SvgPanZoom from 'react-native-svg-pan-zoom';
+import { getBeacons } from '../../../../src/api/services/beaconService';
+import { getMuseums } from '../../../../src/api/services/museumService';
 import { useIndoorPosition } from './hooks/useIndoorPosition';
 import OverlayPoints from './OverlayPoints';
-import museumService from '../../../../src/api/services/museumService'; // API hívásokhoz
 
 const { BeaconModule } = NativeModules;
 
@@ -23,10 +24,7 @@ async function requestPermissions() {
                 PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT,
                 PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
             ]);
-
-            return Object.values(granted).every(
-                (v) => v === PermissionsAndroid.RESULTS.GRANTED
-            );
+            return Object.values(granted).every(v => v === PermissionsAndroid.RESULTS.GRANTED);
         } catch (err) {
             Toast.show('Engedélyezési hiba: ' + err, Toast.SHORT);
             return false;
@@ -36,14 +34,13 @@ async function requestPermissions() {
 }
 
 export default function IndoorMap() {
-    const navigation = useNavigation<NativeStackNavigationProp<any>>();
+    const navigation = useNavigation();
     const position = useIndoorPosition();
-
-    const [museumData, setMuseumData] = useState<any>(null);
+    const [floorPlanXml, setFloorPlanXml] = useState('');
+    const [beacons, setBeacons] = useState<any[]>([]);
+    const [museum, setMuseum] = useState<any>(null);
 
     useEffect(() => {
-        let subscription: EmitterSubscription | undefined;
-
         async function init() {
             const hasPermission = await requestPermissions();
             if (!hasPermission) {
@@ -52,15 +49,29 @@ export default function IndoorMap() {
             }
 
             try {
-                // Adatok lekérése adatbázisból
-                const data = await museumService.getMuseums();
-                if (data && data.length > 0) {
-                    setMuseumData(data[0]); // egyelőre csak az elsőt vesszük
+                const museumsResponse = await getMuseums(1);
+                if (museumsResponse && museumsResponse.length > 0) {
+                    setMuseum(museumsResponse[0]);
+
+                    if (museumsResponse) {
+                        let decoded = base64.decode(museumsResponse[0].floorPlan)
+                            .replace(/<\?xml.*?\?>\s*/gi, '')
+                            .replace(/<!DOCTYPE.*?>\s*/gi, '')
+                            .trim();
+
+                        setFloorPlanXml(decoded);
+                    } else {
+                        Toast.show('Nincs érvényes térkép adat', Toast.LONG);
+                    }
                 }
 
+                const beaconResponse = await getBeacons();
+                setBeacons(beaconResponse.data);
                 await BeaconModule.startScanning();
                 Toast.show('Beacon szkennelés elindult', Toast.SHORT);
+
             } catch (e) {
+                console.error(e);
                 Toast.show('Hiba: ' + e, Toast.LONG);
             }
         }
@@ -68,47 +79,49 @@ export default function IndoorMap() {
         init();
 
         const unsubscribe = navigation.addListener('beforeRemove', () => {
-            subscription?.remove();
             BeaconModule.stopScanning();
             Toast.show('Beacon szkennelés leállt', Toast.SHORT);
         });
 
-        return () => {
-            unsubscribe();
-        };
+        return unsubscribe;
     }, [navigation]);
-
-    if (!museumData) {
-        return <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-            <Toast.show('Adatok betöltése...', Toast.SHORT) />
-        </View>;
+    if (!museum) {
+        return <View style={{ flex: 1, backgroundColor: '#fff' }} />;
     }
+
+    if (!museum.floorPlanWidthSvg || !museum.floorPlanHeightSvg) {
+        return (
+            <View style={{ flex: 1, backgroundColor: '#fff' }}>
+                <Text>Nincs érvényes térkép méret</Text>
+            </View>
+        );
+    }
+
 
     return (
         <View style={{ flex: 1, width: '100%', height: '100%' }}>
             <SvgPanZoom
-                canvasWidth={museumData.floorPlanWidthSvg}
-                canvasHeight={museumData.floorPlanHeightSvg}
+                canvasWidth={museum.floorPlanWidthSvg}
+                canvasHeight={museum.floorPlanHeightSvg}
                 minScale={0.1}
                 maxScale={5}
                 initialScale={1}
             >
-                <Svg width={museumData.floorPlanWidthSvg} height={museumData.floorPlanHeightSvg}>
+                <Svg width={museum.floorPlanWidthSvg} height={museum.floorPlanHeightSvg}>
                     <G>
-                        {/* Feltételezve, hogy FloorPlan SVG adatként jön (Base64 vagy XML string) */}
-                        <SvgUri
-                            uri={museumData.floorPlan}
-                            width={museumData.floorPlanWidthSvg}
-                            height={museumData.floorPlanHeightSvg}
+                        <SvgXml
+                            xml={floorPlanXml}
+                            width={museum.floorPlanWidthSvg}
+                            height={museum.floorPlanHeightSvg}
                         />
                         <OverlayPoints
-                            beacons={museumData.beacons || []}
-                            rooms={museumData.rooms || []}
+                            beacons={beacons}
+                            rooms={[]}
                             user={position ? { x: position.x, y: position.y } : undefined}
-                            mapWidthMeters={museumData.floorPlanWidth}
-                            mapHeightMeters={museumData.floorPlanHeight}
-                            svgWidth={museumData.floorPlanWidthSvg}
-                            svgHeight={museumData.floorPlanHeightSvg}
+                            mapWidthMeters={museum.floorPlanWidth}
+                            mapHeightMeters={museum.floorPlanHeight}
+                            svgWidth={museum.floorPlanWidthSvg}
+                            svgHeight={museum.floorPlanHeightSvg}
                         />
                     </G>
                 </Svg>

@@ -1,10 +1,13 @@
 export type BeaconDto = {
+    id: number,
     uuid: string,
     major: number,
     minor: number,
     txPower?: number,
     powerFromOneMeter?: number,
-    label: string
+    label: string,
+    CoordinateX: number,
+    CoordinateY: number
 };
 
 type Beacons = {
@@ -14,7 +17,9 @@ type Beacons = {
     Minor: number,
     TxPower?: number,
     PowerFromOneMeter?: number,
-    Label: string
+    Label: string,
+    CoordinateX: number,
+    CoordinateY: number
 };
 
 export type ArtifactDtoIn = {
@@ -45,11 +50,16 @@ export type MuseumDto = {
     Id: number,
     MuseumName: { key: string, value: string },
     MuseumDescription: { key: string, value: string },
-    MuseumImage: number,
+    MuseumImages: Array<string>,
     Latitude: number,
     Longitude: number,
     Artifacts: Array<ArtifactDtoOut>,
-    Beacons: Array<BeaconDto>
+    Beacons: Array<BeaconDto>,
+    FloorPlan: string,
+    FloorPlanWidth: number,
+    FloorPlanHeight: number,
+    FloorPlanWidthSvg: number,
+    FloorPlanHeightSvg: number
 };
 
 type myTypes = {

@@ -1,9 +1,9 @@
 export class KalmanFilter {
-    private R: number; // zaj (measurement noise)
-    private Q: number; // becslési hiba (process noise)
-    private A: number; // állapotátmeneti együttható
-    private B: number; // bemeneti együttható
-    private C: number; // mérési együttható
+    private R: number;
+    private Q: number;
+    private A: number;
+    private B: number;
+    private C: number;
 
     private cov: number = NaN;
     private x: number = NaN;
@@ -21,14 +21,10 @@ export class KalmanFilter {
             this.x = (1 / this.C) * z;
             this.cov = (1 / this.C) * this.R * (1 / this.C);
         } else {
-            // Prediction
             const predX = this.A * this.x + this.B * u;
             const predCov = this.A * this.cov * this.A + this.Q;
-
-            // Kalman gain
             const K = predCov * this.C / (this.C * predCov * this.C + this.R);
 
-            // Correction
             this.x = predX + K * (z - this.C * predX);
             this.cov = (1 - K * this.C) * predCov;
         }
