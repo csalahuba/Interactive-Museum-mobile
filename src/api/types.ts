@@ -21,10 +21,11 @@ export type ArtifactDtoIn = {
     Id: number,
     Floor: number,
     Room: number,
-    ArtifactName: { key: string, value: string },
-    ArtifactDescription: { key: string, value: string },
+    ArtifactName: Array<{ lang: string, text: string }>,
+    ShortArtifactDescription: Array<{ lang: string, text: string }>
+    ArtifactDescription: Array<{ lang: string, text: string }>,
     ArtifactImage: number,
-    Labels: Array<{ key: string, value: string }>,
+    Labels: Array<Array<{ lang: string, text: string }>>,
     MuseumId: number,
     Beacon?: Beacons
 };
@@ -33,18 +34,19 @@ export type ArtifactDtoOut = {
     Id: number,
     Floor: number,
     Room: number,
-    ArtifactName: { key: string, value: string },
-    ArtifactDescription: { key: string, value: string },
-    ArtifactImage: number,
-    Labels: Array<{ key: string, value: string }>,
+    ArtifactName: Array<{ lang: string, text: string }>,
+    ShortArtifactDescription: Array<{ lang: string, text: string }>
+    ArtifactDescription: Array<{ lang: string, text: string }>,
+    ArtifactImage: Array<string>,
+    Labels: Array<Array<{ lang: string, text: string }>>,
     MuseumId?: number,
     Beacon?: BeaconDto
 };
 
 export type MuseumDto = {
     Id: number,
-    MuseumName: { key: string, value: string },
-    MuseumDescription: { key: string, value: string },
+    MuseumName: Array<{ lang: string, text: string }>,
+    MuseumDescription: Array<{ lang: string, text: string }>,
     MuseumImage: number,
     LatitudeMin: number,
     LongitudeMin: number,

@@ -1,7 +1,7 @@
 import React from 'react';
 import { TouchableOpacity } from 'react-native';
 import { Image, Text } from 'tamagui';
-import artifactListStyle from '../design/styles/artifactListStyle';
+import artifactListStyle from '../design/styles/ArtifactListStyle';
 
 type MyButtonProps = {
     artifact: any,
