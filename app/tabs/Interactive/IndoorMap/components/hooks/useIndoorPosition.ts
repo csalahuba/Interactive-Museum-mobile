@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
-import { NativeEventEmitter, NativeModules } from "react-native";
-import beaconService from "../../../../../src/api/services/beaconService";
-import { KalmanFilter } from "../KalmanFilter";
+import { useEffect, useRef, useState } from 'react';
+import { NativeEventEmitter, NativeModules } from 'react-native';
+import beaconService from '../../../../../src/api/services/beaconService';
+import { KalmanFilter } from '../KalmanFilter';
 
 const MAX_DISTANCE = 8;
 const MIN_BEACONS_FOR_POSITION = 3;
@@ -51,7 +51,7 @@ export function useIndoorPosition() {
                 }));
                 setBeaconMeta(metaData);
             } catch (err) {
-                console.error("Beacon metaadatok betöltése sikertelen:", err);
+                console.error('Beacon metaadatok betöltése sikertelen:', err);
             }
         }
 
@@ -62,7 +62,7 @@ export function useIndoorPosition() {
         if (beaconMeta.length === 0) return;
 
         const eventEmitter = new NativeEventEmitter(NativeModules.BeaconScanner);
-        const subscription = eventEmitter.addListener("onBeaconsDetected", (data) => {
+        const subscription = eventEmitter.addListener('onBeaconsDetected', (data) => {
             const detected = data
                 .filter((b: any) => b.distance > 0 && b.distance <= MAX_DISTANCE)
                 .map((b: any) => {
