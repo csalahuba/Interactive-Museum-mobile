@@ -1,5 +1,5 @@
-import { StyleSheet } from "react-native";
-import themes from "../themes/themes";
+import { StyleSheet } from 'react-native';
+import themes from '../themes/themes';
 
 const streetMapStyle = StyleSheet.create({
     container: {
@@ -39,7 +39,7 @@ const streetMapStyle = StyleSheet.create({
         left: 100,
     },
     textInput: {
-        position: "absolute",
+        position: 'absolute',
         top: 22,
         backgroundColor: themes.light.map_components,
         width: 300,

@@ -1,5 +1,5 @@
-import React from "react";
-import { TamaguiProvider } from "tamagui";
+import React from 'react';
+import { TamaguiProvider } from 'tamagui';
 import config from '../design/tamagui.config';
 
 function AppProvider({ children }: { children: React.ReactNode }) {
@@ -8,7 +8,7 @@ function AppProvider({ children }: { children: React.ReactNode }) {
         throw new Error('Tamagui config is undefined');
     }
     return (
-        <TamaguiProvider config={config} defaultTheme="light">
+        <TamaguiProvider config={config} defaultTheme='light'>
             {children}
         </TamaguiProvider>
     );

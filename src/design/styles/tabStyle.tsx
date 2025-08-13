@@ -1,4 +1,4 @@
-import themes from "../themes/themes";
+import themes from '../themes/themes';
 
 const tabStyle = {
     barStyle: {

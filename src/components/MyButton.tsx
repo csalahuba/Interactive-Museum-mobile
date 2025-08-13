@@ -1,7 +1,7 @@
-import React from "react";
-import { Button, Text } from "tamagui";
-import themes from "../design/themes/themes";
-import spacing from "../design/tokens/spacing";
+import React from 'react';
+import { Button, Text } from 'tamagui';
+import themes from '../design/themes/themes';
+import spacing from '../design/tokens/spacing';
 
 type MyButtonProps = {
     title: string,

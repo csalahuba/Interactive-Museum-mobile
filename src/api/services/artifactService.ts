@@ -1,13 +1,13 @@
-import apiClient from "../client";
-import ENDPOINTS from "../endpoint";
-import errorHandler from "../errorHandler";
-import { ArtifactDtoIn, BeaconDto } from "../types";
+import apiClient from '../client';
+import ENDPOINTS from '../endpoint';
+import errorHandler from '../errorHandler';
+import { ArtifactDtoIn, BeaconDto } from '../types';
 
 
 
-export const getArtifacts = (id?: number, museumName?: string, latitude?: number, longitude?: number, artifactId?: number, artifactName?: string) => {
+export const getArtifacts = (museumId?: number, artifactId?: number, museumName?: string, artifactName?: string, floor?: number, room?: number, labels?: Array<string>, beacon?: number) => {
     return apiClient.get(ENDPOINTS.artifact, {
-        params: { id: id, museumName: museumName, latitude: latitude, longitude: longitude, artifactId: artifactId, artifactName: artifactName }
+        params: { museumId: museumId, artifactId: artifactId, museumName: museumName, artifactName: artifactName, floor: floor, room: room, labels: labels, beacon: beacon }
     })
         .then((response) => response)
         .catch((error) => {

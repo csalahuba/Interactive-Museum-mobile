@@ -1,7 +1,7 @@
-import React from "react";
-import { Image } from "react-native";
-import { View } from "tamagui";
-import streetMapStyle from "../design/styles/streetMapStyle";
+import React from 'react';
+import { Image } from 'react-native';
+import { View } from 'tamagui';
+import streetMapStyle from '../design/styles/streetMapStyle';
 
 type MyMarkerProps = {
     museum: any

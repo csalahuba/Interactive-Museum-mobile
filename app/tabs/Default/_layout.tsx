@@ -1,3 +1,4 @@
+import artifactListStyle from '@/src/design/styles/ArtifactListStyle';
 import themes from '@/src/design/themes/themes';
 import spacing from '@/src/design/tokens/spacing';
 import { SearchProvider, useSearch } from '@/src/provider/SearchProvider';
@@ -12,13 +13,13 @@ function DefaultHeader() {
 
   return (
     <>
-      <TouchableOpacity style={{ marginRight: 20 }} onPress={() => router.push('/ChoseMode')}>
-        <Ionicons name="arrow-back" size={24} color={themes.light.text} />
+      <TouchableOpacity style={artifactListStyle.header} onPress={() => router.push('/ChoseMode')}>
+        <Ionicons name='arrow-back' size={24} color={themes.light.text} />
       </TouchableOpacity>
       <Input
         value={search}
         onChangeText={setSearch}
-        placeholder="Search"
+        placeholder='Search'
         placeholderTextColor={themes.light.text}
         backgroundColor={themes.light.primary}
         borderRadius={spacing.radius.m}
@@ -32,12 +33,11 @@ function DefaultHeader() {
 
 export default function DefaultLayout() {
   const { t } = useTranslation();
-  const { search, setSearch } = useSearch();
 
   return (
     <SearchProvider>
       <Stack screenOptions={{ headerStyle: { backgroundColor: themes.light.secondary }, contentStyle: { backgroundColor: themes.light.primary } }}>
-        <Stack.Screen name='Default' options={{
+        <Stack.Screen name='ArtifactList' options={{
           headerTitle: () => (
             <DefaultHeader></DefaultHeader>
           ),

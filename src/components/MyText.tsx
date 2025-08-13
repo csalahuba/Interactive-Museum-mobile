@@ -1,7 +1,7 @@
-import React from "react";
-import { Text } from "tamagui";
-import themes from "../design/themes/themes";
-import typography from "../design/tokens/typography";
+import React from 'react';
+import { Text } from 'tamagui';
+import themes from '../design/themes/themes';
+import typography from '../design/tokens/typography';
 
 type MyTextProps = {
     children: React.ReactNode

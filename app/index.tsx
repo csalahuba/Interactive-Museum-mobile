@@ -78,7 +78,7 @@ export default function StreetMap() {
                 })
                 .catch(() => {
                     setMuseumData([]);
-                    Toast.show("Can't load museums!", Toast.LONG);
+                    Toast.show('Can\'t load museums!', Toast.LONG);
                 });
         } else if (region.latitudeDelta < 0.05 && searchQuery !== '') {
             getMuseumProjections(undefined, searchQuery, boundsSearch.latMin, boundsSearch.lonMin, boundsSearch.latMax, boundsSearch.lonMax)
@@ -88,7 +88,7 @@ export default function StreetMap() {
                 })
                 .catch(() => {
                     setMuseumData([]);
-                    Toast.show("Can't load museums!", Toast.LONG);
+                    Toast.show('Can\'t load museums!', Toast.LONG);
                 });
         }
     }, [region, searchQuery]);

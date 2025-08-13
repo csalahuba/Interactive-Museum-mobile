@@ -20,7 +20,7 @@ export default function Home() {
   const { t } = useTranslation();
   return (
     <View>
-      <MyButton title={t('homeScreen.Default')} onPress={() => router.push('/tabs/Default/Default')} />
+      <MyButton title={t('homeScreen.Default')} onPress={() => router.push('/tabs/Default/ArtifactList')} />
       <MyButton title={t('homeScreen.Interactive')} onPress={() => router.push('/tabs/Interactive/Questionnaire')} />
       <MyButton title={t('homeScreen.Settings')} onPress={() => router.push('/Settings')} />
       <MyButton title={t('default.Back')} onPress={() => router.push('/MuseumInfo')} />
