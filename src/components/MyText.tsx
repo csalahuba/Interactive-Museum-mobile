@@ -1,16 +1,18 @@
 import React from "react";
 import { Text } from "tamagui";
-import themes from "../design/themes/themes";
-import typography from "../design/tokens/typography";
+import typography from "../designs/tokens/typography";
+import { useTheme } from "../providers/ThemeProvider";
 
 type MyTextProps = {
     children: React.ReactNode
 };
 
 const MyText: React.FC<MyTextProps> = ({ children }) => {
+    const { theme } = useTheme();
+
     return (
         <Text
-            color={themes.light.text}
+            color={theme.text}
             fontSize={typography.size.m}
             fontWeight={typography.weight.regular}
             fontFamily={typography.family}

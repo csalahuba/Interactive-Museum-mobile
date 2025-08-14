@@ -1,7 +1,8 @@
 import MyButton from '@/src/components/MyButton';
 import MyTitle from '@/src/components/MyTitle';
-import loadingScreenStyle from '@/src/design/styles/loadingScreenStyle';
-import themes from '@/src/design/themes/themes';
+import loadingScreenStyle from '@/src/designs/styles/loadingScreenStyle';
+import themes from '@/src/designs/themes/themes';
+import { ThemeProvider, useTheme } from '@/src/providers/ThemeProvider';
 import { SplashScreen, Stack } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useCallback, useEffect, useState } from 'react';
@@ -9,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { View } from 'tamagui';
-import AppProvider from '../src/provider/TamaguiProvider';
+import AppProvider from '../src/providers/TamaguiProvider';
 
 const videoSource = require('../assets/videos/backgroundVideo.mp4');
 
@@ -17,6 +18,8 @@ export default function RootLayout() {
   const { t } = useTranslation();
   const [showSplash, setShowSplash] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
+  const { theme } = useTheme();
+  console.log(theme);
 
   const player = useVideoPlayer(videoSource, player => {
     player.loop = true;
@@ -39,14 +42,14 @@ export default function RootLayout() {
   if (showSplash) {
     return (
       <AppProvider>
-        <View style={loadingScreenStyle.container}>
-          <VideoView player={player} style={loadingScreenStyle.videoView} onLayout={onVideoReady} allowsFullscreen allowsPictureInPicture nativeControls={false} />
-          <View style={loadingScreenStyle.overlay}>
+        <View style={loadingScreenStyle(theme).container}>
+          <VideoView player={player} style={loadingScreenStyle(theme).videoView} onLayout={onVideoReady} allowsFullscreen allowsPictureInPicture nativeControls={false} />
+          <View style={loadingScreenStyle(theme).overlay}>
             <MyTitle title={'Interactive\n  museum'} marginBottom={430} marginTop={250} />
             {isLoading ? (
               <ActivityIndicator size="large" color={themes.light.primary} />
             ) : (
-              <MyButton title='Click to start!' style={loadingScreenStyle.button} onPress={() => { setShowSplash(false); setTimeout(() => { player.pause(); player.release(); }, 20); }} />
+              <MyButton title='Click to start!' style={loadingScreenStyle(theme).button} onPress={() => { setShowSplash(false); setTimeout(() => { player.pause(); player.release(); }, 20); }} />
             )}
           </View>
         </View>
@@ -57,15 +60,17 @@ export default function RootLayout() {
   try {
     return (
       <SafeAreaProvider>
-        <AppProvider>
-          <Stack screenOptions={{ headerBackVisible: false, headerStyle: { backgroundColor: themes.light.secondary }, contentStyle: { backgroundColor: themes.light.primary } }}>
-            <Stack.Screen name='index' options={{ title: 'MapScreen', headerBackVisible: false }} />
-            <Stack.Screen name='MuseumInfo' options={{ title: 'MuseumInfo' }} />
-            <Stack.Screen name='ChoseMode' options={{ title: 'ChoseMode', headerShown: false }} />
-            <Stack.Screen name='tabs' options={{ headerShown: false }} />
-            <Stack.Screen name='Settings' options={{ title: t('settings.Settings') }} />
-          </Stack>
-        </AppProvider>
+        <ThemeProvider>
+          <AppProvider>
+            <Stack screenOptions={{ headerBackVisible: false, headerStyle: { backgroundColor: theme.secondary }, contentStyle: { backgroundColor: theme.primary } }}>
+              <Stack.Screen name='index' options={{ title: 'MapScreen', headerBackVisible: false }} />
+              <Stack.Screen name='MuseumInfo' options={{ title: 'MuseumInfo' }} />
+              <Stack.Screen name='ChoseMode' options={{ title: 'ChoseMode', headerShown: false }} />
+              <Stack.Screen name='tabs' options={{ headerShown: false }} />
+              <Stack.Screen name='Settings' options={{ title: t('settings.Settings') }} />
+            </Stack>
+          </AppProvider>
+        </ThemeProvider>
       </SafeAreaProvider>
     );
   }

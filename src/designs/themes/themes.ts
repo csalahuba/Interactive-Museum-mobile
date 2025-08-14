@@ -1,6 +1,18 @@
 import color from "../tokens/color";
 
-const themes = {
+type Theme = {
+    primary: string;
+    secondary: string;
+    button: string;
+    tab_active: string;
+    tab_inactive: string;
+    text: string;
+    border: string;
+    map_components: string;
+    video_background: string;
+};
+
+const themes: Record<'light' | 'dark', Theme> = {
     light: {
         primary: color.primary,
         secondary: color.secondary,
@@ -20,6 +32,8 @@ const themes = {
         tab_inactive: '#2B2A20',
         text: '#FFFFE7',
         border: '#FFFFE7',
+        map_components: '#8E825A',
+        video_background: '#000000'
     },
 };
 

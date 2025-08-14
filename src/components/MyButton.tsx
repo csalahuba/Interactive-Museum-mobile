@@ -1,8 +1,8 @@
 import React from "react";
 import { StyleProp, ViewStyle } from "react-native";
 import { Button, Text } from "tamagui";
-import themes from "../design/themes/themes";
-import spacing from "../design/tokens/spacing";
+import spacing from "../designs/tokens/spacing";
+import { useTheme } from "../providers/ThemeProvider";
 
 type MyButtonProps = {
     title: string,
@@ -11,15 +11,16 @@ type MyButtonProps = {
 };
 
 const MyButton: React.FC<MyButtonProps> = ({ title, style, onPress }) => {
+    const { theme } = useTheme();
     return (
         <Button
-            backgroundColor={themes.light.button}
-            hoverStyle={{ backgroundColor: themes.light.tab_active }}
+            backgroundColor={theme.button}
+            hoverStyle={{ backgroundColor: theme.tab_active }}
             onPress={onPress}
             height={spacing.size.xl}
             style={style ? style : undefined}
         >
-            <Text color={themes.light.text}>{title}</Text>
+            <Text color={theme.text}>{title}</Text>
         </Button>
     );
 };
