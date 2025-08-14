@@ -3,11 +3,11 @@ import { Text } from 'tamagui';
 import themes from '../design/themes/themes';
 import typography from '../design/tokens/typography';
 
-type MyTextProps = {
+type MyTextProps = React.ComponentProps<typeof Text> & {
     children: React.ReactNode
 };
 
-const MyText: React.FC<MyTextProps> = ({ children }) => {
+const MyText: React.FC<MyTextProps> = ({ children, ...rest }) => {
     return (
         <Text
             color={themes.light.text}
@@ -15,6 +15,7 @@ const MyText: React.FC<MyTextProps> = ({ children }) => {
             fontWeight={typography.weight.regular}
             fontFamily={typography.family}
             lineHeight={typography.lineHeight.m}
+            {...rest}
         >
             {children}
         </Text>

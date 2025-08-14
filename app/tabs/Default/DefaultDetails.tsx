@@ -4,7 +4,7 @@ import MyText from '@/src/components/MyText';
 import artifactDetailStyle from '@/src/design/styles/ArtifactDetailStyle';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
-import { Image, ScrollView } from 'tamagui';
+import { Image, ScrollView, View } from 'tamagui';
 
 const ARTIFACT_KEY = 'artifact';
 
@@ -55,8 +55,10 @@ export default function DefaultDetails() {
                     style={artifactDetailStyle.Image}
                 />)) : null}
             </ScrollView>
-            {artifact ? (more ? <MyText>{artifact.artifactDescription[0].text}</MyText> : <MyText>{artifact.shortArtifactDescription[0].text}</MyText>) : null}
-            <MyButton title={more ? 'Less' : 'More'} onPress={() => setMore(!more)} />
+            <View style={artifactDetailStyle.ImageScroll}>
+                {artifact ? (more ? <MyText>{artifact.artifactDescription[0].text}</MyText> : <MyText>{artifact.shortArtifactDescription[0].text}</MyText>) : null}
+                <MyButton title={more ? 'Less' : 'More'} width={100} onPress={() => setMore(!more)} />
+            </View>
         </ScrollView>
 
     );

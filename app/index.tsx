@@ -145,7 +145,7 @@ export default function StreetMap() {
                             longitude: museum.longitude
                         }}
                         onPress={async () => {
-                            await AsyncStorage.setItem(MUSEUM_KEY, JSON.stringify(museum.id));
+                            await AsyncStorage.setItem(MUSEUM_KEY, JSON.stringify({ id: museum.id, roomNumbers: museum.roomNumbers }));
                             router.push('/MuseumInfo');
                         }}
                     >

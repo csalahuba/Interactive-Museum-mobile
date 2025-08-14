@@ -48,6 +48,7 @@ export type MuseumDto = {
     MuseumName: Array<{ lang: string, text: string }>,
     MuseumDescription: Array<{ lang: string, text: string }>,
     MuseumImage: number,
+    RoomNumber: Array<number>,
     LatitudeMin: number,
     LongitudeMin: number,
     LatitudeMax: number,

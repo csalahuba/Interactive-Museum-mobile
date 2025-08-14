@@ -11,13 +11,14 @@ const MUSEUM_KEY = 'chosen-museum';
 export default function MuseumInfo() {
     const router = useRouter();
     const { t } = useTranslation();
-    const [museum, setMuseum] = useState<any>(null);
+    const [museum, setMuseum] = useState<{ id: number, roomNumber: Array<number> } | null>(null);
 
     useEffect(() => {
         AsyncStorage.getItem(MUSEUM_KEY)
             .then((mus) => {
                 if (mus)
                     setMuseum(JSON.parse(mus));
+                console.log(mus);
             })
             .catch((e) => {
                 console.error('Can\'t load museum:', e);
@@ -27,7 +28,7 @@ export default function MuseumInfo() {
 
     return (
         <View>
-            <MyText>{museum}</MyText>
+            {museum ? <MyText>{museum.id}</MyText> : null}
             <MyButton title={t('museumInfo.Next')} onPress={() => router.push('/ChoseMode')} />
             <MyButton title={t('default.Back')} onPress={() => router.push('/')} />
         </View >

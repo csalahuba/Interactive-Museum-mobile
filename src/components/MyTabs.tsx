@@ -24,6 +24,8 @@ const MyTabs: React.FC<MyTabProps> = ({ focused, title, props }) => {
 const tabButtonStyle = (focused: boolean) => ({
     backgroundColor: focused ? themes.light.tab_active : themes.light.tab_inactive,
     borderRadius: 10,
+    borderColor: themes.light.border,
+    borderWidth: .8,
     paddingVertical: 10,
     paddingHorizontal: 20,
     marginHorizontal: 10,

@@ -8,6 +8,24 @@ const artifactListStyle = StyleSheet.create({
         justifyContent: 'flex-start',
         gap: 10
     },
+    pickerContainerBig: {
+        margin: 25,
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'center'
+    },
+    pickerContainerSmall: {
+        backgroundColor: themes.light.secondary,
+        borderRadius: 12,
+        borderColor: themes.light.border,
+        borderWidth: .8
+    },
+    picker: {
+        height: 10,
+        width: 140,
+        opacity: 1,
+        color: themes.light.text
+    },
     header: {
         marginRight: 20
     },

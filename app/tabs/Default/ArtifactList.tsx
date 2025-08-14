@@ -1,11 +1,13 @@
 import { getArtifacts } from '@/src/api/services/artifactService';
 import { ArtifactDtoOut } from '@/src/api/types';
 import MyCard from '@/src/components/MyCard';
+import MyText from '@/src/components/MyText';
 import artifactListStyle from '@/src/design/styles/ArtifactListStyle';
 import { SearchProvider, useSearch } from '@/src/provider/SearchProvider';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Picker } from '@react-native-picker/picker';
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Toast from 'react-native-simple-toast';
 import { ScrollView, View } from 'tamagui';
 
@@ -14,15 +16,19 @@ const ARTIFACT_KEY = 'artifact';
 
 export default function ArtifactList() {
   const router = useRouter();
-  const [museum, setMuseum] = useState<any>(null);
+  const [museum, setMuseum] = useState<{ id: number, roomNumbers: Array<number> } | null>(null);
   const [artifacts, setArtifacts] = useState<ArtifactDtoOut[]>([]);
+  const [isLoading, setLoad] = useState(true);
+  const [selectedFloor, setSelectedFloor] = useState<number>();
   const { search } = useSearch();
+
 
   useEffect(() => {
     AsyncStorage.getItem(MUSEUM_KEY)
       .then((mus) => {
         if (mus)
           setMuseum(JSON.parse(mus));
+        setLoad(false);
       })
       .catch((e) => {
         console.error('Can\'t load museum:', e);
@@ -30,8 +36,8 @@ export default function ArtifactList() {
   }, []);
 
   useEffect(() => {
-    if (museum != '') {
-      getArtifacts(museum, undefined, undefined, search)
+    if (museum != null) {
+      getArtifacts(museum.id, undefined, undefined, search, selectedFloor)
         .then((response) => {
           setArtifacts(response.data);
         })
@@ -40,11 +46,32 @@ export default function ArtifactList() {
           Toast.show('Can\'t load artifacts!', Toast.LONG);
         });
     }
-  }, [search]);
+  }, [isLoading, search, selectedFloor]);
+
+  const options = useMemo(() => {
+    if (!museum) return [];
+    return Array.from({ length: museum?.roomNumbers.length }, (_, i) => i + 1);
+  }, [museum]);
 
   return (
     <SearchProvider>
       <ScrollView>
+        <View style={artifactListStyle.pickerContainerBig}>
+          {/* eslint-disable-next-line */}
+          <MyText>{'Floor: '}</MyText>
+          <View style={artifactListStyle.pickerContainerSmall}>
+            <Picker
+              selectedValue={selectedFloor}
+              onValueChange={(itemValue) => setSelectedFloor(itemValue)}
+              style={artifactListStyle.picker}
+            >
+              <Picker.Item label="All Floors" value="" />
+              {options.map((floor) => (
+                <Picker.Item key={floor} label={`Floor ${floor}`} value={floor.toString()} />
+              ))}
+            </Picker>
+          </View>
+        </View>
         <View style={artifactListStyle.container}>
           {artifacts ? artifacts.map((artifact: any, index: number) => (
             <MyCard

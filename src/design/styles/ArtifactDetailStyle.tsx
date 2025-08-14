@@ -8,12 +8,17 @@ const artifactDetailStyle = StyleSheet.create({
         borderWidth: 0.8,
         borderColor: themes.light.border,
         borderRadius: 12,
-        margin: 5
+        margin: 10,
+        marginRight: 0
     },
     ImageScroll: {
         backgroundColor: themes.light.secondary,
         margin: 5,
         borderRadius: 8
+    },
+    descriptionContainer: {
+        margin: 15,
+        alignItems: 'center'
     }
 });
 
