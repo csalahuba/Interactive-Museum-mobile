@@ -1,8 +1,10 @@
 import { getMuseums } from '@/src/api/services/museumService';
 import MyMarker from '@/src/components/MyMarker';
 import MyTextInput from '@/src/components/MyTextInput';
-import mapStyle from '@/src/constants/mapStyle.json';
+import mapStyleDark from '@/src/constants/mapStyleDark.json';
+import mapStyleLight from '@/src/constants/mapStyleLight.json';
 import streetMapStyle from '@/src/designs/styles/streetMapStyle';
+import themes from '@/src/designs/themes/themes';
 import { useTheme } from '@/src/providers/ThemeProvider';
 import { getBoundingBox, hasRegionChangedSignificantly } from '@/src/utils/streetMapFunctions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -132,7 +134,7 @@ export default function StreetMap() {
                 style={streetMapStyle(theme).mapContainer}
                 showsUserLocation
                 showsMyLocationButton
-                customMapStyle={mapStyle}
+                customMapStyle={theme == themes.light ? mapStyleLight : mapStyleDark}
                 onRegionChangeComplete={(newRegion) => {
                     if (hasRegionChangedSignificantly(region, newRegion)) {
                         setRegion(newRegion);

@@ -18,8 +18,6 @@ export default function RootLayout() {
   const { t } = useTranslation();
   const [showSplash, setShowSplash] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
-  const { theme } = useTheme();
-  console.log(theme);
 
   const player = useVideoPlayer(videoSource, player => {
     player.loop = true;
@@ -38,44 +36,65 @@ export default function RootLayout() {
     return () => clearTimeout(timer);
   }, []);
 
-
-  if (showSplash) {
-    return (
+  return (
+    <ThemeProvider>
       <AppProvider>
-        <View style={loadingScreenStyle(theme).container}>
-          <VideoView player={player} style={loadingScreenStyle(theme).videoView} onLayout={onVideoReady} allowsFullscreen allowsPictureInPicture nativeControls={false} />
-          <View style={loadingScreenStyle(theme).overlay}>
-            <MyTitle title={'Interactive\n  museum'} marginBottom={430} marginTop={250} />
-            {isLoading ? (
-              <ActivityIndicator size="large" color={themes.light.primary} />
-            ) : (
-              <MyButton title='Click to start!' style={loadingScreenStyle(theme).button} onPress={() => { setShowSplash(false); setTimeout(() => { player.pause(); player.release(); }, 20); }} />
-            )}
+        {showSplash ? (
+          <View style={loadingScreenStyle(themes.light).container}>
+            <VideoView
+              player={player}
+              style={loadingScreenStyle(themes.light).videoView}
+              onLayout={onVideoReady}
+              allowsFullscreen
+              allowsPictureInPicture
+              nativeControls={false}
+            />
+            <View style={loadingScreenStyle(themes.light).overlay}>
+              <MyTitle title={'Interactive\n  museum'} marginBottom={430} marginTop={250} />
+              {isLoading ? (
+                <ActivityIndicator size="large" color={themes.light.primary} />
+              ) : (
+                <MyButton
+                  title="Click to start!"
+                  style={loadingScreenStyle(themes.light).button}
+                  onPress={() => {
+                    setShowSplash(false);
+                    setTimeout(() => {
+                      player.pause();
+                      player.release();
+                    }, 20);
+                  }}
+                />
+              )}
+            </View>
           </View>
-        </View>
+        ) : (
+          <MainStack t={t} />
+        )}
       </AppProvider>
-    );
-  }
+    </ThemeProvider>
+  );
+}
 
-  try {
-    return (
-      <SafeAreaProvider>
-        <ThemeProvider>
-          <AppProvider>
-            <Stack screenOptions={{ headerBackVisible: false, headerStyle: { backgroundColor: theme.secondary }, contentStyle: { backgroundColor: theme.primary } }}>
-              <Stack.Screen name='index' options={{ title: 'MapScreen', headerBackVisible: false }} />
-              <Stack.Screen name='MuseumInfo' options={{ title: 'MuseumInfo' }} />
-              <Stack.Screen name='ChoseMode' options={{ title: 'ChoseMode', headerShown: false }} />
-              <Stack.Screen name='tabs' options={{ headerShown: false }} />
-              <Stack.Screen name='Settings' options={{ title: t('settings.Settings') }} />
-            </Stack>
-          </AppProvider>
-        </ThemeProvider>
-      </SafeAreaProvider>
-    );
-  }
-  catch (error) {
-    console.error('Error in Rootlayout: ', error);
-    throw error;
-  }
+function MainStack({ t }: any) {
+  const { theme } = useTheme(); // Már biztosan a ThemeProvider alatt vagyunk
+
+  return (
+    <SafeAreaProvider>
+      <Stack
+        screenOptions={{
+          headerBackVisible: false,
+          headerStyle: { backgroundColor: theme.secondary },
+          contentStyle: { backgroundColor: theme.primary },
+          headerTintColor: theme.text
+        }}
+      >
+        <Stack.Screen name="index" options={{ title: 'MapScreen', headerBackVisible: false }} />
+        <Stack.Screen name="MuseumInfo" options={{ title: 'MuseumInfo' }} />
+        <Stack.Screen name="ChoseMode" options={{ title: 'ChoseMode', headerShown: false }} />
+        <Stack.Screen name="tabs" options={{ headerShown: false }} />
+        <Stack.Screen name="Settings" options={{ title: t('settings.Settings') }} />
+      </Stack>
+    </SafeAreaProvider>
+  );
 }
