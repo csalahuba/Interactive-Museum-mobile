@@ -22,7 +22,7 @@ const loadingScreenStyle = (theme: Theme): any => {
             height: Dimensions.get('window').height,
             width: Dimensions.get('window').width + 74
         }
-    }
+    };
 };
 
 export default loadingScreenStyle;

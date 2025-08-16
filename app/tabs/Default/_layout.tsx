@@ -8,7 +8,7 @@ export default function DefaultLayout() {
   console.log(theme);
 
   return (
-    <Stack screenOptions={{ headerStyle: { backgroundColor: theme.secondary }, contentStyle: { backgroundColor: theme.primary }, headerTitleStyle: { color: theme.text } }}>
+    <Stack screenOptions={{ headerStyle: { backgroundColor: theme.secondary }, contentStyle: { backgroundColor: theme.primary }, headerTitleStyle: { color: theme.text }, headerTintColor: theme.text }}>
       <Stack.Screen name='Default' options={{ title: t('default.Default') }} />
       <Stack.Screen name='DefaultDetails' options={{ title: t('defaultDetails.DefaultDetails'), headerBackTitle: t('default.Back') }} />
     </Stack>

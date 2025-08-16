@@ -6,9 +6,11 @@ const chooseModeStyle = (theme: Theme): any => {
         container: {
             flex: 1,
             backgroundColor: theme.video_background,
+
         },
         overlay: {
             position: 'absolute',
+            alignSelf: 'center',
             alignItems: 'center'
         },
         buttons: {
@@ -28,7 +30,7 @@ const chooseModeStyle = (theme: Theme): any => {
             height: Dimensions.get('window').height,
             width: Dimensions.get('window').width + 74
         }
-    }
+    };
 };
 
 export default chooseModeStyle;

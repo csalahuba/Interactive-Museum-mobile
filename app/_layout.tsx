@@ -2,6 +2,7 @@ import MyButton from '@/src/components/MyButton';
 import MyTitle from '@/src/components/MyTitle';
 import loadingScreenStyle from '@/src/designs/styles/loadingScreenStyle';
 import themes from '@/src/designs/themes/themes';
+import AppDrawer from '@/src/providers/DrawerProvider';
 import { ThemeProvider, useTheme } from '@/src/providers/ThemeProvider';
 import { SplashScreen, Stack } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
@@ -77,24 +78,26 @@ export default function RootLayout() {
 }
 
 function MainStack({ t }: any) {
-  const { theme } = useTheme(); // Már biztosan a ThemeProvider alatt vagyunk
+  const { theme } = useTheme();
 
   return (
     <SafeAreaProvider>
-      <Stack
-        screenOptions={{
-          headerBackVisible: false,
-          headerStyle: { backgroundColor: theme.secondary },
-          contentStyle: { backgroundColor: theme.primary },
-          headerTintColor: theme.text
-        }}
-      >
-        <Stack.Screen name="index" options={{ title: 'MapScreen', headerBackVisible: false }} />
-        <Stack.Screen name="MuseumInfo" options={{ title: 'MuseumInfo' }} />
-        <Stack.Screen name="ChoseMode" options={{ title: 'ChoseMode', headerShown: false }} />
-        <Stack.Screen name="tabs" options={{ headerShown: false }} />
-        <Stack.Screen name="Settings" options={{ title: t('settings.Settings') }} />
-      </Stack>
+      <AppDrawer>
+        <Stack
+          screenOptions={{
+            headerBackVisible: false,
+            headerStyle: { backgroundColor: theme.secondary },
+            contentStyle: { backgroundColor: theme.primary },
+            headerTintColor: theme.text
+          }}
+        >
+          <Stack.Screen name="index" options={{ title: 'MapScreen', headerBackVisible: false }} />
+          <Stack.Screen name="MuseumInfo" options={{ title: 'MuseumInfo' }} />
+          <Stack.Screen name="ChoseMode" options={{ title: 'ChoseMode', headerShown: false }} />
+          <Stack.Screen name="tabs" options={{ headerShown: false }} />
+          <Stack.Screen name="Settings" options={{ title: t('settings.Settings') }} />
+        </Stack>
+      </AppDrawer>
     </SafeAreaProvider>
   );
 }
