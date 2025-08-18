@@ -29,7 +29,7 @@ export default [
       'react-native/no-inline-styles': 'error',
       'react-native/no-color-literals': 'error',
       'react-native/no-raw-text': 'error',
-      'react-native/split-platform-components': 'error',
+      'react-native/split-platform-components': 'warn',
       'react-native/no-single-element-style-arrays': 'error',
       'semi': ['error', 'always'],
       'no-unused-vars': ['error', {

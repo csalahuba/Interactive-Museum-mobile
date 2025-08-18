@@ -8,7 +8,6 @@ const { GPSModule } = NativeModules;
 export default function StreetMap() {
     const router = useRouter();
     const { t } = useTranslation();
-
     const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null);
 
     useEffect(() => {
