@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import Toast from 'react-native-simple-toast';
 import AppProvider from '../src/provider/TamaguiProvider';
 
 export default function RootLayout() {
@@ -19,7 +20,7 @@ export default function RootLayout() {
     );
   }
   catch (error) {
-    console.error('Error in Rootlayout: ', error);
+    Toast.show('Error in Rootlayout: ' + error, Toast.LONG);
     throw error;
   }
 }
