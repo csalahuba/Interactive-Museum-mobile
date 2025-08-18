@@ -13,7 +13,7 @@ const streetMapStyle = (theme: Theme): any => {
             width: 50,
             height: 50,
             borderRadius: 25,
-            backgroundColor: theme.tab_active,
+            backgroundColor: theme.tab_active.val,
             justifyContent: 'center',
             alignItems: 'center',
             elevation: 4
@@ -26,14 +26,14 @@ const streetMapStyle = (theme: Theme): any => {
         },
         nextButton: {
             position: 'absolute',
-            backgroundColor: theme.map_components,
+            backgroundColor: theme.map_components.val,
             top: 680,
             height: 30,
             left: 220,
         },
         prevButton: {
             position: 'absolute',
-            backgroundColor: theme.map_components,
+            backgroundColor: theme.map_components.val,
             top: 680,
             height: 30,
             left: 100,
@@ -41,7 +41,7 @@ const streetMapStyle = (theme: Theme): any => {
         textInput: {
             position: "absolute",
             top: 22,
-            backgroundColor: theme.map_components,
+            backgroundColor: theme.map_components.val,
             width: 300,
             height: 40,
             left: 10,

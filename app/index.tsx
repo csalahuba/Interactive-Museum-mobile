@@ -4,7 +4,6 @@ import MyTextInput from '@/src/components/MyTextInput';
 import mapStyleDark from '@/src/constants/mapStyleDark.json';
 import mapStyleLight from '@/src/constants/mapStyleLight.json';
 import streetMapStyle from '@/src/designs/styles/streetMapStyle';
-import themes from '@/src/designs/themes/themes';
 import { useTheme } from '@/src/providers/ThemeProvider';
 import { getBoundingBox, hasRegionChangedSignificantly } from '@/src/utils/streetMapFunctions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -20,7 +19,7 @@ const MUSEUM_KEY = 'chosen-museum';
 
 export default function StreetMap() {
     const router = useRouter();
-    const { theme } = useTheme();
+    const { theme, mode } = useTheme();
     const [museumData, setMuseumData] = useState<any[]>([]);
     const [searchQuery, setSearchQuery] = useState('');
     const [museumIndex, setMuseumIndex] = useState(0);
@@ -77,7 +76,6 @@ export default function StreetMap() {
             getMuseums(undefined, undefined, undefined, undefined, boundsRegion.latMin, boundsRegion.lonMin, boundsRegion.latMax, boundsRegion.lonMax)
                 .then((response) => {
                     setMuseumData(response);
-                    console.log(JSON.stringify(response));
                 })
                 .catch(() => {
                     setMuseumData([]);
@@ -87,7 +85,6 @@ export default function StreetMap() {
             getMuseums(undefined, undefined, searchQuery, undefined, boundsSearch.latMin, boundsSearch.lonMin, boundsSearch.latMax, boundsSearch.lonMax)
                 .then((response) => {
                     setMuseumData(response);
-                    console.log(JSON.stringify(response));
                 })
                 .catch(() => {
                     setMuseumData([]);
@@ -134,7 +131,7 @@ export default function StreetMap() {
                 style={streetMapStyle(theme).mapContainer}
                 showsUserLocation
                 showsMyLocationButton
-                customMapStyle={theme == themes.light ? mapStyleLight : mapStyleDark}
+                customMapStyle={mode == 'light' ? mapStyleLight : mapStyleDark}
                 onRegionChangeComplete={(newRegion) => {
                     if (hasRegionChangedSignificantly(region, newRegion)) {
                         setRegion(newRegion);
@@ -164,8 +161,8 @@ export default function StreetMap() {
                 onChangeText={setSearchQuery} />
             {searchQuery !== '' &&
                 (<>
-                    <Button style={streetMapStyle(theme).prevButton} onPress={() => focusOnMuseum(museumIndex, 'Prev')}><Text color={theme.text}>Prev</Text></Button>
-                    <Button style={streetMapStyle(theme).nextButton} onPress={() => focusOnMuseum(museumIndex, 'Next')}><Text color={theme.text}>Next</Text></Button>
+                    <Button style={streetMapStyle(theme).prevButton} onPress={() => focusOnMuseum(museumIndex, 'Prev')}><Text color={theme.text.val}>Prev</Text></Button>
+                    <Button style={streetMapStyle(theme).nextButton} onPress={() => focusOnMuseum(museumIndex, 'Next')}><Text color={theme.text.val}>Next</Text></Button>
                 </>)}
         </SafeAreaView>
 

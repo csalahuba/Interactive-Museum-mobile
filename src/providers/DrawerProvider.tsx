@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Drawer } from 'react-native-drawer-layout';
 import drawerStyle from '../designs/styles/drawerStyle';
-import themes from '../designs/themes/themes';
 import { useTheme } from './ThemeProvider';
 
 type Props = {
@@ -32,7 +31,7 @@ export default function AppDrawer({ children }: Props) {
                     style={drawerStyle(theme).pressable}
                     onPress={() => setOpen(!open)}
                 >
-                    <Ionicons name="settings-outline" size={28} color={theme == themes.light ? 'black' : '#FFFFE7'} />
+                    <Ionicons name="settings-outline" size={28} color={theme.text.val} />
                 </Pressable>
 
                 {children}

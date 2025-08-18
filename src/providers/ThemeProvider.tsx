@@ -1,10 +1,13 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { useColorScheme } from 'react-native';
-import themes from '../designs/themes/themes';
+import config from '../designs/tamagui.config';
 
-export type Theme = typeof themes.light;
+const THEME_KEY = 'ThemeKey';
 
-type ThemeMode = 'light' | 'dark' | 'system';
+export type Theme = typeof config.themes.light;
+
+export type ThemeMode = 'light' | 'dark' | 'system';
 
 type ThemeContextType = {
     theme: Theme;
@@ -13,7 +16,7 @@ type ThemeContextType = {
 };
 
 const ThemeContext = createContext<ThemeContextType>({
-    theme: themes.light,
+    theme: config.themes.light,
     mode: 'system',
     setMode: () => { },
 });
@@ -25,13 +28,25 @@ type ThemeProviderProps = {
 export const ThemeProvider = ({ children }: ThemeProviderProps) => {
     const colorScheme = useColorScheme();
     const [mode, setMode] = useState<ThemeMode>('system');
-    const [theme, setTheme] = useState<Theme>(themes.light);
+    const [theme, setTheme] = useState<Theme>(config.themes.light);
+
+    useEffect(() => {
+        AsyncStorage.getItem(THEME_KEY)
+            .then((thm) => {
+                if (thm === 'light' || thm === 'dark' || thm === 'system') {
+                    setMode(thm);
+                }
+            })
+            .catch((e) => {
+                console.error('Language detection failed:', e);
+            });
+    }, []);
 
     useEffect(() => {
         if (mode === 'system') {
-            setTheme(themes[colorScheme ?? 'light']);
+            setTheme(config.themes[colorScheme ?? 'light']);
         } else {
-            setTheme(themes[mode]);
+            setTheme(config.themes[mode]);
         }
     }, [colorScheme, mode]);
 

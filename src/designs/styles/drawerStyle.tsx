@@ -4,9 +4,7 @@ const drawerStyle = (theme: Theme): any => {
     return {
         drawer: {
             width: '75%',
-            backgroundColor: theme.primary,
-            borderTopLeftRadius: 20,
-            borderBottomLeftRadius: 20,
+            backgroundColor: theme.primary.val,
             overflow: 'hidden',
         },
         buttonContainer: {
@@ -17,7 +15,7 @@ const drawerStyle = (theme: Theme): any => {
             top: 45,
             right: 20,
             zIndex: 99,
-            backgroundColor: theme.secondary,
+            backgroundColor: theme.secondary.val,
             borderRadius: 5
         }
     };

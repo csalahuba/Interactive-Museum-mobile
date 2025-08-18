@@ -7,7 +7,7 @@ const MyTextInput: React.FC<TextInputProps> = (props) => {
     const { theme } = useTheme();
     return (
         <TextInput
-            placeholderTextColor={theme.text}
+            placeholderTextColor={theme.text.val}
             style={streetMapStyle(theme).textInput}
             {...props}
         />

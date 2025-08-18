@@ -5,7 +5,7 @@ const chooseModeStyle = (theme: Theme): any => {
     return {
         container: {
             flex: 1,
-            backgroundColor: theme.video_background,
+            backgroundColor: theme.video_background.val,
 
         },
         overlay: {

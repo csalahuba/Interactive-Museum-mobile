@@ -41,23 +41,23 @@ export default function RootLayout() {
     <ThemeProvider>
       <AppProvider>
         {showSplash ? (
-          <View style={loadingScreenStyle(themes.light).container}>
+          <View style={loadingScreenStyle().container}>
             <VideoView
               player={player}
-              style={loadingScreenStyle(themes.light).videoView}
+              style={loadingScreenStyle().videoView}
               onLayout={onVideoReady}
               allowsFullscreen
               allowsPictureInPicture
               nativeControls={false}
             />
-            <View style={loadingScreenStyle(themes.light).overlay}>
+            <View style={loadingScreenStyle().overlay}>
               <MyTitle title={'Interactive\n  museum'} marginBottom={430} marginTop={250} />
               {isLoading ? (
                 <ActivityIndicator size="large" color={themes.light.primary} />
               ) : (
                 <MyButton
                   title="Click to start!"
-                  style={loadingScreenStyle(themes.light).button}
+                  style={loadingScreenStyle().button}
                   onPress={() => {
                     setShowSplash(false);
                     setTimeout(() => {
@@ -86,13 +86,13 @@ function MainStack({ t }: any) {
         <Stack
           screenOptions={{
             headerBackVisible: false,
-            headerStyle: { backgroundColor: theme.secondary },
-            contentStyle: { backgroundColor: theme.primary },
-            headerTintColor: theme.text
+            headerStyle: { backgroundColor: theme.secondary.val },
+            contentStyle: { backgroundColor: theme.primary.val },
+            headerTintColor: theme.text.val
           }}
         >
-          <Stack.Screen name="index" options={{ title: 'MapScreen', headerBackVisible: false }} />
-          <Stack.Screen name="MuseumInfo" options={{ title: 'MuseumInfo' }} />
+          <Stack.Screen name="index" options={{ title: 'Museums', headerBackVisible: false }} />
+          <Stack.Screen name="MuseumInfo" options={{ title: 'Museum info' }} />
           <Stack.Screen name="ChoseMode" options={{ title: 'ChoseMode', headerShown: false }} />
           <Stack.Screen name="tabs" options={{ headerShown: false }} />
           <Stack.Screen name="Settings" options={{ title: t('settings.Settings') }} />

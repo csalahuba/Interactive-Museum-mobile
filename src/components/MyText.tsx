@@ -4,19 +4,23 @@ import typography from "../designs/tokens/typography";
 import { useTheme } from "../providers/ThemeProvider";
 
 type MyTextProps = {
-    children: React.ReactNode
+    children: React.ReactNode,
+    margin?: number,
+    title?: boolean
 };
 
-const MyText: React.FC<MyTextProps> = ({ children }) => {
+const MyText: React.FC<MyTextProps> = ({ children, margin, title }) => {
     const { theme } = useTheme();
 
     return (
         <Text
             color={theme.text}
-            fontSize={typography.size.m}
-            fontWeight={typography.weight.regular}
+            marginTop={10}
+            fontSize={title ? typography.size.l : typography.size.m}
+            fontWeight={title ? typography.weight.bold : typography.weight.regular}
             fontFamily={typography.family}
-            lineHeight={typography.lineHeight.m}
+            lineHeight={title ? typography.lineHeight.l : typography.lineHeight.m}
+            marginLeft={margin}
         >
             {children}
         </Text>

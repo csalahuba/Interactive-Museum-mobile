@@ -1,12 +1,12 @@
-import { Theme } from "@/src/providers/ThemeProvider";
 import { Dimensions } from "react-native";
+import config from "../tamagui.config";
 
 
-const loadingScreenStyle = (theme: Theme): any => {
+const loadingScreenStyle = (): any => {
     return {
         container: {
             flex: 1,
-            backgroundColor: theme.video_background,
+            backgroundColor: config.themes.light.video_background.val,
         },
         overlay: {
             position: 'absolute',

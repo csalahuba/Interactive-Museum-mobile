@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleProp, ViewStyle } from "react-native";
-import { Button, Text } from "tamagui";
+import { Button, Text, } from "tamagui";
 import spacing from "../designs/tokens/spacing";
 import { useTheme } from "../providers/ThemeProvider";
 

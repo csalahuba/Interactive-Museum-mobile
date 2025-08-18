@@ -1,6 +1,5 @@
 import React from "react";
-import { Image } from "react-native";
-import { View } from "tamagui";
+import { Image, View } from "tamagui";
 import streetMapStyle from "../designs/styles/streetMapStyle";
 import { useTheme } from "../providers/ThemeProvider";
 

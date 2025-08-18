@@ -11,7 +11,7 @@ const tabStyle = (theme: Theme): any => {
             height: 60,
         },
         text: {
-            color: theme.text
+            color: theme.text.val
         }
     };
 };
