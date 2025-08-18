@@ -1,7 +1,7 @@
-import themes from '@/src/design/themes/themes';
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import Toast from 'react-native-simple-toast';
 import AppProvider from '../src/provider/TamaguiProvider';
 
 export default function RootLayout() {
@@ -10,7 +10,7 @@ export default function RootLayout() {
     return (
       <SafeAreaProvider>
         <AppProvider>
-          <Stack screenOptions={{ headerBackVisible: false, headerStyle: { backgroundColor: themes.light.secondary }, contentStyle: { backgroundColor: themes.light.primary } }}>
+          <Stack screenOptions={{ headerBackVisible: false }}>
             <Stack.Screen name='index' options={{ title: t('homeScreen.Home') }} />
             <Stack.Screen name='tabs' options={{ headerShown: false }} />
             <Stack.Screen name='Settings' options={{ title: t('settings.Settings') }} />
@@ -20,7 +20,7 @@ export default function RootLayout() {
     );
   }
   catch (error) {
-    console.error('Error in Rootlayout: ', error);
+    Toast.show('Error in Rootlayout: ' + error, Toast.LONG);
     throw error;
   }
 }

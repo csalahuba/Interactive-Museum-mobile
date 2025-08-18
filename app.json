@@ -7,7 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "immobile",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
+    "newArchEnabled": false,
     "ios": {
       "supportsTablet": true
     },
@@ -17,7 +17,16 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.anonymous.im_mobile"
+      "package": "com.anonymous.im_mobile",
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyB-29jdBrk6UUBoNaI_jGFLb06s_zucmTo"
+        }
+      }
     },
     "web": {
       "bundler": "metro",
@@ -35,11 +44,23 @@
           "backgroundColor": "#ffffff"
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-maps",
+        {
+          "requestLocationPermission": true,
+          "locationPermission": "Allow $(PRODUCT_NAME) to use your location"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
     },
-    "entryPoint": "./app/_layout.tsx"
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "4dd61fc9-7396-4b7f-a82c-f090d7325f77"
+      }
+    }
   }
 }
