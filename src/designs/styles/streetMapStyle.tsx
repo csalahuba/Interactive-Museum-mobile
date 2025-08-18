@@ -45,7 +45,7 @@ const streetMapStyle = (theme: Theme): any => {
             width: 300,
             height: 40,
             left: 10,
-            color: theme.text,
+            color: theme.text.val,
             borderRadius: 20
         }
     };

@@ -131,13 +131,12 @@ export default function StreetMap() {
                 style={streetMapStyle(theme).mapContainer}
                 showsUserLocation
                 showsMyLocationButton
-                customMapStyle={mode == 'light' ? mapStyleLight : mapStyleDark}
+                customMapStyle={(mode == 'light' || (mode == 'system' && theme.border.val == '#000000')) ? mapStyleLight : mapStyleDark}
                 onRegionChangeComplete={(newRegion) => {
                     if (hasRegionChangedSignificantly(region, newRegion)) {
                         setRegion(newRegion);
                     }
                 }}
-
             >
                 {region.latitudeDelta < 0.05 && museumData ? museumData.map((museum: any, index) => (
                     <Marker
