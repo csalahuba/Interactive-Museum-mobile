@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, NativeModules, Text, View } from 'react-native';
+import { Button, NativeModules } from 'react-native';
+import { Text, View } from 'tamagui';
 
 const { GPSModule } = NativeModules;
 

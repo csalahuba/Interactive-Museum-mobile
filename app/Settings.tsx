@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Text, View } from 'react-native';
+import { Button, Text, View } from 'tamagui';
+import color from './src/design/color';
 import i18n from './src/i18n/Translation';
 
 export default function Settings() {
@@ -9,10 +10,10 @@ export default function Settings() {
     return (
         <View>
             <Text>{t('settings.Settings')}</Text>
-            <Button title='HU' onPress={() => i18n.changeLanguage('hu')} />
-            <Button title='RO' onPress={() => i18n.changeLanguage('ro')} />
-            <Button title='EN' onPress={() => i18n.changeLanguage('en')} />
-            <Button title={t('settings.Back')} onPress={() => router.push('/')} />
+            <Button backgroundColor={color.button_bg} onPress={() => i18n.changeLanguage('hu')} >HU</Button>
+            <Button backgroundColor={color.button_bg} onPress={() => i18n.changeLanguage('ro')} >RO</Button>
+            <Button backgroundColor={color.button_bg} onPress={() => i18n.changeLanguage('en')} >EN</Button>
+            <Button backgroundColor={color.button_bg} onPress={() => router.push('/')} >{t('settings.Back')}</Button>
         </View>
     );
 }
