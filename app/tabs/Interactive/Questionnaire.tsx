@@ -1,6 +1,7 @@
+import MyButton from '@/src/components/MyButton';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Text, View } from 'react-native';
+import { Text, View } from 'tamagui';
 
 export default function Questionnaire() {
     const router = useRouter();
@@ -8,7 +9,7 @@ export default function Questionnaire() {
     return (
         <View>
             <Text>{t('questionnaire.Questionnaire')}</Text>
-            <Button title={t('questionnaire.Next')} onPress={() => router.push('/tabs/Interactive/IndoorMap')} />
+            <MyButton title={t('questionnaire.Next')} onPress={() => router.push('/tabs/Interactive/IndoorMap')} />
         </View>
     );
 }

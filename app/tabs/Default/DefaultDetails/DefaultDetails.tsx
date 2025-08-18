@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { Text, View } from 'tamagui';
 
 export default function DefaultDetails() {
     const { t } = useTranslation();

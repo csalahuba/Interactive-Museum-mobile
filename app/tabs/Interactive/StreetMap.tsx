@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, NativeModules, Text, View } from 'react-native';
+import { Button, NativeModules } from 'react-native';
+import { Text, View } from 'tamagui';
 
 const { GPSModule } = NativeModules;
 
@@ -21,7 +22,7 @@ export default function StreetMap() {
     }, []);
 
     return (
-        <View>
+        <View flex={1}>
             <Text>{t('streetMap.StreetMap')}</Text>
             {location ? (
                 <Text>{t('streetMap.Latitude')}: {location.latitude}, {t('streetMap.Longitude')}: {location.longitude}</Text>

@@ -1,6 +1,8 @@
+import MyButton from '@/src/components/MyButton';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Button, FlatList, Text, View } from 'react-native';
+import { FlatList } from 'react-native';
+import { Text, View } from 'tamagui';
 
 const objects = [
   { id: '1', title: 'kard', detail: 'asdfghjkl' },
@@ -20,10 +22,10 @@ export default function Default() {
         renderItem={({ item }) => (
           <View>
             <Text>{item.title}</Text>
-            <Button title={t('default.More')} onPress={() => router.push('/tabs/Default/DefaultDetails/DefaultDetails')}></Button>
+            <MyButton title={t('default.More')} onPress={() => router.push('/tabs/Default/DefaultDetails/DefaultDetails')} />
           </View>
         )} />
-      <Button title={t('default.Back')} onPress={() => router.push('/')} />
+      <MyButton title={t('default.Back')} onPress={() => router.push('/')} />
     </View>
   );
 }

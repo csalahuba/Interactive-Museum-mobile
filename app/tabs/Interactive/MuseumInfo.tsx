@@ -1,6 +1,7 @@
+import MyButton from '@/src/components/MyButton';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Text, View } from 'react-native';
+import { Text, View } from 'tamagui';
 
 
 export default function MuseumInfo() {
@@ -9,7 +10,7 @@ export default function MuseumInfo() {
     return (
         <View>
             <Text>{t('museumInfo.MuseumInfo')}</Text>
-            <Button title={t('museumInfo.Next')} onPress={() => router.push('/tabs/Interactive/Questionnaire')} />
+            <MyButton title={t('museumInfo.Next')} onPress={() => router.push('/tabs/Interactive/Questionnaire')} />
         </View>
     );
 }
