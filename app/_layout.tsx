@@ -9,7 +9,7 @@ import { useVideoPlayer, VideoView } from 'expo-video';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View } from 'tamagui';
 import AppProvider from '../src/providers/TamaguiProvider';
 
@@ -19,6 +19,7 @@ export default function RootLayout() {
   const { t } = useTranslation();
   const [showSplash, setShowSplash] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
+  const insets = useSafeAreaInsets();
 
   const player = useVideoPlayer(videoSource, player => {
     player.loop = true;
@@ -51,7 +52,7 @@ export default function RootLayout() {
               nativeControls={false}
             />
             <View style={loadingScreenStyle().overlay}>
-              <MyTitle title={'Interactive\n  museum'} marginBottom={430} marginTop={250} />
+              <MyTitle title={'Interactive\n  museum'} marginBottom={430 - insets.bottom} marginTop={250} />
               {isLoading ? (
                 <ActivityIndicator size="large" color={themes.light.primary} />
               ) : (

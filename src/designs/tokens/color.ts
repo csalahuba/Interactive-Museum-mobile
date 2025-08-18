@@ -2,6 +2,7 @@ const color = {
     primary: '#FFFFE7',
     secondary: '#EEE8D0',
     button: '#EEE8D0',
+    button_inactive: '#afab99aa',
     tab_active: '#CBBD93',
     tab_inactive: '#EEE8D0',
     text: '#000000',
