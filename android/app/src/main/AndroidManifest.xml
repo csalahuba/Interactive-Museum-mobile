@@ -41,14 +41,10 @@
         <data android:scheme="exp+immobile"/>
       </intent-filter>
     </activity>
-<<<<<<< HEAD
     <service
             android:name=".BeaconForegroundService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="location" />
-=======
-    <uses-library android:name="org.apache.http.legacy" android:required="false"/>
->>>>>>> 344911d (Google maps is finally working)
   </application>
 </manifest>

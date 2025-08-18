@@ -7,8 +7,15 @@ import { NativeEventEmitter, NativeModules, PermissionsAndroid, Platform } from 
 import Toast from 'react-native-simple-toast';
 import { Text, View } from 'tamagui';
 
-const { BeaconModule, BeaconForegroundService } = NativeModules;
-const beaconEvents = new NativeEventEmitter(BeaconForegroundService);
+let BeaconModule: any;
+let beaconEvents: NativeEventEmitter | undefined;
+
+if (Platform.OS === 'android') {
+    BeaconModule = NativeModules.BeaconModule;
+    const { BeaconForegroundService } = NativeModules;
+    beaconEvents = new NativeEventEmitter(BeaconForegroundService);
+}
+
 
 async function requestPermissions() {
     if (Platform.OS === 'android' && Platform.Version >= 31) {
@@ -36,6 +43,10 @@ export default function IndoorMap() {
     const navigation = useNavigation<NativeStackNavigationProp<any>>();
 
     useEffect(() => {
+        if (Platform.OS !== 'android') {
+            return;
+        }
+
         let subscription: EmitterSubscription | undefined;
 
         async function init() {
@@ -52,7 +63,7 @@ export default function IndoorMap() {
                 Toast.show("Start scan error: " + e, Toast.LONG);
             }
 
-            subscription = beaconEvents.addListener("onBeaconsDetected", (beacons) => {
+            subscription = beaconEvents?.addListener("onBeaconsDetected", (beacons) => {
                 console.log(`Beacon detected:`, JSON.stringify(beacons));
             });
         }
