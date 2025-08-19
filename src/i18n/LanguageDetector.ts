@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LanguageDetectorAsyncModule } from 'i18next';
 import { NativeModules, Platform } from 'react-native';
+import Toast from 'react-native-simple-toast';
 
 const LANGUAGE_KEY = 'user-language';
 
@@ -16,7 +17,7 @@ function getDeviceLanguage(): string {
             return locale?.split('_')[0] || 'en';
         }
     } catch (e) {
-        console.error('Device language detection error:', e);
+        Toast.show('Device language detection error: ' + e, Toast.LONG);
     }
     return 'en';
 }
@@ -35,7 +36,7 @@ const languageDetector: LanguageDetectorAsyncModule = {
                 }
             })
             .catch((e) => {
-                console.error('Language detection failed:', e);
+                Toast.show('Language detection failed: ' + e, Toast.LONG);
                 callback('en');
             });
     },
@@ -44,7 +45,7 @@ const languageDetector: LanguageDetectorAsyncModule = {
         try {
             await AsyncStorage.setItem(LANGUAGE_KEY, lng);
         } catch (e) {
-            console.error('Failed to cache language:', e);
+            Toast.show('Failed to cache language: ' + e, Toast.LONG);
         }
     },
 };

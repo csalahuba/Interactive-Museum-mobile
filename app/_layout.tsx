@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import Toast from 'react-native-simple-toast';
 import { View } from 'tamagui';
 import AppProvider from '../src/provider/TamaguiProvider';
 
@@ -70,7 +71,7 @@ export default function RootLayout() {
     );
   }
   catch (error) {
-    console.error('Error in Rootlayout: ', error);
+    Toast.show('Error in Rootlayout: ' + error, Toast.LONG);
     throw error;
   }
 }

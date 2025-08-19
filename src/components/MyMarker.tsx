@@ -11,7 +11,7 @@ const MyMarker: React.FC<MyMarkerProps> = ({ museum }) => {
     return (
         <View style={streetMapStyle.markerBubble}>
             <Image
-                source={{ uri: `data:image/jpeg;base64,${museum.museumImages[0]}` }}
+                source={{ uri: `data:image/jpeg;base64,${museum.museumImages}` }}
                 style={streetMapStyle.markerImage}
             />
         </View>

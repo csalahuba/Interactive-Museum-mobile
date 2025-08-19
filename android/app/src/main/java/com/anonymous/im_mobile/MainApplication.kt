@@ -21,17 +21,13 @@ class MainApplication : Application(), ReactApplication {
                   this,
                   object : DefaultReactNativeHost(this) {
                     override fun getPackages(): List<ReactPackage> {
-                      val packages = PackageList(this).packages
-                      // Packages that cannot be autolinked yet can be added manually here, for
-                      // example:
-                      // packages.add(MyReactNativePackage())
+                      val packages = PackageList(this).packages.toMutableList()
+                      packages.add(BeaconPackage())
                       return packages
                     }
 
                     override fun getJSMainModuleName(): String = ".expo/.virtual-metro-entry"
-
                     override fun getUseDeveloperSupport(): Boolean = BuildConfig.DEBUG
-
                     override val isNewArchEnabled: Boolean = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED
                     override val isHermesEnabled: Boolean = BuildConfig.IS_HERMES_ENABLED
                   }
