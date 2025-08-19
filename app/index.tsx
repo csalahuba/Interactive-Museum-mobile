@@ -74,7 +74,6 @@ export default function StreetMap() {
             getMuseumProjections(undefined, undefined, boundsRegion.latMin, boundsRegion.lonMin, boundsRegion.latMax, boundsRegion.lonMax)
                 .then((response) => {
                     setMuseumData(response);
-                    console.log(JSON.stringify(response));
                 })
                 .catch(() => {
                     setMuseumData([]);
@@ -84,7 +83,6 @@ export default function StreetMap() {
             getMuseumProjections(undefined, searchQuery, boundsSearch.latMin, boundsSearch.lonMin, boundsSearch.latMax, boundsSearch.lonMax)
                 .then((response) => {
                     setMuseumData(response);
-                    console.log(JSON.stringify(response));
                 })
                 .catch(() => {
                     setMuseumData([]);
