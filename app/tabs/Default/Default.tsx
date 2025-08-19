@@ -1,8 +1,9 @@
 import MyButton from '@/src/components/MyButton';
+import MyText from '@/src/components/MyText';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native';
-import { Text, View } from 'tamagui';
+import { View } from 'tamagui';
 
 const objects = [
   { id: '1', title: 'kard', detail: 'asdfghjkl' },
@@ -21,11 +22,11 @@ export default function Default() {
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <View>
-            <Text>{item.title}</Text>
-            <MyButton title={t('default.More')} onPress={() => router.push('/tabs/Default/DefaultDetails/DefaultDetails')} />
+            <MyText>{item.title}</MyText>
+            <MyButton title={t('default.More')} onPress={() => router.push('/tabs/Default/DefaultDetails')} />
           </View>
         )} />
-      <MyButton title={t('default.Back')} onPress={() => router.push('/')} />
+      <MyButton title={t('default.Back')} onPress={() => router.push('/ChoseMode')} />
     </View>
   );
 }

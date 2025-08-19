@@ -46,8 +46,10 @@ export type MuseumDto = {
     MuseumName: { key: string, value: string },
     MuseumDescription: { key: string, value: string },
     MuseumImage: number,
-    Latitude: number,
-    Longitude: number,
+    LatitudeMin: number,
+    LongitudeMin: number,
+    LatitudeMax: number,
+    LongitudeMax: number,
     Artifacts: Array<ArtifactDtoOut>,
     Beacons: Array<BeaconDto>
 };

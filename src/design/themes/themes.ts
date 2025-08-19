@@ -9,6 +9,7 @@ const themes = {
         tab_inactive: color.tab_inactive,
         text: color.text,
         border: color.border,
+        map_components: color.map_components,
     },
     dark: {
         primary: '#1A1A14',

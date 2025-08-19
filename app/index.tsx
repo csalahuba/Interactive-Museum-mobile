@@ -1,28 +1,168 @@
+import { getMuseumProjections } from '@/src/api/services/museumService';
+import MyMarker from '@/src/components/MyMarker';
+import MyTextInput from '@/src/components/MyTextInput';
+import mapStyle from '@/src/constants/mapStyle.json';
+import streetMapStyle from '@/src/design/styles/streetMapStyle';
+import themes from '@/src/design/themes/themes';
+import { getBoundingBox, hasRegionChangedSignificantly } from '@/src/utils/streetMapFunctions';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Text, View } from 'tamagui';
-import { getBeacons } from '../src/api/services/beaconService';
-import MyButton from '../src/components/MyButton';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { SafeAreaView } from 'react-native';
+import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import Toast from 'react-native-simple-toast';
+import { Button, Text } from 'tamagui';
 
-export default function Home() {
-    const [beaconData, setBeaconData] = useState("");
+const MUSEUM_KEY = 'chosen-museum';
 
-    useEffect(() => {
-        getBeacons()
-            .then((response) => {
-                setBeaconData(JSON.stringify(response.data));
-            });
+export default function StreetMap() {
+    const router = useRouter();
+    const [museumData, setMuseumData] = useState<any[]>([]);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [museumIndex, setMuseumIndex] = useState(0);
+    const [location, setLocation] = useState<Location.LocationObject | null>(null);
+    const mapRef = useRef<MapView>(null);
+
+    const [region, setRegion] = useState({
+        latitude: location?.coords.latitude ?? 46.539621,
+        longitude: location?.coords.longitude ?? 24.544759,
+        latitudeDelta: 0.005,
+        longitudeDelta: 0.005,
     });
 
-    const router = useRouter();
-    const { t } = useTranslation();
+    const searchRegion = useMemo(() => ({
+        latitude: location?.coords.latitude ?? null,
+        longitude: location?.coords.longitude ?? null,
+        latitudeDelta: 0.18,
+        longitudeDelta: 0.18,
+    }), [location]);
+
+    const focusOnMuseum = (index: number, button: string) => {
+        const museum = museumData[index];
+        if (!museum) return;
+
+        mapRef.current?.animateCamera({
+            center: {
+                latitude: museum.latitude,
+                longitude: museum.longitude,
+            },
+            pitch: 0,
+            zoom: 17,
+        }, { duration: 1000 });
+        if (button === 'Prev') {
+            if (museumIndex === 0)
+                setMuseumIndex(museumData.length - 1);
+            else
+                setMuseumIndex(museumIndex - 1);
+        }
+        else {
+            if (museumIndex === museumData.length - 1)
+                setMuseumIndex(0);
+            else
+                setMuseumIndex(museumIndex + 1);
+        }
+    };
+
+
+    useEffect(() => {
+        setMuseumIndex(0);
+        const boundsRegion = getBoundingBox(region);
+        const boundsSearch = getBoundingBox(searchRegion);
+
+        if (region.latitudeDelta < 0.05 && searchQuery === '') {
+            getMuseumProjections(undefined, undefined, boundsRegion.latMin, boundsRegion.lonMin, boundsRegion.latMax, boundsRegion.lonMax)
+                .then((response) => {
+                    setMuseumData(response);
+                })
+                .catch(() => {
+                    setMuseumData([]);
+                    Toast.show("Can't load museums!", Toast.LONG);
+                });
+        } else if (region.latitudeDelta < 0.05 && searchQuery !== '') {
+            getMuseumProjections(undefined, searchQuery, boundsSearch.latMin, boundsSearch.lonMin, boundsSearch.latMax, boundsSearch.lonMax)
+                .then((response) => {
+                    setMuseumData(response);
+                })
+                .catch(() => {
+                    setMuseumData([]);
+                    Toast.show("Can't load museums!", Toast.LONG);
+                });
+        }
+    }, [region, searchQuery]);
+
+
+    useEffect(() => {
+        let subscription: Location.LocationSubscription;
+
+        async function watchLocation() {
+            let { status } = await Location.requestForegroundPermissionsAsync();
+            if (status !== 'granted') {
+                Toast.show('Permission to access location was denied', Toast.LONG);
+                return;
+            }
+
+            subscription = await Location.watchPositionAsync(
+                {
+                    accuracy: Location.Accuracy.Highest,
+                    timeInterval: 1000,
+                    distanceInterval: 1,
+                },
+                (loc) => {
+                    setLocation(loc);
+                }
+            );
+        }
+        watchLocation();
+
+        return () => {
+            subscription?.remove();
+        };
+    }, []);
+
     return (
-        <View>
-            <MyButton title={t('homeScreen.Default')} onPress={() => router.push('/tabs/Default/Default')} />
-            <MyButton title={t('homeScreen.Interactive')} onPress={() => router.push('/tabs/Interactive/StreetMap')} />
-            <MyButton title={t('homeScreen.Settings')} onPress={() => router.push('/Settings')} />
-            <Text>{beaconData}</Text>
-        </View>
+        <SafeAreaView style={streetMapStyle.container}>
+            <MapView
+                ref={mapRef}
+                provider={PROVIDER_GOOGLE}
+                region={region}
+                style={streetMapStyle.mapContainer}
+                showsUserLocation
+                showsMyLocationButton
+                customMapStyle={mapStyle}
+                onRegionChangeComplete={(newRegion) => {
+                    if (hasRegionChangedSignificantly(region, newRegion)) {
+                        setRegion(newRegion);
+                    }
+                }}
+
+            >
+                {region.latitudeDelta < 0.05 && museumData ? museumData.map((museum: any, index) => (
+                    <Marker
+                        key={index}
+                        coordinate={{
+                            latitude: museum.latitude,
+                            longitude: museum.longitude
+                        }}
+                        onPress={async () => {
+                            await AsyncStorage.setItem(MUSEUM_KEY, JSON.stringify(museum.id));
+                            router.push('/MuseumInfo');
+                        }}
+                    >
+                        <MyMarker museum={museum} />
+                    </Marker>
+                )) : null}
+            </MapView>
+            <MyTextInput
+                placeholder='Search Museum'
+                value={searchQuery}
+                onChangeText={setSearchQuery} />
+            {searchQuery !== '' &&
+                (<>
+                    <Button style={streetMapStyle.prevButton} onPress={() => focusOnMuseum(museumIndex, 'Prev')}><Text color={themes.light.text}>Prev</Text></Button>
+                    <Button style={streetMapStyle.nextButton} onPress={() => focusOnMuseum(museumIndex, 'Next')}><Text color={themes.light.text}>Next</Text></Button>
+                </>)}
+        </SafeAreaView>
+
     );
 }
