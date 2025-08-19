@@ -1,10 +1,10 @@
+import MyText from '@/src/components/MyText';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from 'expo-router';
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { EmitterSubscription } from 'react-native';
 //eslint-disable-next-line
-import MyText from '@/src/components/MyText';
 import { NativeEventEmitter, NativeModules, PermissionsAndroid, Platform } from 'react-native';
 import Toast from 'react-native-simple-toast';
 import { View } from 'tamagui';
