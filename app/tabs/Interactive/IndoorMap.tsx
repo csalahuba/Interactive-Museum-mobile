@@ -1,3 +1,4 @@
+import MyText from '@/src/components/MyText';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from 'expo-router';
 import React, { useEffect } from 'react';
@@ -6,7 +7,7 @@ import type { EmitterSubscription } from 'react-native';
 //eslint-disable-next-line
 import { NativeEventEmitter, NativeModules, PermissionsAndroid, Platform } from 'react-native';
 import Toast from 'react-native-simple-toast';
-import { Text, View } from 'tamagui';
+import { View } from 'tamagui';
 
 let BeaconModule: any;
 let beaconEvents: NativeEventEmitter | undefined;
@@ -85,7 +86,7 @@ export default function IndoorMap() {
 
     return (
         <View>
-            <Text>{t('indoorMap.ScanningIsActive')}</Text>
+            <MyText>{t('indoorMap.ScanningIsActive')}</MyText>
         </View>
     );
 }

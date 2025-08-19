@@ -18,6 +18,9 @@ export default [
       },
       globals: {
         console: 'readonly',
+        require: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
       },
     },
     plugins: {

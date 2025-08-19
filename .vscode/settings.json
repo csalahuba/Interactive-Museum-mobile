@@ -12,6 +12,9 @@
   },
   "editor.formatOnSave": true,
 <<<<<<< HEAD
+  "java.configuration.updateBuildConfiguration": "automatic",
+=======
+<<<<<<< HEAD
 <<<<<<< HEAD
   "java.configuration.updateBuildConfiguration": "automatic",
 =======
@@ -20,5 +23,6 @@
 =======
   "java.configuration.updateBuildConfiguration": "automatic",
 >>>>>>> 344911d (Google maps is finally working)
+>>>>>>> 368378968e5b0370902e71811a6cd5061a7f2c3d
   "java.compile.nullAnalysis.mode": "automatic"
 }
