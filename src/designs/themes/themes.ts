@@ -1,4 +1,4 @@
-import color from "../tokens/color";
+import color from '../tokens/color';
 
 type Theme = {
     primary: string;
@@ -35,7 +35,7 @@ const themes: Record<'light' | 'dark', Theme> = {
         tab_inactive: '#2B2A20',
         text: '#FFFFE7',
         border: '#FFFFE7',
-        map_components: '#8E825A',
+        map_components: '#8E825ADD',
         video_background: '#000000'
     },
 };

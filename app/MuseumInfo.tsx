@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import Toast from 'react-native-simple-toast';
 import { View } from 'tamagui';
 
 const MUSEUM_KEY = 'chosen-museum';
@@ -11,7 +12,7 @@ const MUSEUM_KEY = 'chosen-museum';
 export default function MuseumInfo() {
     const router = useRouter();
     const { t } = useTranslation();
-    const [museum, setMuseum] = useState<any>(null);
+    const [museum, setMuseum] = useState<{ id: number, roomNumber: Array<number> } | null>(null);
 
     useEffect(() => {
         AsyncStorage.getItem(MUSEUM_KEY)
@@ -20,14 +21,14 @@ export default function MuseumInfo() {
                     setMuseum(JSON.parse(mus));
             })
             .catch((e) => {
-                console.error('Language detection failed:', e);
+                Toast.show('Can\'t load museum:' + e, Toast.LONG);
             });
     }, []);
 
 
     return (
         <View>
-            <MyText>{museum?.museumName.EN}</MyText>
+            {museum ? <MyText>{museum.id}</MyText> : null}
             <MyButton title={t('museumInfo.Next')} onPress={() => router.push('/ChoseMode')} />
             <MyButton title={t('default.Back')} onPress={() => router.push('/')} />
         </View >

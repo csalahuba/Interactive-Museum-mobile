@@ -10,8 +10,8 @@ const streetMapStyle = (theme: Theme): any => {
             flex: 1
         },
         markerBubble: {
-            width: 50,
-            height: 50,
+            width: 35,
+            height: 35,
             borderRadius: 25,
             backgroundColor: theme.tab_active.val,
             justifyContent: 'center',
@@ -19,8 +19,8 @@ const streetMapStyle = (theme: Theme): any => {
             elevation: 4
         },
         markerImage: {
-            width: 44,
-            height: 44,
+            width: 30,
+            height: 30,
             borderRadius: 22,
             resizeMode: 'cover',
         },

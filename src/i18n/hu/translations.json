@@ -41,6 +41,7 @@
     },
     "indoorMap": {
         "IndoorMap": "Belső térkép",
+        "ScanningIsActive": "A szkennelés aktív",
         "Back": "Vissza"
     }
 }

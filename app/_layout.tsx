@@ -7,7 +7,6 @@ import { ThemeProvider, useTheme } from '@/src/providers/ThemeProvider';
 import { SplashScreen, Stack } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useCallback, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { ActivityIndicator } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View } from 'tamagui';
@@ -16,7 +15,6 @@ import AppProvider from '../src/providers/TamaguiProvider';
 const videoSource = require('../assets/videos/backgroundVideo.mp4');
 
 export default function RootLayout() {
-  const { t } = useTranslation();
   const [showSplash, setShowSplash] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const insets = useSafeAreaInsets();
@@ -71,14 +69,14 @@ export default function RootLayout() {
             </View>
           </View>
         ) : (
-          <MainStack t={t} />
+          <MainStack />
         )}
       </AppProvider>
     </ThemeProvider>
   );
 }
 
-function MainStack({ t }: any) {
+function MainStack() {
   const { theme } = useTheme();
 
   return (
@@ -96,7 +94,6 @@ function MainStack({ t }: any) {
           <Stack.Screen name="MuseumInfo" options={{ title: 'Museum info' }} />
           <Stack.Screen name="ChoseMode" options={{ title: 'ChoseMode', headerShown: false }} />
           <Stack.Screen name="tabs" options={{ headerShown: false }} />
-          <Stack.Screen name="Settings" options={{ title: t('settings.Settings') }} />
         </Stack>
       </AppDrawer>
     </SafeAreaProvider>

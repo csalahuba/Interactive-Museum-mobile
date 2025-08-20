@@ -1,4 +1,4 @@
-import { getMuseums } from '@/src/api/services/museumService';
+import { getMuseumProjections } from '@/src/api/services/museumService';
 import MyMarker from '@/src/components/MyMarker';
 import MyTextInput from '@/src/components/MyTextInput';
 import mapStyleDark from '@/src/constants/mapStyleDark.json';
@@ -73,22 +73,22 @@ export default function StreetMap() {
         const boundsSearch = getBoundingBox(searchRegion);
 
         if (region.latitudeDelta < 0.05 && searchQuery === '') {
-            getMuseums(undefined, undefined, undefined, undefined, boundsRegion.latMin, boundsRegion.lonMin, boundsRegion.latMax, boundsRegion.lonMax)
+            getMuseumProjections(undefined, undefined, boundsRegion.latMin, boundsRegion.lonMin, boundsRegion.latMax, boundsRegion.lonMax)
                 .then((response) => {
                     setMuseumData(response);
                 })
                 .catch(() => {
                     setMuseumData([]);
-                    Toast.show("Can't load museums!", Toast.LONG);
+                    Toast.show('Can\'t load museums!', Toast.LONG);
                 });
         } else if (region.latitudeDelta < 0.05 && searchQuery !== '') {
-            getMuseums(undefined, undefined, searchQuery, undefined, boundsSearch.latMin, boundsSearch.lonMin, boundsSearch.latMax, boundsSearch.lonMax)
+            getMuseumProjections(undefined, searchQuery, boundsSearch.latMin, boundsSearch.lonMin, boundsSearch.latMax, boundsSearch.lonMax)
                 .then((response) => {
                     setMuseumData(response);
                 })
                 .catch(() => {
                     setMuseumData([]);
-                    Toast.show("Can't load museums!", Toast.LONG);
+                    Toast.show('Can\'t load museums!', Toast.LONG);
                 });
         }
     }, [region, searchQuery]);
@@ -146,7 +146,7 @@ export default function StreetMap() {
                             longitude: museum.longitude
                         }}
                         onPress={async () => {
-                            await AsyncStorage.setItem(MUSEUM_KEY, JSON.stringify(museum));
+                            await AsyncStorage.setItem(MUSEUM_KEY, JSON.stringify({ id: museum.id, roomNumbers: museum.roomNumbers }));
                             router.push('/MuseumInfo');
                         }}
                     >

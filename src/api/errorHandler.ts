@@ -1,4 +1,4 @@
-import Toast from "react-native-simple-toast";
+import Toast from 'react-native-simple-toast';
 
 const errorHandler = (error: any) => {
     if (error.response) {

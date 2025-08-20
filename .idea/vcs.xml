@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="VcsDirectoryMappings">
+<<<<<<< HEAD
     <mapping directory="" vcs="Git" />
+=======
+<<<<<<< HEAD
+<<<<<<< HEAD
+    <mapping directory="$PROJECT_DIR$" vcs="Git" />
+=======
+    <mapping directory="" vcs="Git" />
+>>>>>>> 04f4701 (Pulled in the prebuildApp branch and implemented Google maps for the street view)
+=======
+    <mapping directory="" vcs="Git" />
+>>>>>>> 04f4701 (Pulled in the prebuildApp branch and implemented Google maps for the street view)
+>>>>>>> 368378968e5b0370902e71811a6cd5061a7f2c3d
   </component>
 </project>
