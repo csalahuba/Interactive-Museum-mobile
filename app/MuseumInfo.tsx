@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import Toast from 'react-native-simple-toast';
 import { View } from 'tamagui';
 
 const MUSEUM_KEY = 'chosen-museum';
@@ -18,10 +19,9 @@ export default function MuseumInfo() {
             .then((mus) => {
                 if (mus)
                     setMuseum(JSON.parse(mus));
-                console.log(mus);
             })
             .catch((e) => {
-                console.error('Can\'t load museum:', e);
+                Toast.show('Can\'t load museum:' + e, Toast.LONG);
             });
     }, []);
 

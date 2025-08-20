@@ -1,9 +1,10 @@
 import { getArtifacts } from '@/src/api/services/artifactService';
 import MyButton from '@/src/components/MyButton';
 import MyText from '@/src/components/MyText';
-import artifactDetailStyle from '@/src/design/styles/ArtifactDetailStyle';
+import artifactDetailStyle from '@/src/design/styles/artifactDetailStyle';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
+import Toast from 'react-native-simple-toast';
 import { Image, ScrollView, View } from 'tamagui';
 
 const ARTIFACT_KEY = 'artifact';
@@ -21,7 +22,7 @@ export default function DefaultDetails() {
                     setArtifactId(JSON.parse(atf));
                 }
             } catch (e) {
-                console.error('Can\'t load artifactId:', e);
+                Toast.show('Can\'t load artifactId:' + e, Toast.LONG);
             }
         };
 
@@ -38,7 +39,7 @@ export default function DefaultDetails() {
                     setArtifact(response.data[0]);
                 }
             } catch (e) {
-                console.error('Can\'t load artifact!', e);
+                Toast.show('Can\'t load artifact!' + e, Toast.LONG);
             }
         };
 

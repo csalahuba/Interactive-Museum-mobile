@@ -2,7 +2,7 @@ import { getArtifacts } from '@/src/api/services/artifactService';
 import { ArtifactDtoOut } from '@/src/api/types';
 import MyCard from '@/src/components/MyCard';
 import MyText from '@/src/components/MyText';
-import artifactListStyle from '@/src/design/styles/ArtifactListStyle';
+import artifactListStyle from '@/src/design/styles/artifactListStyle';
 import { SearchProvider, useSearch } from '@/src/provider/SearchProvider';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Picker } from '@react-native-picker/picker';

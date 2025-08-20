@@ -1,4 +1,4 @@
-import artifactListStyle from '@/src/design/styles/ArtifactListStyle';
+import artifactListStyle from '@/src/design/styles/artifactListStyle';
 import themes from '@/src/design/themes/themes';
 import spacing from '@/src/design/tokens/spacing';
 import { SearchProvider, useSearch } from '@/src/provider/SearchProvider';
