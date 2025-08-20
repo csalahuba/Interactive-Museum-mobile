@@ -34,8 +34,8 @@ export default function StreetMap() {
     const searchRegion = useMemo(() => ({
         latitude: location?.coords.latitude ?? null,
         longitude: location?.coords.longitude ?? null,
-        latitudeDelta: 0.18,
-        longitudeDelta: 0.18,
+        latitudeDelta: 1.82,
+        longitudeDelta: 1.82,
     }), [location]);
 
     const focusOnMuseum = (index: number, button: string) => {

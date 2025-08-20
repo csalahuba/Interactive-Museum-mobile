@@ -41,6 +41,7 @@
     },
     "indoorMap": {
         "IndoorMap": "IndoorMap",
+        "ScanningIsActive": "Scanning is active",
         "Back": "Back"
     }
 }

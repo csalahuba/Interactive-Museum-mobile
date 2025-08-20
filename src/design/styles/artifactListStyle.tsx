@@ -5,8 +5,9 @@ const artifactListStyle = StyleSheet.create({
     container: {
         flexDirection: 'row',
         flexWrap: 'wrap',
-        justifyContent: 'flex-start',
-        gap: 10
+        justifyContent: 'space-around',
+        gap: 10,
+        marginTop: 20
     },
     pickerContainerBig: {
         margin: 25,
@@ -31,18 +32,14 @@ const artifactListStyle = StyleSheet.create({
     },
     cardBack: {
         backgroundColor: themes.light.secondary,
-        borderColor: themes.light.border,
-        borderWidth: 0.8,
         padding: 10,
         borderRadius: 12,
         alignItems: 'center',
-        width: 140,
-        margin: 15,
-        marginLeft: 25
+        width: 160,
     },
     cardImage: {
-        width: 120,
-        height: 120,
+        width: 140,
+        height: 140,
         borderWidth: 0.8,
         borderColor: themes.light.border,
         borderRadius: 12,
@@ -52,7 +49,7 @@ const artifactListStyle = StyleSheet.create({
         fontSize: 14,
         color: themes.light.text,
         textAlign: 'center',
-        width: 120
+        width: 140
     }
 });
 

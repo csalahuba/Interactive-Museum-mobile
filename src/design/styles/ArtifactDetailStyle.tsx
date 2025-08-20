@@ -19,6 +19,11 @@ const artifactDetailStyle = StyleSheet.create({
     descriptionContainer: {
         margin: 15,
         alignItems: 'center'
+    },
+    button: {
+        width: 100,
+        borderColor: themes.light.border,
+        borderWidth: .8
     }
 });
 

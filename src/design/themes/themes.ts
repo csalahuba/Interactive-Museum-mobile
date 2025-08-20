@@ -10,6 +10,7 @@ const themes = {
         text: color.text,
         border: color.border,
         map_components: color.map_components,
+        video_background: color.video_background
     },
     dark: {
         primary: '#1A1A14',

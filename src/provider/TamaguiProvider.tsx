@@ -1,6 +1,6 @@
-import React from 'react';
+import React from "react";
 import Toast from 'react-native-simple-toast';
-import { TamaguiProvider } from 'tamagui';
+import { TamaguiProvider } from "tamagui";
 import config from '../design/tamagui.config';
 
 function AppProvider({ children }: { children: React.ReactNode }) {

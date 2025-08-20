@@ -1,24 +1,23 @@
-import React from 'react';
-import { Button, Text } from 'tamagui';
-import themes from '../design/themes/themes';
-import spacing from '../design/tokens/spacing';
+import React from "react";
+import { StyleProp, ViewStyle } from "react-native";
+import { Button, Text } from "tamagui";
+import themes from "../design/themes/themes";
+import spacing from "../design/tokens/spacing";
 
 type MyButtonProps = {
     title: string,
-    width?: number,
-    onPress: () => void
+    onPress: () => void,
+    style?: StyleProp<ViewStyle>
 };
 
-const MyButton: React.FC<MyButtonProps> = ({ title, width, onPress }) => {
+const MyButton: React.FC<MyButtonProps> = ({ title, style, onPress }) => {
     return (
         <Button
             backgroundColor={themes.light.button}
             hoverStyle={{ backgroundColor: themes.light.tab_active }}
-            borderColor={themes.light.border}
-            borderWidth={.8}
             onPress={onPress}
             height={spacing.size.xl}
-            width={width}
+            style={style ? style : undefined}
         >
             <Text color={themes.light.text}>{title}</Text>
         </Button>
