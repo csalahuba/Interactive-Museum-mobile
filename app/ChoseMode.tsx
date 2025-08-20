@@ -34,7 +34,7 @@ export default function Home() {
       <MyButton title={t('default.Back')} style={chooseModeStyle.back_button} onPress={() => router.push('/MuseumInfo')} />
       <View style={chooseModeStyle.overlay}>
         <MyTitle title={'Choose mode'} marginTop={150} marginBottom={50} />
-        <MyButton title={t('homeScreen.Default')} style={chooseModeStyle.buttons} onPress={() => router.push('/tabs/Default/Default')} />
+        <MyButton title={t('homeScreen.Default')} style={chooseModeStyle.buttons} onPress={() => router.push('/tabs/Default/ArtifactList')} />
         <MyButton title={t('homeScreen.Interactive')} style={chooseModeStyle.buttons} onPress={() => router.push('/tabs/Interactive/Questionnaire')} />
         <MyButton title={t('homeScreen.Settings')} style={chooseModeStyle.buttons} onPress={() => router.push('/Settings')} />
         <Text>{beaconData}</Text>

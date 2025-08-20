@@ -9,7 +9,7 @@ function AppProvider({ children }: { children: React.ReactNode }) {
         throw new Error('Tamagui config is undefined');
     }
     return (
-        <TamaguiProvider config={config} defaultTheme="light">
+        <TamaguiProvider config={config} defaultTheme='light'>
             {children}
         </TamaguiProvider>
     );

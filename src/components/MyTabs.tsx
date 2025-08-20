@@ -1,9 +1,9 @@
-import { BottomTabBarButtonProps } from "@react-navigation/bottom-tabs";
-import React from "react";
-import { TouchableOpacity } from "react-native";
-import { Text } from "tamagui";
-import tabStyle from "../design/styles/tabStyle";
-import themes from "../design/themes/themes";
+import { BottomTabBarButtonProps } from '@react-navigation/bottom-tabs';
+import React from 'react';
+import { TouchableOpacity } from 'react-native';
+import { Text } from 'tamagui';
+import tabStyle from '../design/styles/tabStyle';
+import themes from '../design/themes/themes';
 
 type MyTabProps = {
     focused: boolean,
