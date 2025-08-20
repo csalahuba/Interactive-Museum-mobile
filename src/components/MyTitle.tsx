@@ -1,7 +1,7 @@
 import React from "react";
 import { Text } from "tamagui";
-import themes from "../design/themes/themes";
-import typography from "../design/tokens/typography";
+import themes from "../designs/themes/themes";
+import typography from "../designs/tokens/typography";
 
 type MyTextProps = {
     title: string,

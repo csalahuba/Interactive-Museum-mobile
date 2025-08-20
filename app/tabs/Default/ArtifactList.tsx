@@ -2,8 +2,9 @@ import { getArtifacts } from '@/src/api/services/artifactService';
 import { ArtifactDtoOut } from '@/src/api/types';
 import MyCard from '@/src/components/MyCard';
 import MyText from '@/src/components/MyText';
-import artifactListStyle from '@/src/design/styles/artifactListStyle';
-import { SearchProvider, useSearch } from '@/src/provider/SearchProvider';
+import artifactListStyle from '@/src/designs/styles/artifactListStyle';
+import { SearchProvider, useSearch } from '@/src/providers/SearchProvider';
+import { useTheme } from '@/src/providers/ThemeProvider';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Picker } from '@react-native-picker/picker';
 import { useRouter } from 'expo-router';
@@ -21,6 +22,7 @@ export default function ArtifactList() {
   const [isLoading, setLoad] = useState(true);
   const [selectedFloor, setSelectedFloor] = useState<number>();
   const { search } = useSearch();
+  const { theme } = useTheme();
 
 
   useEffect(() => {
@@ -56,14 +58,14 @@ export default function ArtifactList() {
   return (
     <SearchProvider>
       <ScrollView>
-        <View style={artifactListStyle.pickerContainerBig}>
+        <View style={artifactListStyle(theme).pickerContainerBig}>
           {/* eslint-disable-next-line */}
           <MyText>{'Floor: '}</MyText>
-          <View style={artifactListStyle.pickerContainerSmall}>
+          <View style={artifactListStyle(theme).pickerContainerSmall}>
             <Picker
               selectedValue={selectedFloor}
               onValueChange={(itemValue) => setSelectedFloor(itemValue)}
-              style={artifactListStyle.picker}
+              style={artifactListStyle(theme).picker}
             >
               <Picker.Item label="All Floors" value="" />
               {options.map((floor) => (
@@ -72,7 +74,7 @@ export default function ArtifactList() {
             </Picker>
           </View>
         </View>
-        <View style={artifactListStyle.container}>
+        <View style={artifactListStyle(theme).container}>
           {artifacts ? artifacts.map((artifact: any, index: number) => (
             <MyCard
               key={index}

@@ -1,21 +1,26 @@
-import React from 'react';
-import { Text } from 'tamagui';
-import themes from '../design/themes/themes';
-import typography from '../design/tokens/typography';
+import React from "react";
+import { Text } from "tamagui";
+import typography from "../designs/tokens/typography";
+import { useTheme } from "../providers/ThemeProvider";
 
-type MyTextProps = React.ComponentProps<typeof Text> & {
-    children: React.ReactNode
+type MyTextProps = {
+    children: React.ReactNode,
+    margin?: number,
+    title?: boolean
 };
 
-const MyText: React.FC<MyTextProps> = ({ children, ...rest }) => {
+const MyText: React.FC<MyTextProps> = ({ children, margin, title }) => {
+    const { theme } = useTheme();
+
     return (
         <Text
-            color={themes.light.text}
-            fontSize={typography.size.m}
-            fontWeight={typography.weight.regular}
+            color={theme.text}
+            marginTop={10}
+            fontSize={title ? typography.size.l : typography.size.m}
+            fontWeight={title ? typography.weight.bold : typography.weight.regular}
             fontFamily={typography.family}
-            lineHeight={typography.lineHeight.m}
-            {...rest}
+            lineHeight={title ? typography.lineHeight.l : typography.lineHeight.m}
+            marginLeft={margin}
         >
             {children}
         </Text>

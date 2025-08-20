@@ -1,13 +1,14 @@
-import streetMapStyle from '@/src/design/styles/streetMapStyle';
+import streetMapStyle from '@/src/designs/styles/streetMapStyle';
 import React from 'react';
 import { TextInput, TextInputProps } from 'react-native';
-import themes from '../design/themes/themes';
+import { useTheme } from '../providers/ThemeProvider';
 
 const MyTextInput: React.FC<TextInputProps> = (props) => {
+    const { theme } = useTheme();
     return (
         <TextInput
-            placeholderTextColor={themes.light.text}
-            style={streetMapStyle.textInput}
+            placeholderTextColor={theme.text.val}
+            style={streetMapStyle(theme).textInput}
             {...props}
         />
     );
