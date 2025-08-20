@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { NativeEventEmitter, NativeModules } from 'react-native';
-import beaconService from '../../../../../src/api/services/beaconService';
-import { KalmanFilter } from '../KalmanFilter';
+import { KalmanFilter } from '../utils/KalmanFilter';
+import beaconService from '../api/services/beaconService';
 
 const MAX_DISTANCE = 8;
 const MIN_BEACONS_FOR_POSITION = 3;

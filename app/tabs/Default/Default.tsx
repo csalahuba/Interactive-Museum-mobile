@@ -20,7 +20,7 @@ export default function Default() {
         renderItem={({ item }) => (
           <View>
             <Text>{item.title}</Text>
-            <Button title={t('default.More')} onPress={() => router.push('/tabs/Default/DefaultDetails/DefaultDetails')}></Button>
+            <Button title={t('default.More')} onPress={() => router.push('/tabs/Default/DefaultDetails')}></Button>
           </View>
         )} />
       <Button title={t('default.Back')} onPress={() => router.push('/')} />

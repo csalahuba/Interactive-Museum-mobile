@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Button, Text, View } from 'react-native';
-import i18n from './src/i18n/Translation';
+import i18n from '../src/i18n/Translation';
 
 export default function Settings() {
     const router = useRouter();

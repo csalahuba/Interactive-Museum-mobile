@@ -7,9 +7,9 @@ import base64 from 'react-native-base64';
 import Toast from 'react-native-simple-toast';
 import { G, Svg, SvgXml } from 'react-native-svg';
 import SvgPanZoom from 'react-native-svg-pan-zoom';
-import { getBeacons } from '../../../../src/api/services/beaconService';
-import { getMuseums } from '../../../../src/api/services/museumService';
-import { useIndoorPosition } from './hooks/useIndoorPosition';
+import { getBeacons } from '../../../../../src/api/services/beaconService';
+import { getMuseums } from '../../../../../src/api/services/museumService';
+import { useIndoorPosition } from '../../../../../src/hooks/useIndoorPosition';
 import OverlayPoints from './OverlayPoints';
 
 const { BeaconModule } = NativeModules;
