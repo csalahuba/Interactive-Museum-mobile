@@ -59,7 +59,7 @@ export default function DefaultDetails() {
                 />)) : null}
             </ScrollView>
             <View style={artifactDetailStyle(theme).ImageScroll}>
-                {artifact ? (more ? <MyText>{artifact.artifactDescription[0].text}</MyText> : <MyText>{artifact.shortArtifactDescription[0].text}</MyText>) : null}
+                {artifact ? (!more ? <MyText>{artifact.artifactDescription[0].text}</MyText> : <MyText>{artifact.shortArtifactDescription[0].text}........................{'\n\n'}</MyText>) : null}
                 <MyButton title={more ? 'Less' : 'More'} style={artifactDetailStyle(theme).button} onPress={() => setMore(!more)} />
             </View>
         </ScrollView>
