@@ -36,8 +36,7 @@ export default function Settings() {
 
             <View style={settingsScreenStyle().text}>
                 <Ionicons name='language-sharp' size={24} color={theme.text.val} style={settingsScreenStyle().icon} />
-                {/* eslint-disable-next-line */ /* Ezek majd helyre jonnek ha a forditast kiegeszitsuk, hogy mindenre mukodjon */}
-                <MyText margin={5}>Language:</MyText>
+                <MyText margin={5}>{t('settings.Lang')}</MyText>
             </View>
             <MyButton active={lang === 'hu'} title='HU' onPress={() => { i18n.changeLanguage('hu'); setLang('hu'); }} style={settingsScreenStyle().button} />
             <MyButton active={lang === 'ro'} title='RO' onPress={() => { i18n.changeLanguage('ro'); setLang('ro'); }} style={settingsScreenStyle().button} />
@@ -46,11 +45,11 @@ export default function Settings() {
             <View style={settingsScreenStyle().text}>
                 <MaterialCommunityIcons name='theme-light-dark' size={24} color={theme.text.val} style={settingsScreenStyle().icon} />
                 {/* eslint-disable-next-line */}
-                <MyText margin={5}>Themes:</MyText>
+                <MyText margin={5}>{t('settings.Themes')}</MyText>
             </View>
             <MyButton
                 active={mode === 'light' ? true : false}
-                title={'Light'}
+                title={t('settings.Light')}
                 onPress={async () => {
                     setMode('light');
                     await AsyncStorage.setItem(THEME_KEY, 'light');
@@ -59,7 +58,7 @@ export default function Settings() {
             />
             <MyButton
                 active={mode === 'dark' ? true : false}
-                title={'Dark'}
+                title={t('settings.Dark')}
                 onPress={async () => {
                     setMode('dark');
                     await AsyncStorage.setItem(THEME_KEY, 'dark');
@@ -68,7 +67,7 @@ export default function Settings() {
             />
             <MyButton
                 active={mode === 'system' ? true : false}
-                title={'System'}
+                title={t('settings.System')}
                 onPress={async () => {
                     setMode('system');
                     await AsyncStorage.setItem(THEME_KEY, 'system');

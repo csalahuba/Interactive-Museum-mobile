@@ -7,6 +7,7 @@ import { ThemeProvider, useTheme } from '@/src/providers/ThemeProvider';
 import { SplashScreen, Stack } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View } from 'tamagui';
@@ -15,6 +16,7 @@ import AppProvider from '../src/providers/TamaguiProvider';
 const videoSource = require('../assets/videos/backgroundVideo.mp4');
 
 export default function RootLayout() {
+  const { t } = useTranslation();
   const [showSplash, setShowSplash] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const insets = useSafeAreaInsets();
@@ -55,7 +57,7 @@ export default function RootLayout() {
                 <ActivityIndicator size="large" color={themes.light.primary} />
               ) : (
                 <MyButton
-                  title="Click to start!"
+                  title={t('loadingScreen.Click')}
                   style={loadingScreenStyle().button}
                   onPress={() => {
                     setShowSplash(false);
@@ -77,6 +79,7 @@ export default function RootLayout() {
 }
 
 function MainStack() {
+  const { t } = useTranslation();
   const { theme } = useTheme();
 
   return (
@@ -90,9 +93,9 @@ function MainStack() {
             headerTintColor: theme.text.val
           }}
         >
-          <Stack.Screen name="index" options={{ title: 'Museums', headerBackVisible: false }} />
-          <Stack.Screen name="MuseumInfo" options={{ title: 'Museum info' }} />
-          <Stack.Screen name="ChoseMode" options={{ title: 'ChoseMode', headerShown: false }} />
+          <Stack.Screen name="index" options={{ title: t('streetMap.Header'), headerBackVisible: false }} />
+          <Stack.Screen name="MuseumInfo" options={{ title: t('museumInfo.Header') }} />
+          <Stack.Screen name="ChoseMode" options={{ headerShown: false }} />
           <Stack.Screen name="tabs" options={{ headerShown: false }} />
         </Stack>
       </AppDrawer>

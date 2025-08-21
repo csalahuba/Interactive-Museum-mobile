@@ -1,36 +1,44 @@
 {
-    "homeScreen": {
-        "Home": "Home",
+    "loadingScreen": {
+        "Click": "Click to start!"
+    },
+    "chooseMode": {
+        "Title": "Choose mode",
         "Default": "Default",
         "Interactive": "Interactive",
-        "Settings": "Settings"
+        "Back": "Back"
     },
     "settings": {
         "Settings": "Settings",
-        "Back": "Back"
+        "Lang": "Language:",
+        "Themes": "Themes:",
+        "Light": "Light",
+        "Dark": "Dark",
+        "System": "System"
     },
-    "default": {
-        "Default": "Default",
-        "More": "More",
-        "Back": "Back"
+    "artifactList": {
+        "Search": "Search",
+        "Floor": "Floor:",
+        "AllFloors": "All Floors",
+        "Floors": "Floor"
     },
     "defaultDetails": {
-        "DefaultDetails": "DefaultDetails",
-        "Details": "Details"
+        "DefaultDetails": "Details",
+        "Less": "Less",
+        "More": "More"
     },
-    "interactive": {
+    "tabs": {
+        "Default": "Default",
         "Interactive": "Interactive"
     },
     "streetMap": {
-        "StreetMap": "StreetMap",
-        "Latitude": "Latitude",
-        "Longitude": "Longitude",
-        "LocationNotFound": "Location not found",
-        "Back": "Back",
-        "Next": "Next"
+        "Prev": "Previous",
+        "Next": "Next",
+        "Search": "Search museum",
+        "Header": "Museums"
     },
     "museumInfo": {
-        "MuseumInfo": "MuseumInfo",
+        "Header": "Museum information",
         "Back": "Back",
         "Next": "Next"
     },
@@ -41,7 +49,6 @@
     },
     "indoorMap": {
         "IndoorMap": "IndoorMap",
-        "ScanningIsActive": "Scanning is active",
-        "Back": "Back"
+        "ScanningIsActive": "Scanning is active"
     }
 }

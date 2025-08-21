@@ -9,6 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Picker } from '@react-native-picker/picker';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Toast from 'react-native-simple-toast';
 import { ScrollView, View } from 'tamagui';
 
@@ -16,6 +17,7 @@ const MUSEUM_KEY = 'chosen-museum';
 const ARTIFACT_KEY = 'artifact';
 
 export default function ArtifactList() {
+  const { t } = useTranslation();
   const router = useRouter();
   const [museum, setMuseum] = useState<{ id: number, roomNumbers: Array<number> } | null>(null);
   const [artifacts, setArtifacts] = useState<ArtifactDtoOut[]>([]);
@@ -59,17 +61,16 @@ export default function ArtifactList() {
     <SearchProvider>
       <ScrollView>
         <View style={artifactListStyle(theme).pickerContainerBig}>
-          {/* eslint-disable-next-line */}
-          <MyText>{'Floor: '}</MyText>
+          <MyText>{t('artifactList.Floor')}</MyText>
           <View style={artifactListStyle(theme).pickerContainerSmall}>
             <Picker
               selectedValue={selectedFloor}
               onValueChange={(itemValue) => setSelectedFloor(itemValue)}
               style={artifactListStyle(theme).picker}
             >
-              <Picker.Item label="All Floors" value="" />
+              <Picker.Item label={t('artifactList.AllFloors')} value="" />
               {options.map((floor) => (
-                <Picker.Item key={floor} label={`Floor ${floor}`} value={floor.toString()} />
+                <Picker.Item key={floor} label={t('artifactList.Floors') + ` ${floor}`} value={floor.toString()} />
               ))}
             </Picker>
           </View>

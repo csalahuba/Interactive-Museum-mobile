@@ -29,14 +29,14 @@ const streetMapStyle = (theme: Theme): any => {
             backgroundColor: theme.map_components.val,
             top: 680,
             height: 30,
-            left: 220,
+            left: 210,
         },
         prevButton: {
             position: 'absolute',
             backgroundColor: theme.map_components.val,
             top: 680,
             height: 30,
-            left: 100,
+            left: 80,
         },
         textInput: {
             position: "absolute",

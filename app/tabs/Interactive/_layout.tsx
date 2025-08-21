@@ -7,7 +7,7 @@ export default function InteractiveLayout() {
   const { theme } = useTheme();
   return (
     <Stack screenOptions={{ headerStyle: { backgroundColor: theme.secondary.val }, contentStyle: { backgroundColor: theme.primary.val }, headerTitleStyle: { color: theme.text.val }, headerTintColor: theme.text.val }}>
-      <Stack.Screen name='Questionnaire' options={{ title: t('questionnaire.Questionnaire'), headerBackTitle: t('questionnaire.Back') }} />
+      <Stack.Screen name='Questionnaire' options={{ title: t('questionnaire.Questionnaire') }} />
       <Stack.Screen name='IndoorMap' options={{ title: t('indoorMap.IndoorMap'), headerBackTitle: t('indoorMap.Back') }} />
     </Stack>
   );
