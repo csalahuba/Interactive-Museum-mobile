@@ -1,5 +1,9 @@
 /* eslint-disable react-native/no-color-literals */
 /* eslint-disable react-native/no-inline-styles */
+/* eslint-disable react-native/split-platform-components */
+import { getBeacons } from '@/src/api/services/beaconService';
+import { getMuseums } from '@/src/api/services/museumService';
+import { useIndoorPosition } from '@/src/hooks/useIndoorPosition';
 import { useNavigation } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { NativeModules, PermissionsAndroid, Platform, Text, View } from 'react-native';
@@ -7,9 +11,6 @@ import base64 from 'react-native-base64';
 import Toast from 'react-native-simple-toast';
 import { G, Svg, SvgXml } from 'react-native-svg';
 import SvgPanZoom from 'react-native-svg-pan-zoom';
-import { getBeacons } from '../../../../../src/api/services/beaconService';
-import { getMuseums } from '../../../../../src/api/services/museumService';
-import { useIndoorPosition } from '../../../../../src/hooks/useIndoorPosition';
 import OverlayPoints from './OverlayPoints';
 
 const { BeaconModule } = NativeModules;

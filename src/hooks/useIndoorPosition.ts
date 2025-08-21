@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { NativeEventEmitter, NativeModules } from 'react-native';
-import { KalmanFilter } from '../utils/KalmanFilter';
 import beaconService from '../api/services/beaconService';
+import { KalmanFilter } from '../utils/KalmanFilter';
 
 const MAX_DISTANCE = 8;
 const MIN_BEACONS_FOR_POSITION = 3;
@@ -67,7 +67,7 @@ export function useIndoorPosition() {
                 .filter((b: any) => b.distance > 0 && b.distance <= MAX_DISTANCE)
                 .map((b: any) => {
                     const meta = beaconMeta.find(
-                        (m) => m.major === b.major && m.minor === b.minor
+                        (m) => m.major === b.major && m.minor === b.minor && m.uuid === b.uuid
                     );
                     if (!meta) return null;
                     return { x: meta.x, y: meta.y, r: b.distance };
