@@ -5,6 +5,7 @@ import MyText from '@/src/components/MyText';
 import artifactListStyle from '@/src/designs/styles/artifactListStyle';
 import { SearchProvider, useSearch } from '@/src/providers/SearchProvider';
 import { useTheme } from '@/src/providers/ThemeProvider';
+import { getArtifactNameText } from '@/src/utils/artifactFunctions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Picker } from '@react-native-picker/picker';
 import { useRouter } from 'expo-router';
@@ -17,7 +18,7 @@ const MUSEUM_KEY = 'chosen-museum';
 const ARTIFACT_KEY = 'artifact';
 
 export default function ArtifactList() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const [museum, setMuseum] = useState<{ id: number, roomNumbers: Array<number> } | null>(null);
   const [artifacts, setArtifacts] = useState<ArtifactDtoOut[]>([]);
@@ -26,6 +27,7 @@ export default function ArtifactList() {
   const { search } = useSearch();
   const { theme } = useTheme();
 
+  const lang = i18n.language.toUpperCase();
 
   useEffect(() => {
     AsyncStorage.getItem(MUSEUM_KEY)
@@ -43,7 +45,17 @@ export default function ArtifactList() {
     if (museum != null) {
       getArtifacts(museum.id, undefined, undefined, search, selectedFloor)
         .then((response) => {
-          setArtifacts(response.data);
+          if (search !== '') {
+            const filteredArtifacts = response.data.filter((artifact: any) => {
+              const text = getArtifactNameText(artifact, lang)
+              return text.toLowerCase().includes(search.toLowerCase().trim());
+            });
+            setArtifacts(filteredArtifacts);
+            console.log(artifacts)
+          }
+          else {
+            setArtifacts(response.data);
+          }
         })
         .catch(() => {
           setArtifacts([]);

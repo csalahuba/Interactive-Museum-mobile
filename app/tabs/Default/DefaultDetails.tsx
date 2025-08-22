@@ -12,11 +12,15 @@ import { Image, ScrollView, View } from 'tamagui';
 const ARTIFACT_KEY = 'artifact';
 
 export default function DefaultDetails() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [artifactId, setArtifactId] = useState<number | null>(null);
     const [artifact, setArtifact] = useState<any | null>(null);
     const [more, setMore] = useState(false);
     const { theme } = useTheme();
+    const [detail, setDetail] = useState();
+    const [shortDetail, setShortDetail] = useState();
+
+    const lang = i18n.language.toUpperCase();
 
     useEffect(() => {
         const loadArtifactId = async () => {
@@ -41,15 +45,27 @@ export default function DefaultDetails() {
                 const response = await getArtifacts(undefined, artifactId);
                 if (response.data.length > 0) {
                     setArtifact(response.data[0]);
+                    const detailEntry = response.data[0].artifactDescription?.find((entry: any) => entry.lang === lang) ||
+                        response.data[0].artifactDetail?.find((entry: any) => entry.lang === 'EN');
+
+                    console.log(detailEntry)
+
+                    const shortDetailEntry = response.data[0].shortArtifactDescription?.find((entry: any) => entry.lang === lang) ||
+                        response.data[0].artifactDetail?.find((entry: any) => entry.lang === 'EN');
+
+                    console.log(shortDetailEntry)
+
+                    setDetail(detailEntry?.text || '');
+                    setShortDetail(shortDetailEntry?.text || '');
                 }
             } catch (e) {
-                Toast.show('Can\'t load artifact!' + e, Toast.LONG);
+                console.log('Can\'t load artifact!' + e);
             }
         };
 
         fetchArtifact();
 
-    }, [artifactId]);
+    }, [artifactId, i18n.language]);
 
     return (
         <ScrollView>
@@ -61,8 +77,8 @@ export default function DefaultDetails() {
                 />)) : null}
             </ScrollView>
             <View style={artifactDetailStyle(theme).ImageScroll}>
-                {artifact ? (!more ? <MyText>{artifact.artifactDescription[0].text}</MyText> : <MyText>{artifact.shortArtifactDescription[0].text}</MyText>) : null}
-                <MyButton title={more ? t('defaultDetails.Less') : t('defaultDetails.More')} style={artifactDetailStyle(theme).button} onPress={() => setMore(!more)} />
+                {artifact ? (!more ? <MyText>{detail}</MyText> : <MyText>{shortDetail}</MyText>) : null}
+                <MyButton title={more ? t('defaultDetails.More') : t('defaultDetails.Less')} style={artifactDetailStyle(theme).button} onPress={() => setMore(!more)} />
             </View>
         </ScrollView>
 
