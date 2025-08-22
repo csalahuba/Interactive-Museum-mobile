@@ -75,7 +75,7 @@ export default function OverlayPoints({
                     );
                     return (
                         <Circle
-                            key={b.id}
+                            key={`beacon-${b.minor}`}
                             cx={svgX}
                             cy={svgY}
                             r={8}
@@ -98,7 +98,7 @@ export default function OverlayPoints({
                     );
                     return (
                         <Text
-                            key={r.id}
+                            key={`room-${r.id}`}
                             x={svgX}
                             y={svgY}
                             fontSize={16}
@@ -119,6 +119,7 @@ export default function OverlayPoints({
                 );
                 return (
                     <Circle
+                        key="user"
                         cx={svgX}
                         cy={svgY}
                         r={10}

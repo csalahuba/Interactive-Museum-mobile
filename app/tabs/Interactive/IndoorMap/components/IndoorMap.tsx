@@ -6,14 +6,22 @@ import { getMuseums } from '@/src/api/services/museumService';
 import { useIndoorPosition } from '@/src/hooks/useIndoorPosition';
 import { useNavigation } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { NativeModules, PermissionsAndroid, Platform, Text, View } from 'react-native';
+import { EmitterSubscription, NativeEventEmitter, NativeModules, PermissionsAndroid, Platform, Text, View } from 'react-native';
 import base64 from 'react-native-base64';
 import Toast from 'react-native-simple-toast';
 import { G, Svg, SvgXml } from 'react-native-svg';
 import SvgPanZoom from 'react-native-svg-pan-zoom';
 import OverlayPoints from './OverlayPoints';
 
-const { BeaconModule } = NativeModules;
+let BeaconModule: any;
+let beaconEvents: NativeEventEmitter | undefined;
+
+if (Platform.OS === 'android') {
+    BeaconModule = NativeModules.BeaconModule;
+    const { BeaconForegroundService } = NativeModules;
+    beaconEvents = new NativeEventEmitter(BeaconForegroundService);
+}
+
 
 async function requestPermissions() {
     if (Platform.OS === 'android' && Platform.Version >= 31) {
@@ -42,6 +50,8 @@ export default function IndoorMap() {
     const [museum, setMuseum] = useState<any>(null);
 
     useEffect(() => {
+        let subscription: EmitterSubscription | undefined;
+
         async function init() {
             const hasPermission = await requestPermissions();
             if (!hasPermission) {
@@ -50,7 +60,7 @@ export default function IndoorMap() {
             }
 
             try {
-                const museumsResponse = await getMuseums(1);
+                const museumsResponse = await getMuseums(9);
                 if (museumsResponse && museumsResponse.length > 0) {
                     setMuseum(museumsResponse[0]);
 
@@ -71,6 +81,11 @@ export default function IndoorMap() {
                 await BeaconModule.startScanning();
                 Toast.show('Beacon szkennelés elindult', Toast.SHORT);
 
+                subscription = beaconEvents?.addListener("onBeaconsDetected", (beacons) => {
+                    console.log(`Beacon detected:`, JSON.stringify(beacons));
+                });
+
+
             } catch (e) {
                 console.error(e);
                 Toast.show('Hiba: ' + e, Toast.LONG);
@@ -80,11 +95,12 @@ export default function IndoorMap() {
         init();
 
         const unsubscribe = navigation.addListener('beforeRemove', () => {
+            subscription?.remove();
             BeaconModule.stopScanning();
             Toast.show('Beacon szkennelés leállt', Toast.SHORT);
         });
 
-        return unsubscribe;
+        return unsubscribe();
     }, [navigation]);
     if (!museum) {
         return <View style={{ flex: 1, backgroundColor: '#fff' }} />;
