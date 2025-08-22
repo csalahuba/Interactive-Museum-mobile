@@ -3,6 +3,7 @@ import MyButton from '@/src/components/MyButton';
 import MyText from '@/src/components/MyText';
 import artifactDetailStyle from '@/src/designs/styles/artifactDetailStyle';
 import { useTheme } from '@/src/providers/ThemeProvider';
+import { getArtifactDetailText, getArtifactShortText } from '@/src/utils/artifactFunctions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,8 +18,8 @@ export default function DefaultDetails() {
     const [artifact, setArtifact] = useState<any | null>(null);
     const [more, setMore] = useState(false);
     const { theme } = useTheme();
-    const [detail, setDetail] = useState();
-    const [shortDetail, setShortDetail] = useState();
+    const [details, setDetail] = useState();
+    const [shortDetails, setShortDetail] = useState();
 
     const lang = i18n.language.toUpperCase();
 
@@ -45,18 +46,12 @@ export default function DefaultDetails() {
                 const response = await getArtifacts(undefined, artifactId);
                 if (response.data.length > 0) {
                     setArtifact(response.data[0]);
-                    const detailEntry = response.data[0].artifactDescription?.find((entry: any) => entry.lang === lang) ||
-                        response.data[0].artifactDetail?.find((entry: any) => entry.lang === 'EN');
+                    const detail = getArtifactDetailText(response.data[0], lang);
 
-                    console.log(detailEntry)
+                    const shortDetail = getArtifactShortText(response.data[0], lang);
 
-                    const shortDetailEntry = response.data[0].shortArtifactDescription?.find((entry: any) => entry.lang === lang) ||
-                        response.data[0].artifactDetail?.find((entry: any) => entry.lang === 'EN');
-
-                    console.log(shortDetailEntry)
-
-                    setDetail(detailEntry?.text || '');
-                    setShortDetail(shortDetailEntry?.text || '');
+                    setDetail(detail);
+                    setShortDetail(shortDetail);
                 }
             } catch (e) {
                 console.log('Can\'t load artifact!' + e);
@@ -77,8 +72,8 @@ export default function DefaultDetails() {
                 />)) : null}
             </ScrollView>
             <View style={artifactDetailStyle(theme).ImageScroll}>
-                {artifact ? (!more ? <MyText>{detail}</MyText> : <MyText>{shortDetail}</MyText>) : null}
-                <MyButton title={more ? t('defaultDetails.More') : t('defaultDetails.Less')} style={artifactDetailStyle(theme).button} onPress={() => setMore(!more)} />
+                {artifact ? (!more ? <MyText>{shortDetails}</MyText> : <MyText>{details}</MyText>) : null}
+                <MyButton title={!more ? t('defaultDetails.More') : t('defaultDetails.Less')} style={artifactDetailStyle(theme).button} onPress={() => setMore(!more)} />
             </View>
         </ScrollView>
 

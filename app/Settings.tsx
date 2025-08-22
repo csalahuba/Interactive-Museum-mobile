@@ -44,7 +44,6 @@ export default function Settings() {
 
             <View style={settingsScreenStyle().text}>
                 <MaterialCommunityIcons name='theme-light-dark' size={24} color={theme.text.val} style={settingsScreenStyle().icon} />
-                {/* eslint-disable-next-line */}
                 <MyText margin={5}>{t('settings.Themes')}</MyText>
             </View>
             <MyButton

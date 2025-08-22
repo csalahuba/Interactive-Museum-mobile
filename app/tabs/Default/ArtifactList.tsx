@@ -47,11 +47,10 @@ export default function ArtifactList() {
         .then((response) => {
           if (search !== '') {
             const filteredArtifacts = response.data.filter((artifact: any) => {
-              const text = getArtifactNameText(artifact, lang)
+              const text = getArtifactNameText(artifact, lang);
               return text.toLowerCase().includes(search.toLowerCase().trim());
             });
             setArtifacts(filteredArtifacts);
-            console.log(artifacts)
           }
           else {
             setArtifacts(response.data);
