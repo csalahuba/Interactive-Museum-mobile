@@ -1,7 +1,7 @@
-import apiClient from "../client";
-import ENDPOINTS from "../endpoint";
-import errorHandler from "../errorHandler";
-import { BeaconDto } from "../types";
+import apiClient from '../client';
+import ENDPOINTS from '../endpoint';
+import errorHandler from '../errorHandler';
+import { BeaconDto } from '../types';
 
 export const getBeacons = (id?: string, minor?: number, major?: number, label?: string, txPower?: number, powerFromOneMeter?: number, coordinateX?: number, coordinateY?: number) => {
     return apiClient.get(ENDPOINTS.beacon, {
