@@ -8,7 +8,7 @@ import { useTheme } from '@/src/providers/ThemeProvider';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Picker } from '@react-native-picker/picker';
 import { useRouter } from 'expo-router';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Toast from 'react-native-simple-toast';
 import { ScrollView, View } from 'tamagui';
 
@@ -40,7 +40,7 @@ export default function ArtifactList() {
   useEffect(() => {
     if (museum != null) {
       getArtifacts(museum.id, undefined, undefined, search, selectedFloor)
-        .then((response) => {
+        .then((response: any) => {
           setArtifacts(response.data);
         })
         .catch(() => {
