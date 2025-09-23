@@ -42,6 +42,6 @@ export const colorDark = {
     borderColorPress: '#333333',
     color: '#ffffff',
     borderColorFocus: '#ffffff'
-}
+};
 
 export default { colorLight, colorDark };

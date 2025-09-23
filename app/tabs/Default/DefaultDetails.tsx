@@ -36,7 +36,7 @@ export default function DefaultDetails() {
 
         const fetchArtifact = async () => {
             try {
-                const response = await getArtifacts(undefined, artifactId);
+                const response: any = await getArtifacts(undefined, artifactId);
                 if (response.data.length > 0) {
                     setArtifact(response.data[0]);
                 }

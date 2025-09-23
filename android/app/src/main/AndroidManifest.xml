@@ -44,9 +44,9 @@
     </activity>
     <uses-library android:name="org.apache.http.legacy" android:required="false"/>
     <service
-            android:name=".BeaconForegroundService"
-            android:enabled="true"
-            android:exported="false"
-            android:foregroundServiceType="location" />
+        android:name=".BeaconForegroundService"
+        android:enabled="true"
+        android:exported="false"
+        android:foregroundServiceType="location" />
   </application>
 </manifest>

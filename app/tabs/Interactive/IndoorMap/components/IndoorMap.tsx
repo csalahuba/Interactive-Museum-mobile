@@ -5,7 +5,7 @@ import { getBeacons } from '@/src/api/services/beaconService';
 import { getMuseums } from '@/src/api/services/museumService';
 import { useIndoorPosition } from '@/src/hooks/useIndoorPosition';
 import { useNavigation } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { EmitterSubscription, NativeEventEmitter, NativeModules, PermissionsAndroid, Platform, Text, View } from 'react-native';
 import base64 from 'react-native-base64';
 import Toast from 'react-native-simple-toast';
@@ -60,7 +60,7 @@ export default function IndoorMap() {
             }
 
             try {
-                const museumsResponse = await getMuseums(9);
+                const museumsResponse: any = await getMuseums(9);
                 if (museumsResponse && museumsResponse.length > 0) {
                     setMuseum(museumsResponse[0]);
 
@@ -76,7 +76,7 @@ export default function IndoorMap() {
                     }
                 }
 
-                const beaconResponse = await getBeacons();
+                const beaconResponse: any = await getBeacons();
                 setBeacons(beaconResponse.data);
                 await BeaconModule.startScanning();
                 Toast.show('Beacon szkennelés elindult', Toast.SHORT);
