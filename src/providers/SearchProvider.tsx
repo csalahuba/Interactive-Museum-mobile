@@ -15,7 +15,7 @@ type SearchProviderProps = {
 };
 
 export const SearchProvider = ({ children }: SearchProviderProps) => {
-    const [search, setSearch] = useState('');
+    const [search, setSearch] = useState<string>('');
     return (
         <SearchContext.Provider value={{ search, setSearch }}>
             {children}

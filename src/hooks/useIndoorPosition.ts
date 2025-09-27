@@ -40,7 +40,7 @@ export function useIndoorPosition() {
     useEffect(() => {
         async function fetchBeaconMeta() {
             try {
-                const response = await beaconService.getBeacons();
+                const response: any = await beaconService.getBeacons();
                 const metaData = (response.data || []).map((b: any) => ({
                     id: b.id,
                     uuid: b.uuid,

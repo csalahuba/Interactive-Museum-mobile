@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { TouchableOpacity } from 'react-native';
 import { Image, Text } from 'tamagui';
 import artifactListStyle from '../designs/styles/artifactListStyle';
@@ -11,6 +12,10 @@ type MyButtonProps = {
 
 const MyCard: React.FC<MyButtonProps> = ({ artifact, onPress }) => {
     const { theme } = useTheme();
+    const { i18n } = useTranslation();
+
+    const lang = i18n.language.toUpperCase();
+    const nameEntry = artifact.artifactName.find((entry: any) => entry.lang === lang);
 
     return (
         <TouchableOpacity
@@ -24,7 +29,7 @@ const MyCard: React.FC<MyButtonProps> = ({ artifact, onPress }) => {
             <Text
                 style={artifactListStyle(theme).cardText}
             >
-                {artifact.artifactName[0].text || 'Ismeretlen tárgy'}
+                {nameEntry?.text || 'Ismeretlen tárgy'}
             </Text>
         </TouchableOpacity>
     );

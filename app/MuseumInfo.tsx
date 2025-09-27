@@ -30,7 +30,7 @@ export default function MuseumInfo() {
         <View>
             {museum ? <MyText>{museum.id}</MyText> : null}
             <MyButton title={t('museumInfo.Next')} onPress={() => router.push('/ChoseMode')} />
-            <MyButton title={t('default.Back')} onPress={() => router.push('/')} />
+            <MyButton title={t('museumInfo.Back')} onPress={() => router.push('/')} />
         </View >
     );
 }

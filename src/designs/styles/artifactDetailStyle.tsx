@@ -21,7 +21,7 @@ const artifactDetailStyle = (theme: Theme): any => {
             alignItems: 'center'
         },
         button: {
-            width: 100,
+            width: 120,
             borderColor: theme.border.val,
             borderWidth: .8
         }
