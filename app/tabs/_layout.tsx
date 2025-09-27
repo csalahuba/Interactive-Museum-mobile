@@ -14,7 +14,7 @@ export default function TabLayout() {
     }}>
       <Tabs.Screen
         name='Default' options={{
-          title: t('tabs.Default'), tabBarButton: (props) => {
+          title: t('tabs.Default'), tabBarButton: (props: any) => {
             const focused = props.accessibilityState?.selected ?? false;
             return (
               <MyTabs title={t('tabs.Default')} focused={focused} props={props} />
@@ -24,7 +24,7 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name='Interactive' options={{
-          title: t('tabs.Interactive'), tabBarButton: (props) => {
+          title: t('tabs.Interactive'), tabBarButton: (props: any) => {
             const focused = props.accessibilityState?.selected ?? false;
             return (
               <MyTabs title={t('tabs.Interactive')} focused={focused} props={props} />

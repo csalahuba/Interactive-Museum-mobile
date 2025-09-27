@@ -1,13 +1,14 @@
 import { shorthands } from '@tamagui/shorthands';
 import { createTamagui, createTokens } from 'tamagui';
 import themes from './themes/themes';
-import color from './tokens/color';
+import { colorDark, colorLight } from './tokens/color';
 import spacing from './tokens/spacing';
 import typography from './tokens/typography';
 
 const tokens = createTokens({
     ...spacing,
-    color,
+    colorLight,
+    colorDark
 });
 
 const config = createTamagui({

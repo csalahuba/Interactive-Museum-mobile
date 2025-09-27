@@ -9,7 +9,7 @@ import { getArtifactNameText } from '@/src/utils/artifactFunctions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Picker } from '@react-native-picker/picker';
 import { useRouter } from 'expo-router';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Toast from 'react-native-simple-toast';
 import { ScrollView, View } from 'tamagui';
@@ -44,7 +44,7 @@ export default function ArtifactList() {
   useEffect(() => {
     if (museum != null) {
       getArtifacts(museum.id, undefined, undefined, search, selectedFloor)
-        .then((response) => {
+        .then((response: any) => {
           if (search !== '') {
             const filteredArtifacts = response.data.filter((artifact: any) => {
               const text = getArtifactNameText(artifact, lang);

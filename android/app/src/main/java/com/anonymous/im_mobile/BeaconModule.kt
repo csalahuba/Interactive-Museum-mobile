@@ -12,6 +12,10 @@ class BeaconModule(reactContext: ReactApplicationContext) :
         return "BeaconModule"
     }
 
+    @ReactMethod fun addListener(eventName: String) {}
+
+    @ReactMethod fun removeListeners(count: Double) {}
+
     @ReactMethod
     fun startScanning(promise: Promise) {
         try {
