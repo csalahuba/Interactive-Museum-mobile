@@ -7,7 +7,7 @@ buildscript {
   }
   dependencies {
     classpath('com.android.tools.build:gradle:8.5.2')
-    classpath('com.facebook.react:react-native-gradle-plugin')
+    classpath('com.facebook.react:react-native-gradle-plugin:1.9.10')
     classpath('org.jetbrains.kotlin:kotlin-gradle-plugin')
   }
 }
@@ -23,7 +23,6 @@ def reactNativeAndroidDir = new File(
 allprojects {
   repositories {
     maven {
-      // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
       url(reactNativeAndroidDir)
     }
 

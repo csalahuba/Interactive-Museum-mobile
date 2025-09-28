@@ -14,6 +14,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, SplashScreen, Stack } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, TouchableOpacity } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View } from 'tamagui';
@@ -23,6 +24,7 @@ const videoSource = require('../assets/videos/backgroundVideo.mp4');
 const MUSEUM_KEY = 'chosen-museum';
 
 export default function RootLayout() {
+  const { t } = useTranslation();
   const [showSplash, setShowSplash] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const [museum, setMuseum] = useState<any | null>(null);
@@ -49,7 +51,7 @@ export default function RootLayout() {
         const msm = await AsyncStorage.getItem(MUSEUM_KEY);
         const museumId = msm ? JSON.parse(msm) : 1;
 
-        const response = await getMuseums(museumId);
+        const response: any = await getMuseums(museumId);
         if (response && response.length > 0) {
           setMuseum(response[0]);
         } else {
@@ -82,7 +84,7 @@ export default function RootLayout() {
                 <ActivityIndicator size="large" color={themes.light.primary} />
               ) : (
                 <MyButton
-                  title="Click to start!"
+                  title={t('loadingScreen.Click')}
                   style={loadingScreenStyle().button}
                   onPress={() => {
                     setShowSplash(false);

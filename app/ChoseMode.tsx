@@ -24,11 +24,11 @@ export default function Home() {
   return (
     <View style={chooseModeStyle(theme).container}>
       <VideoView player={player} style={chooseModeStyle(theme).videoView} allowsFullscreen allowsPictureInPicture nativeControls={false}></VideoView>
-      <MyButton title={t('default.Back')} style={chooseModeStyle(theme).back_button} onPress={() => router.push('/MuseumInfo')} />
+      <MyButton title={t('chooseMode.Back')} style={chooseModeStyle(theme).back_button} onPress={() => router.push('/MuseumInfo')} />
       <View style={chooseModeStyle(theme).overlay}>
-        <MyTitle title={'Choose mode'} marginTop={180} marginBottom={50} />
-        <MyButton title={t('homeScreen.Default')} style={chooseModeStyle(theme).buttons} onPress={() => router.push('/tabs/Default/ArtifactList')} />
-        <MyButton title={t('homeScreen.Interactive')} style={chooseModeStyle(theme).buttons} onPress={() => router.push('/tabs/Interactive/Questionnaire')} />
+        <MyTitle title={t('chooseMode.Title')} marginTop={180} marginBottom={50} />
+        <MyButton title={t('chooseMode.Default')} style={chooseModeStyle(theme).buttons} onPress={() => router.push('/tabs/Default/ArtifactList')} />
+        <MyButton title={t('chooseMode.Interactive')} style={chooseModeStyle(theme).buttons} onPress={() => router.push('/tabs/Interactive/Questionnaire')} />
       </View>
     </View>
   );

@@ -14,7 +14,6 @@ const loadingScreenStyle = (): any => {
         },
         button: {
             opacity: 0.8,
-            width: 150,
             alignSelf: 'center'
         },
         videoView: {

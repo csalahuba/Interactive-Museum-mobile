@@ -1,36 +1,44 @@
 {
-    "homeScreen": {
-        "Home": "Pagină de start",
+    "loadingScreen": {
+        "Click": "Clic pentru start!"
+    },
+    "chooseMode": {
+        "Title": "Alege modul",
         "Default": "Bază",
         "Interactive": "Interactiv",
-        "Settings": "Setări"
+        "Back": "Înapoi"
     },
     "settings": {
         "Settings": "Setări",
-        "Back": "Înapoi"
+        "Lang": "Limbă:",
+        "Themes": "Teme:",
+        "Light": "Luminos",
+        "Dark": "Întunecat",
+        "System": "Sistem"
     },
-    "default": {
-        "Default": "Bază",
-        "More": "Detalii",
-        "Back": "Înapoi"
+    "artifactList": {
+        "Search": "Caută",
+        "Floor": "Etaj:",
+        "AllFloors": "Toate Etaje",
+        "Floors": "Etaj"
     },
     "defaultDetails": {
         "DefaultDetails": "Detalii",
-        "Details": "Detalii"
+        "Less": "Mai puţin",
+        "More": "Mai mult"
     },
-    "interactive": {
+    "tabs": {
+        "Default": "Bază",
         "Interactive": "Interactiv"
     },
     "streetMap": {
-        "StreetMap": "Hartă",
-        "Latitude": "Lățime",
-        "Longitude": "Lungime",
-        "LocationNotFound": "Locația nu a fost găsită",
-        "Back": "Înapoi",
-        "Next": "Înainte"
+        "Prev": "Anterior",
+        "Next": "Următor",
+        "Search": "Caută muzeu",
+        "Header": "Muzee"
     },
     "museumInfo": {
-        "MuseumInfo": "Informații despre muzeul",
+        "Header": "Informații despre muzeul",
         "Back": "Înapoi",
         "Next": "Înainte"
     },
@@ -41,7 +49,6 @@
     },
     "indoorMap": {
         "IndoorMap": "Hartă de interior",
-        "ScanningIsActive": "Scanarea este activă",
-        "Back": "Înapoi"
+        "ScanningIsActive": "Scanarea este activă"
     }
 }

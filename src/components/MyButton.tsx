@@ -19,6 +19,7 @@ const MyButton: React.FC<MyButtonProps> = ({ active = true, title, style, styleT
         <Button
             backgroundColor={active ? theme.button.val : theme.button_inactive.val}
             hoverStyle={{ backgroundColor: theme.tab_active.val }}
+            pressStyle={{ backgroundColor: theme.button_inactive.val, borderColor: theme.button_inactive.val }}
             onPress={onPress}
             height={spacing.size.xl}
             style={style ? style : undefined}

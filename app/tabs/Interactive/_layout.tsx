@@ -8,7 +8,7 @@ export default function InteractiveLayout() {
   return (
     <Stack screenOptions={{ headerStyle: { backgroundColor: theme.secondary.val }, contentStyle: { backgroundColor: theme.primary.val }, headerTitleStyle: { color: theme.text.val }, headerTintColor: theme.text.val }}>
       <Stack.Screen name='Questionnaire' options={{ title: t('questionnaire.Questionnaire'), headerBackTitle: t('questionnaire.Back') }} />
-      <Stack.Screen name='IndoorMap' options={{ title: t('indoorMap.IndoorMap'), headerBackTitle: t('indoorMap.Back') }} />
+      <Stack.Screen name='IndoorMap/index' options={{ title: t('indoorMap.IndoorMap'), headerBackTitle: t('indoorMap.Back') }} />
     </Stack>
   );
 }

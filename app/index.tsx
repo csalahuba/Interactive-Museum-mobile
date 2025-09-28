@@ -10,6 +10,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import Toast from 'react-native-simple-toast';
@@ -18,6 +19,7 @@ import { Button, Text } from 'tamagui';
 const MUSEUM_KEY = 'chosen-museum';
 
 export default function StreetMap() {
+    const { t } = useTranslation();
     const router = useRouter();
     const { theme, mode } = useTheme();
     const [museumData, setMuseumData] = useState<any[]>([]);
@@ -52,7 +54,7 @@ export default function StreetMap() {
             pitch: 0,
             zoom: 17,
         }, { duration: 1000 });
-        if (button === 'Prev') {
+        if (button === t('streetMap.Prev')) {
             if (museumIndex === 0)
                 setMuseumIndex(museumData.length - 1);
             else
@@ -155,13 +157,13 @@ export default function StreetMap() {
                 )) : null}
             </MapView>
             <MyTextInput
-                placeholder='Search Museum'
+                placeholder={t('streetMap.Search')}
                 value={searchQuery}
                 onChangeText={setSearchQuery} />
             {searchQuery !== '' &&
                 (<>
-                    <Button style={streetMapStyle(theme).prevButton} onPress={() => focusOnMuseum(museumIndex, 'Prev')}><Text color={theme.text.val}>Prev</Text></Button>
-                    <Button style={streetMapStyle(theme).nextButton} onPress={() => focusOnMuseum(museumIndex, 'Next')}><Text color={theme.text.val}>Next</Text></Button>
+                    <Button style={streetMapStyle(theme).prevButton} onPress={() => focusOnMuseum(museumIndex, 'Prev')}><Text color={theme.text.val}>{t('streetMap.Prev')}</Text></Button>
+                    <Button style={streetMapStyle(theme).nextButton} onPress={() => focusOnMuseum(museumIndex, 'Next')}><Text color={theme.text.val}>{t('streetMap.Next')}</Text></Button>
                 </>)}
         </SafeAreaView>
 

@@ -1,13 +1,26 @@
 {
-    "homeScreen": {
-        "Home": "Kezdőlap",
+    "loadingScreen": {
+        "Click": "Kattints az indításhoz!"
+    },
+    "chooseMode": {
+        "Title": "Válassz módot",
         "Default": "Alap",
         "Interactive": "Interaktív",
-        "Settings": "Beállítások"
+        "Back": "Vissza"
     },
     "settings": {
         "Settings": "Beállítások",
-        "Back": "Vissza"
+        "Lang": "Nyelv:",
+        "Themes": "Téma:",
+        "Light": "Világos",
+        "Dark": "Sötét",
+        "System": "Rendszer"
+    },
+    "artifactList": {
+        "Search": "Keresés",
+        "Floor": "Szint:",
+        "AllFloors": "Összes szint",
+        "Floors": "Szint"
     },
     "default": {
         "Default": "Alap",
@@ -16,21 +29,21 @@
     },
     "defaultDetails": {
         "DefaultDetails": "Részletek",
-        "Details": "Részletek"
+        "Less": "Kevesebb",
+        "More": "Több"
     },
-    "interactive": {
+    "tabs": {
+        "Default": "Alap",
         "Interactive": "Interaktív"
     },
     "streetMap": {
-        "StreetMap": "Utcai térkép",
-        "Latitude": "Szélesség",
-        "Longitude": "Hosszúság",
-        "LocationNotFound": "A helyszín nem meghatározható",
-        "Back": "Vissza",
-        "Next": "Előre"
+        "Prev": "Előző",
+        "Next": "Következő",
+        "Search": "Múzeum keresés",
+        "Header": "Múzeumok"
     },
     "museumInfo": {
-        "MuseumInfo": "Múzeum információ",
+        "Header": "Múzeum információ",
         "Back": "Vissza",
         "Next": "Előre"
     },
@@ -41,7 +54,6 @@
     },
     "indoorMap": {
         "IndoorMap": "Belső térkép",
-        "ScanningIsActive": "A szkennelés aktív",
-        "Back": "Vissza"
+        "ScanningIsActive": "A szkennelés aktív"
     }
 }

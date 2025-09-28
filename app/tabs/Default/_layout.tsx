@@ -9,6 +9,7 @@ import { TouchableOpacity } from 'react-native';
 import { Input } from 'tamagui';
 
 function DefaultHeader() {
+  const { t } = useTranslation();
   const { search, setSearch } = useSearch();
   const { theme } = useTheme();
 
@@ -20,7 +21,7 @@ function DefaultHeader() {
       <Input
         value={search}
         onChangeText={setSearch}
-        placeholder='Search'
+        placeholder={t('artifactList.Search')}
         placeholderTextColor={theme.text.val}
         backgroundColor={theme.primary.val}
         borderRadius={spacing.radius.m}
@@ -48,7 +49,7 @@ export default function DefaultLayout() {
           headerTitleAlign: 'center',
           headerShown: true,
         }} />
-        <Stack.Screen name='DefaultDetails' options={{ title: t('defaultDetails.DefaultDetails'), headerBackTitle: t('default.Back'), headerTintColor: theme.text.val }} />
+        <Stack.Screen name='DefaultDetails' options={{ title: t('defaultDetails.DefaultDetails'), headerTintColor: theme.text.val }} />
       </Stack>
     </SearchProvider>
   );
