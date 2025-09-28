@@ -1,6 +1,6 @@
 import React from "react";
-import { StyleProp, ViewStyle } from "react-native";
-import { Button, Text, } from "tamagui";
+import { StyleProp, TextStyle, ViewStyle } from "react-native";
+import { Button, Text } from "tamagui";
 import spacing from "../designs/tokens/spacing";
 import { useTheme } from "../providers/ThemeProvider";
 
@@ -8,10 +8,12 @@ type MyButtonProps = {
     active?: boolean,
     title: string,
     onPress: () => void,
-    style?: StyleProp<ViewStyle>
+    style?: StyleProp<ViewStyle>,
+    styleText?: StyleProp<TextStyle>
+
 };
 
-const MyButton: React.FC<MyButtonProps> = ({ active = true, title, style, onPress }) => {
+const MyButton: React.FC<MyButtonProps> = ({ active = true, title, style, styleText, onPress }) => {
     const { theme } = useTheme();
     return (
         <Button
@@ -21,7 +23,7 @@ const MyButton: React.FC<MyButtonProps> = ({ active = true, title, style, onPres
             height={spacing.size.xl}
             style={style ? style : undefined}
         >
-            <Text color={theme.text.val}>{title}</Text>
+            <Text color={theme.text.val} style={styleText}>{title}</Text>
         </Button>
     );
 };

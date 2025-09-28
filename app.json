@@ -24,7 +24,7 @@
       ],
       "config": {
         "googleMaps": {
-          "apiKey": "process.env.AIzaSyB-29jdBrk6UUBoNaI_jGFLb06s_zucmTo"
+          "apiKey": "AIzaSyB-29jdBrk6UUBoNaI_jGFLb06s_zucmTo"
         }
       }
     },

@@ -6,10 +6,11 @@ import { useTheme } from "../providers/ThemeProvider";
 type MyTextProps = {
     children: React.ReactNode,
     margin?: number,
-    title?: boolean
+    title?: boolean,
+    style?: any;
 };
 
-const MyText: React.FC<MyTextProps> = ({ children, margin, title }) => {
+const MyText: React.FC<MyTextProps> = ({ children, margin, title, style }) => {
     const { theme } = useTheme();
 
     return (
@@ -21,6 +22,7 @@ const MyText: React.FC<MyTextProps> = ({ children, margin, title }) => {
             fontFamily={typography.family}
             lineHeight={title ? typography.lineHeight.l : typography.lineHeight.m}
             marginLeft={margin}
+            style={style}
         >
             {children}
         </Text>
