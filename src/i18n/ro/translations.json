@@ -40,7 +40,16 @@
     "museumInfo": {
         "Header": "Informații despre muzeul",
         "Back": "Înapoi",
-        "Next": "Înainte"
+        "Next": "Înainte",
+        "LoadingMuseumID...": "Se încarcă ID-ul muzeului...",
+        "NoMuseumIDAvailable": "Nu este disponibil niciun ID de muzeu",
+        "MuseumDataNotFound": "Datele muzeului nu au fost găsite",
+        "NoImageAvailable": "Nicio imagine disponibilă",
+        "NoDetailedDescriptionAvailable": "Nicio descriere detaliată disponibilă",
+        "NoDescriptionAvailable": "Nicio descriere disponibilă",
+        "StartJourney": "Începe călătoria",
+        "More": "Mai mult",
+        "Less": "Mai puţin"
     },
     "questionnaire": {
         "Questionnaire": "Chestionar",

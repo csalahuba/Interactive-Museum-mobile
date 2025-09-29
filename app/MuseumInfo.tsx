@@ -1,6 +1,6 @@
 /* eslint-disable react-native/no-color-literals */
 /* eslint-disable react-native/no-inline-styles */
-/* eslint-disable react-native/no-raw-text */
+
 import apiClient from '@/src/api/client';
 import ENDPOINTS from '@/src/api/endpoint';
 import { getMuseums } from '@/src/api/services/museumService';
@@ -11,6 +11,7 @@ import { useTheme } from '@/src/providers/ThemeProvider';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Toast from 'react-native-simple-toast';
 import { Image, ScrollView, View } from 'tamagui';
 
@@ -22,6 +23,7 @@ export default function DefaultDetails() {
     const [loading, setLoading] = useState(true);
     const [more, setMore] = useState(false);
     const { theme } = useTheme();
+    const { t } = useTranslation();
 
     useEffect(() => {
         const loadMuseumId = async () => {
@@ -39,7 +41,6 @@ export default function DefaultDetails() {
         };
         loadMuseumId();
     }, []);
-
 
     useEffect(() => {
         if (!museumId) return;
@@ -66,23 +67,18 @@ export default function DefaultDetails() {
         };
         fetchMuseum();
     }, [museumId]);
+
     if (loading) {
         return (
             <View style={{ padding: 20 }}>
-                <MyText>Loading museum ID...</MyText>
+                <MyText>{t('museumInfo.LoadingMuseumID...')}</MyText>
             </View>
         );
     }
     if (!museumId) {
         return (
             <View style={{ padding: 20 }}>
-                <MyText>No museum ID available</MyText>
-                <MyButton title="Set Test ID"
-                    onPress={async () => {
-                        await AsyncStorage.setItem(MUSEUM_KEY, '1');
-                        setMuseumId(1);
-                    }}
-                />
+                <MyText>{t('museumInfo.NoMuseumIDAvailable')}</MyText>
             </View>
         );
     }
@@ -90,7 +86,7 @@ export default function DefaultDetails() {
         return (
             <ScrollView style={{ flex: 1 }}>
                 <View style={{ padding: 20, alignItems: 'center' }}>
-                    <MyText>Museum data not found</MyText>
+                    <MyText>{t('museumInfo.MuseumDataNotFound')}</MyText>
                 </View>
             </ScrollView>
         );
@@ -98,7 +94,7 @@ export default function DefaultDetails() {
     return (
         <ScrollView style={{ flex: 1 }}>
             <ScrollView horizontal style={museumDetailStyle(theme).ImageScroll}>
-                {museum.museumImages && museum.museumImages.length > 0 ?
+                {museum.museumImages && museum.museumImages.length > 0 ? (
                     museum.museumImages.map((image: string, index: number) => (
                         <Image
                             key={index}
@@ -106,27 +102,47 @@ export default function DefaultDetails() {
                             style={museumDetailStyle(theme).Image}
                             resizeMode="cover"
                         />
-                    )) :
-                    <View style={[museumDetailStyle(theme).Image, { justifyContent: 'center', alignItems: 'center', backgroundColor: '#f0f0f0' }]}>
-                        <MyText>No images available</MyText>
+                    ))
+                ) : (
+                    <View
+                        style={[
+                            museumDetailStyle(theme).Image,
+                            {
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                backgroundColor: '#f0f0f0',
+                            },
+                        ]}
+                    >
+                        <MyText>{t('museumInfo.NoImageAvailable')}</MyText>
                     </View>
-                }
+                )}
             </ScrollView>
             <View style={museumDetailStyle(theme).ImageScroll}>
-                {more ?
-                    (museum.museumDescription && museum.museumDescription.length > 0 ?
-                        <MyText>{museum.museumDescription[0].text}</MyText> :
-                        <MyText>No detailed description available</MyText>
-                    ) :
-                    (museum.museumDescription && museum.museumDescription.length > 0 ?
-                        <MyText>{museum.museumDescription[0].text.slice(0, 40) + "..."}</MyText> :
-                        <MyText>No description available</MyText>
+                {more ? (
+                    museum.museumDescription && museum.museumDescription.length > 0 ? (
+                        <MyText>{museum.museumDescription[0].text}</MyText>
+                    ) : (
+                        <MyText>{t('museumInfo.NoDetailedDescriptionAvailable')}</MyText>
                     )
-                }
-                <MyButton title={more ? 'Less' : 'More'} style={museumDetailStyle(theme).button} onPress={() => setMore(!more)} />
+                ) : museum.museumDescription && museum.museumDescription.length > 0 ? (
+                    <MyText>{museum.museumDescription[0].text.slice(0, 40) + '...'}</MyText>
+                ) : (
+                    <MyText>{t('museumInfo.NoDescriptionAvailable')}</MyText>
+                )}
+                <MyButton
+                    title={more ? t('museumInfo.Less') : t('museumInfo.More')}
+                    style={museumDetailStyle(theme).button}
+                    onPress={() => setMore(!more)}
+                />
             </View>
             <View style={museumDetailStyle(theme).descriptionContainer}>
-                <MyButton title="Start Journey" style={museumDetailStyle(theme).startJourneyButton} styleText={{ fontWeight: 'bold' }} onPress={() => router.push('/ChoseMode')} />
+                <MyButton
+                    title={t('museumInfo.StartJourney')}
+                    style={museumDetailStyle(theme).startJourneyButton}
+                    styleText={{ fontWeight: 'bold' }}
+                    onPress={() => router.push('/ChoseMode')}
+                />
             </View>
         </ScrollView>
     );

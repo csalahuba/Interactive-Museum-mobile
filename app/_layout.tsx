@@ -17,8 +17,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, TouchableOpacity } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import Toast from 'react-native-simple-toast';
 import { View } from 'tamagui';
 import AppProvider from '../src/providers/TamaguiProvider';
+
 
 const videoSource = require('../assets/videos/backgroundVideo.mp4');
 const MUSEUM_KEY = 'chosen-museum';
@@ -55,10 +57,11 @@ export default function RootLayout() {
         if (response && response.length > 0) {
           setMuseum(response[0]);
         } else {
-          console.warn('No museum data found for ID', museumId);
+          Toast.show('No museum data found for ID' + ' ' + museumId, Toast.SHORT);
         }
       } catch (e) {
-        console.error('Failed to load museum:', e);
+        Toast.show('Failed to load museum:' + ' ' + e, Toast.SHORT);
+
       }
     };
 

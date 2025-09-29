@@ -80,9 +80,7 @@ export default function IndoorMap() {
                 await BeaconModule.startScanning();
                 Toast.show('Beacon szkennelés elindult', Toast.SHORT);
 
-                subscription = beaconEvents?.addListener("onBeaconsDetected", (beacons) => {
-                    console.log("Beacon detected:", JSON.stringify(beacons));
-                });
+                subscription = beaconEvents?.addListener("onBeaconsDetected", () => { });
 
 
             } catch (e) {
