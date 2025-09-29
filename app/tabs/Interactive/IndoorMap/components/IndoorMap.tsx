@@ -3,6 +3,7 @@
 /* eslint-disable react-native/split-platform-components */
 import { getBeacons } from '@/src/api/services/beaconService';
 import { getMuseums } from '@/src/api/services/museumService';
+import { useDeadReckoning } from '@/src/hooks/useDeadReckoning';
 import { useIndoorPosition } from '@/src/hooks/useIndoorPosition';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation } from 'expo-router';
@@ -46,7 +47,7 @@ async function requestPermissions() {
             ]);
             return Object.values(granted).every(v => v === PermissionsAndroid.RESULTS.GRANTED);
         } catch (err) {
-            Toast.show('Engedélyezési hiba: ' + err, Toast.SHORT);
+            Toast.show('Permission error: ' + err, Toast.SHORT);
             return false;
         }
     }
@@ -55,7 +56,8 @@ async function requestPermissions() {
 
 export default function IndoorMap() {
     const navigation = useNavigation();
-    const position = useIndoorPosition();
+    const positionTril = useIndoorPosition();
+    const positionReck = useDeadReckoning();
 
     const [loading, setLoading] = useState(true);
     const [floorPlanXml, setFloorPlanXml] = useState('');
@@ -63,7 +65,6 @@ export default function IndoorMap() {
     const [museum, setMuseum] = useState<any>(null);
     const [museumId, setMuseumId] = useState<{ id: number, roomNumber: Array<number> } | null>(null);
 
-    // Museum ID betöltése AsyncStorage-ból
     useEffect(() => {
         AsyncStorage.getItem(MUSEUM_KEY)
             .then((mus) => {
@@ -74,7 +75,6 @@ export default function IndoorMap() {
             });
     }, []);
 
-    // Museum + Beacon adatok betöltése, csak akkor ha már van museumId
     useEffect(() => {
         if (!museumId) return;
 
@@ -83,7 +83,7 @@ export default function IndoorMap() {
         async function init() {
             const hasPermission = await requestPermissions();
             if (!hasPermission) {
-                Toast.show('Nem minden engedély megadva', Toast.SHORT);
+                Toast.show('Not all permission is granted', Toast.SHORT);
                 return;
             }
 
@@ -102,23 +102,25 @@ export default function IndoorMap() {
                             .trim();
                         setFloorPlanXml(decoded);
                     } else {
-                        Toast.show('Nincs érvényes térkép adat', Toast.LONG);
+                        Toast.show('No valid map data was found', Toast.LONG);
                     }
                 }
 
                 const beaconResponse: any = await getBeacons(museumId?.id);
-                if (beaconResponse != null) {
+                if (beaconResponse.data != null && beaconResponse.data.length > 0) {
                     setBeacons(beaconResponse.data);
                     await BeaconModule.startScanning();
-                    Toast.show('Beacon szkennelés elindult', Toast.SHORT);
+                    Toast.show('Beacon scanning started', Toast.SHORT);
 
                     subscription = beaconEvents?.addListener("onBeaconsDetected", (beacons) => {
                         console.log(`Beacon detected:`, JSON.stringify(beacons));
                     });
+                } else {
+                    Toast.show('No beacons in the database!', Toast.SHORT);
                 }
             } catch (e) {
                 console.error(e);
-                Toast.show('Hiba: ' + e, Toast.LONG);
+                Toast.show('Error: ' + e, Toast.LONG);
             } finally {
                 setLoading(false);
             }
@@ -129,13 +131,12 @@ export default function IndoorMap() {
         const unsubscribe = navigation.addListener('beforeRemove', () => {
             subscription?.remove();
             BeaconModule.stopScanning();
-            Toast.show('Beacon szkennelés leállt', Toast.SHORT);
+            Toast.show('Beacon scanning stopped', Toast.SHORT);
         });
 
         return unsubscribe;
     }, [navigation, museumId]);
 
-    // Loading állapot
     if (loading) {
         return (
             <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#fff' }}>
@@ -176,7 +177,7 @@ export default function IndoorMap() {
                         <OverlayPoints
                             beacons={beacons}
                             rooms={[]}
-                            user={position ? { x: position.x, y: position.y } : undefined}
+                            user={positionReck ? { x: positionReck.x, y: positionReck.y } : undefined}
                             mapWidthMeters={museum.floorPlanWidth}
                             mapHeightMeters={museum.floorPlanHeight}
                             svgWidth={museum.floorPlanWidthSvg}
