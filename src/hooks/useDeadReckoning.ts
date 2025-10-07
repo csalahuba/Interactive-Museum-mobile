@@ -14,6 +14,7 @@ export function useDeadReckoning(initialPos = { x: 3.75, y: 0.3 }) {
     const lastFiltered = useRef(0);
     const lastPeak = useRef(0);
     const gyroBias = useRef(0);
+    const correctedZ = useRef(0);
     const integratedHeading = useRef(180);
     const magnetHeading = useRef(180);
 
@@ -47,7 +48,8 @@ export function useDeadReckoning(initialPos = { x: 3.75, y: 0.3 }) {
             var threshold = Math.max(average + (2.1 * std), -0.03);
 
             const now = Date.now();
-            if (filteredValue > threshold && filteredValue > 0 && lastFiltered.current <= threshold && !isRising.current) {
+            const angularSpeed = Math.abs(correctedZ.current) * (180 / Math.PI);
+            if (filteredValue > threshold && filteredValue > 0 && lastFiltered.current <= threshold && !isRising.current && angularSpeed < 120) {
                 isRising.current = true;
                 lastPeak.current = filteredValue;
             } else if (filteredValue > threshold && isRising.current && filteredValue > lastPeak.current) {
@@ -96,12 +98,12 @@ export function useDeadReckoning(initialPos = { x: 3.75, y: 0.3 }) {
             const dt = (now - lastTimestamp.current) / 1000;
             lastTimestamp.current = now;
 
-            const correctedZ = z - gyroBias.current;
-            integratedHeading.current += correctedZ * (180 / Math.PI) * dt;
+            correctedZ.current = z - gyroBias.current;
+            integratedHeading.current += correctedZ.current * (180 / Math.PI) * dt;
             if (integratedHeading.current < 0) integratedHeading.current += 360;
             if (integratedHeading.current >= 360) integratedHeading.current -= 360;
 
-            const angularSpeed = Math.abs(correctedZ) * (180 / Math.PI);
+            const angularSpeed = Math.abs(correctedZ.current) * (180 / Math.PI);
             const dynamicAlpha = Math.min(0.98, 0.93 + Math.min(angularSpeed / 400, 0.05));
 
             const fused = dynamicAlpha * integratedHeading.current + (1 - dynamicAlpha) * magnetHeading.current;
