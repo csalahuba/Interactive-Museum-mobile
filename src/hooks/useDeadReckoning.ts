@@ -1,82 +1,133 @@
 import { Accelerometer, Gyroscope, Magnetometer } from "expo-sensors";
 import { useEffect, useRef, useState } from "react";
-import { HeadingKalman } from "../utils/HeadingKalman";
-import { KalmanFilter } from "../utils/KalmanFilter";
+import { createBandPassFilter, toMag } from "../utils/deadReckoningFunctions";
 
-function toMag(acc: { x: number, y: number, z: number }) {
-    return Math.sqrt(acc.x * acc.x + acc.y * acc.y + acc.z * acc.z);
-}
-
-export function useDeadReckoning(initialPos = { x: 4, y: 3.75 }, stepLength = 0.7) {
-    const [position, setPosition] = useState(initialPos);
-    const [heading, setHeading] = useState(0);
+export function useDeadReckoning(initialPos = { x: 3.75, y: 0.3 }) {
+    const [position, setPosition] = useState<{ x: number; y: number }>(initialPos);
+    const [heading, setHeading] = useState(180);
 
     const accelWindow = useRef<number[]>([]);
-    const lastStepTime = useRef<number>(0);
-
+    const lastStepTime = useRef<number>(Date.now());
     const lastTimestamp = useRef(Date.now());
+    const gravity = useRef([0, 0, 0]);
+    const isRising = useRef(false);
+    const lastFiltered = useRef(0);
+    const lastPeak = useRef(0);
+    const gyroBias = useRef(0);
+    const integratedHeading = useRef(180);
+    const magnetHeading = useRef(180);
 
-    const headingFilter = useRef(new HeadingKalman({ R: 5, Q: 0.01 }));
-    const stepFilter = useRef(new KalmanFilter({ R: 4, Q: 0.1 }));
+    const filter = createBandPassFilter(50, 0.2, 2.5);
+    const alpha = 0.9;
 
     useEffect(() => {
-        Accelerometer.setUpdateInterval(100);
+        Accelerometer.setUpdateInterval(20);
+        const stepScale = 0.95;
+
         const sub = Accelerometer.addListener((data) => {
-            const mag = toMag(data);
+            gravity.current[0] = alpha * gravity.current[0] + (1 - alpha) * data.x;
+            gravity.current[1] = alpha * gravity.current[1] + (1 - alpha) * data.y;
+            gravity.current[2] = alpha * gravity.current[2] + (1 - alpha) * data.z;
+            const linearAccel = {
+                x: data.x - gravity.current[0],
+                y: data.y - gravity.current[1],
+                z: data.z - gravity.current[2],
+            };
 
-            accelWindow.current.push(mag);
+            const mag = toMag(linearAccel);
+            const filteredValue = filter(mag);
 
-
-            if (accelWindow.current.length > 15) {
+            accelWindow.current.push(filteredValue);
+            if (accelWindow.current.length > 100) {
                 accelWindow.current.shift();
             }
 
             var average = accelWindow.current.reduce((p, c) => p + c, 0) / accelWindow.current.length;
             var std = Math.sqrt(accelWindow.current.reduce((p, c) => p + (c - average) ** 2, 0) / accelWindow.current.length);
-
-            var threshold = average + (1.9 * std);
+            var threshold = Math.max(average + (2.1 * std), -0.03);
 
             const now = Date.now();
-            if (mag > threshold && now - lastStepTime.current > 300) {
-                lastStepTime.current = now;
+            if (filteredValue > threshold && filteredValue > 0 && lastFiltered.current <= threshold && !isRising.current) {
+                isRising.current = true;
+                lastPeak.current = filteredValue;
+            } else if (filteredValue > threshold && isRising.current && filteredValue > lastPeak.current) {
+                lastPeak.current = filteredValue;
+            } else if (filteredValue < threshold && isRising.current) {
+                isRising.current = false;
+                if (now - lastStepTime.current > 300) {
+                    if (Math.abs(lastPeak.current) < 0.08) {
+                        return;
+                    }
+                    lastStepTime.current = now;
 
-                const headingRad = ((heading - 90) * Math.PI) / 180;
+                    let dynamicStepLength = stepScale * Math.pow(Math.abs(lastPeak.current), 0.25);
+                    dynamicStepLength = Math.min(Math.max(dynamicStepLength, 0.4), 1.0);
 
-                setPosition((pos) => ({
-                    x: pos.x + stepLength * Math.cos(headingRad),
-                    y: pos.y + stepLength * Math.sin(headingRad),
-                }));
+                    const headingRad = ((heading - 90) * Math.PI) / 180;
+                    setPosition((pos) => ({
+                        x: pos.x - (dynamicStepLength ? dynamicStepLength : 0) * Math.cos(headingRad),
+                        y: pos.y + (dynamicStepLength ? dynamicStepLength : 0) * Math.sin(headingRad),
+                    }));
+                }
             }
-        })
-
-        return () => sub.remove();
-    }, [heading]);
-
-    useEffect(() => {
-        Gyroscope.setUpdateInterval(100);
-        const sub = Gyroscope.addListener(({ z }) => {
-            const now = Date.now();
-            const dt = (now - lastTimestamp.current) / 1000;
-            lastTimestamp.current = now;
-
-            headingFilter.current.predict(z, dt);
-            setHeading(headingFilter.current.getHeading() ?? 0);
+            lastFiltered.current = filteredValue;
         });
 
         return () => sub.remove();
     }, [heading]);
 
     useEffect(() => {
-        Magnetometer.setUpdateInterval(200);
-        const sub = Magnetometer.addListener(({ x, y }) => {
-            let angle = Math.atan2(y, x) * (180 / Math.PI);
+        let samples: number[] = [];
+        const calibSub = Gyroscope.addListener(({ z }) => {
+            samples.push(z);
+            if (samples.length >= 200) {
+                gyroBias.current = samples.reduce((a, b) => a + b, 0) / samples.length;
+                calibSub.remove();
+                console.log(`Gyro bias calibrated: ${gyroBias.current}`);
+            }
+        });
+        return () => calibSub.remove();
+    }, []);
+
+    useEffect(() => {
+        Gyroscope.setUpdateInterval(20);
+        const sub = Gyroscope.addListener(({ z }) => {
+            const now = Date.now();
+            const dt = (now - lastTimestamp.current) / 1000;
+            lastTimestamp.current = now;
+
+            const correctedZ = z - gyroBias.current;
+            integratedHeading.current += correctedZ * (180 / Math.PI) * dt;
+            if (integratedHeading.current < 0) integratedHeading.current += 360;
+            if (integratedHeading.current >= 360) integratedHeading.current -= 360;
+
+            const angularSpeed = Math.abs(correctedZ) * (180 / Math.PI);
+            const dynamicAlpha = Math.min(0.98, 0.93 + Math.min(angularSpeed / 400, 0.05));
+
+            const fused = dynamicAlpha * integratedHeading.current + (1 - dynamicAlpha) * magnetHeading.current;
+
+            setHeading(fused);
+        });
+
+        return () => sub.remove();
+    }, [heading]);
+
+    useEffect(() => {
+        Magnetometer.setUpdateInterval(50);
+        const sub = Magnetometer.addListener(({ x, y, z }) => {
+            const normG = Math.sqrt(gravity.current[0] ** 2 + gravity.current[1] ** 2 + gravity.current[2] ** 2);
+            const pitch = Math.asin(-gravity.current[1] / normG);
+            const roll = Math.asin(gravity.current[0] / (normG * Math.cos(pitch)));
+
+            const magXh = x * Math.cos(pitch) + z * Math.sin(pitch);
+            const magYh = x * Math.sin(roll) * Math.sin(pitch) + y * Math.cos(roll) - z * Math.sin(roll) * Math.cos(pitch);
+
+            let angle = Math.atan2(magYh, magXh) * (180 / Math.PI);
             if (angle < 0) {
                 angle += 360;
             }
 
-            var fused = headingFilter.current.update(angle);
-
-            setHeading(fused);
+            magnetHeading.current = angle;
         });
         return () => sub.remove();
     }, []);

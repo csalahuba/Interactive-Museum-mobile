@@ -4,7 +4,6 @@
 import { getBeacons } from '@/src/api/services/beaconService';
 import { getMuseums } from '@/src/api/services/museumService';
 import { useDeadReckoning } from '@/src/hooks/useDeadReckoning';
-import { useIndoorPosition } from '@/src/hooks/useIndoorPosition';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -56,7 +55,7 @@ async function requestPermissions() {
 
 export default function IndoorMap() {
     const navigation = useNavigation();
-    const positionTril = useIndoorPosition();
+    //const positionTril = useIndoorPosition();
     const positionReck = useDeadReckoning();
 
     const [loading, setLoading] = useState(true);
