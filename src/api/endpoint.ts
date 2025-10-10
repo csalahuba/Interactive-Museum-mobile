@@ -4,7 +4,8 @@ const ENDPOINTS = {
     beacon: '/api/Beacon',
     artifact: '/api/Artifact',
     moveBetweenMuseums: '/api/Artifact/move-between-museums',
-    moveInsideMuseum: '/api/Artifact/move-inside-museum'
+    moveInsideMuseum: '/api/Artifact/move-inside-museum',
+    questions: '/api/Questions'
 };
 
 export default ENDPOINTS;

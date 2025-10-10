@@ -58,7 +58,7 @@ export default function IndoorMap() {
                 return;
             }
             try {
-                const museumsResponse: any = await getMuseums(2);
+                const museumsResponse: any = await getMuseums(9);
 
                 if (museumsResponse && museumsResponse.length > 0) {
                     setMuseum(museumsResponse[0]);

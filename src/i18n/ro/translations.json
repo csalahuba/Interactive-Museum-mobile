@@ -54,7 +54,11 @@
     "questionnaire": {
         "Questionnaire": "Chestionar",
         "Back": "Înapoi",
-        "Next": "Înainte"
+        "Next": "Înainte",
+        "NoQuestionsAvailable": "Nicio întrebare disponibilă",
+        "NoMuseumIDAvailable": "Nu este disponibil niciun ID de muzeu",
+        "LoadingMuseumID...": "Se încarcă ID-ul muzeului...",
+        "PleaseAnswerAllQuestions": "Vă rugăm să răspundeți la toate întrebările"
     },
     "indoorMap": {
         "IndoorMap": "Hartă de interior",

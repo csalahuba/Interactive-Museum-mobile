@@ -3,9 +3,9 @@ import ENDPOINTS from '../endpoint';
 import errorHandler from '../errorHandler';
 import { MuseumDto } from '../types';
 
-export const getMuseums = (museumId?: number, artifactId?: number, museumName?: string, artifactName?: string, latitudeMin?: number, longitudeMin?: number, latitudeMax?: number, longitudeMax?: number) => {
+export const getMuseums = (museumId?: number) => {
     return apiClient.get(ENDPOINTS.museum, {
-        params: { id: museumId, museumName: museumName, latitudeMin: latitudeMin, longitudeMin: longitudeMin, latitudeMax: latitudeMax, longitudeMax: longitudeMax, artifactId: artifactId, artifactName: artifactName }
+        params: { id: museumId }
     })
         .then((response) => response.data)
         .catch((error => {

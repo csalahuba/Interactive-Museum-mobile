@@ -59,7 +59,11 @@
     "questionnaire": {
         "Questionnaire": "Kérdőív",
         "Back": "Vissza",
-        "Next": "Előre"
+        "Next": "Előre",
+        "NoQuestionsAvailable": "Nincs elérhető kérdés",
+        "NoMuseumIDAvailable": "Nincs elérhető múzeum ID",
+        "LoadingMuseumID...": "Múzeum ID betöltése...",
+        "PleaseAnswerAllQuestions": "Kérjük, válaszoljon minden kérdésre"
     },
     "indoorMap": {
         "IndoorMap": "Belső térkép",

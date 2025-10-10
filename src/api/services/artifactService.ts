@@ -1,66 +1,80 @@
 import apiClient from '../client';
 import ENDPOINTS from '../endpoint';
 import errorHandler from '../errorHandler';
-import { ArtifactDtoIn, BeaconDto } from '../types';
+import {
+    ArtifactDtoIn,
+    ArtifactDtoOut,
+    ArtifactProjectionDtoIn,
+    BeaconDto
+} from '../types';
 
-
-
-export const getArtifacts = (museumId?: number, artifactId?: number, museumName?: string, artifactName?: string, floor?: number, room?: number, labels?: Array<string>, beacon?: number) => {
-    return apiClient.get(ENDPOINTS.artifact, {
-        params: { museumId: museumId, artifactId: artifactId, museumName: museumName, artifactName: artifactName, floor: floor, room: room, labels: labels, beacon: beacon }
-    })
-        .then((response) => response)
-        .catch((error) => {
-            errorHandler(error);
-            throw error;
+export const getArtifacts = async (museumId?: number, artifactId?: number, museumName?: string, artifactName?: string, floor?: number, room?: number, labels?: Array<string>, beacon?: number): Promise<ArtifactDtoOut[]> => {
+    try {
+        const response = await apiClient.get(ENDPOINTS.artifact, {
+            params: { museumId, artifactId, museumName, artifactName, floor, room, labels, beacon }
         });
+        return response.data as ArtifactDtoOut[];
+    } catch (error) {
+        errorHandler(error);
+        throw error;
+    }
 };
 
-export const addArtifacts = (artifacts: Array<ArtifactDtoIn>) => {
-    return apiClient.post(ENDPOINTS.artifact, artifacts)
-        .then((response) => response)
-        .catch((error) => {
-            errorHandler(error);
-            throw error;
-        });
+export const addArtifacts = async (artifacts: Array<ArtifactDtoIn>): Promise<ArtifactDtoOut[]> => {
+    try {
+        const response = await apiClient.post(ENDPOINTS.artifact, artifacts);
+        return response.data as ArtifactDtoOut[];
+    } catch (error) {
+        errorHandler(error);
+        throw error;
+    }
 };
 
-export const updateArtifacts = (artifacts: Array<ArtifactDtoIn>) => {
-    return apiClient.put(ENDPOINTS.artifact, artifacts)
-        .then((response) => response)
-        .catch((error) => {
-            errorHandler(error);
-            throw error;
-        });
+export const updateArtifacts = async (artifacts: Array<ArtifactDtoIn>): Promise<ArtifactDtoOut[]> => {
+    try {
+        const response = await apiClient.put(ENDPOINTS.artifact, artifacts);
+        return response.data as ArtifactDtoOut[];
+    } catch (error) {
+        errorHandler(error);
+        throw error;
+    }
 };
 
-export const moveArtifactBetweenMuseums = (artifactId: number, toMuseum: number, beacon: BeaconDto) => {
-    return apiClient.put(ENDPOINTS.moveBetweenMuseums, { artifactId: artifactId, toMuseum: toMuseum, beacon: beacon })
-        .then((response) => response)
-        .catch((error) => {
-            errorHandler(error);
-            throw error;
-        });
+export const moveArtifactBetweenMuseums = async (artifactId: number, toMuseum: number, beacon?: BeaconDto): Promise<void> => {
+    try {
+        await apiClient.put(ENDPOINTS.moveBetweenMuseums, { artifactId, toMuseum, beacon });
+    } catch (error) {
+        errorHandler(error);
+        throw error;
+    }
 };
 
-export const moveArtifactInsideMuseum = (artifactId: number, toRoom?: number, toFloor?: number, beacon?: BeaconDto) => {
-    return apiClient.put(ENDPOINTS.moveInsideMuseum, { artifactId: artifactId, toRoom: toRoom, toFloor: toFloor, beacon: beacon })
-        .then((response) => response)
-        .catch((error) => {
-            errorHandler(error);
-            throw error;
-        });
+export const moveArtifactInsideMuseum = async (artifactId: number, toRoom?: number, toFloor?: number, beacon?: BeaconDto): Promise<void> => {
+    try {
+        await apiClient.put(ENDPOINTS.moveInsideMuseum, { artifactId, toRoom, toFloor, beacon });
+    } catch (error) {
+        errorHandler(error);
+        throw error;
+    }
 };
 
-export const deleteArtifacts = (artifactIds: Array<number>) => {
-    return apiClient.delete(ENDPOINTS.artifact, {
-        params: artifactIds
-    })
-        .then((response) => response)
-        .catch((error) => {
-            errorHandler(error);
-            throw error;
-        });
+export const deleteArtifacts = async (artifactIds: Array<number>): Promise<void> => {
+    try {
+        await apiClient.delete(ENDPOINTS.artifact, { params: { artifactIds } });
+    } catch (error) {
+        errorHandler(error);
+        throw error;
+    }
+};
+
+export const getEvaluatedArtifacts = async (questionaireWeights: ArtifactProjectionDtoIn): Promise<ArtifactDtoOut[]> => {
+    try {
+        const response = await apiClient.post(`${ENDPOINTS.artifact}/evaluate`, questionaireWeights);
+        return response.data as ArtifactDtoOut[];
+    } catch (error) {
+        errorHandler(error);
+        throw error;
+    }
 };
 
 const artifactService = {
@@ -69,7 +83,8 @@ const artifactService = {
     updateArtifacts,
     moveArtifactBetweenMuseums,
     moveArtifactInsideMuseum,
-    deleteArtifacts
+    deleteArtifacts,
+    getEvaluatedArtifacts
 };
 
 export default artifactService;

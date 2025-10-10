@@ -54,7 +54,11 @@
     "questionnaire": {
         "Questionnaire": "Questionnaire",
         "Back": "Back",
-        "Next": "Next"
+        "Next": "Next",
+        "NoQuestionsAvailable": "No questions available",
+        "NoMuseumIDAvailable": "No museum ID available",
+        "LoadingMmuseumID...": "Loading museum ID...",
+        "PleaseAnswerAllQuestions": "Please answer all questions"
     },
     "indoorMap": {
         "IndoorMap": "Indoor map",

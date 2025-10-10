@@ -10,7 +10,7 @@ export type BeaconDto = {
     CoordinateY: number
 };
 
-type Beacons = {
+export type Beacons = {
     Id: number,
     UUID: string,
     Major: number,
@@ -48,6 +48,24 @@ export type ArtifactDtoOut = {
     Beacon?: BeaconDto
 };
 
+export type MultiLanguage = {
+    lang: string;
+    text: string;
+};
+
+export type LabelType = {
+    label: string;
+    weight: number;
+};
+
+export type QuestionaireDto = {
+    id: number;
+    museum: number;
+    question: Array<MultiLanguage>;
+    labels: Array<LabelType>;
+};
+
+
 export type MuseumDto = {
     Id: number,
     MuseumName: Array<{ lang: string, text: string }>,
@@ -67,11 +85,34 @@ export type MuseumDto = {
     FloorPlanHeightSvg: number
 };
 
-type myTypes = {
-    BeaconDto: BeaconDto,
-    ArtifactDtoIn: ArtifactDtoIn,
-    ArtifactDtoOut: ArtifactDtoOut,
-    MuseumDto: MuseumDto
+export type ArtifactProjectionDtoIn = {
+    museumId: number;
+    labels: Array<LabelType>;
 };
 
+export type ArtifactProjectionDtoOut = {
+    ArtifactId: number;
+    ArtifactName: Array<MultiLanguage>;
+    Weight: number;
+};
+
+export type EvaluationResult = {
+    artifactId: number;
+    score: number;
+    recommendationLevel: string;
+};
+
+type myTypes = {
+    Beacons: Beacons;
+    BeaconDto: BeaconDto;
+    ArtifactDtoIn: ArtifactDtoIn;
+    ArtifactDtoOut: ArtifactDtoOut;
+    MuseumDto: MuseumDto;
+    QuestionaireDto: QuestionaireDto;
+    MultiLanguage: MultiLanguage;
+    LabelType: LabelType;
+    ArtifactProjectionDtoIn: ArtifactProjectionDtoIn;
+    ArtifactProjectionDtoOut: ArtifactProjectionDtoOut;
+    EvaluationResult: EvaluationResult;
+};
 export default myTypes;

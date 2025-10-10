@@ -121,7 +121,7 @@ export default function DefaultDetails() {
             <View style={museumDetailStyle(theme).ImageScroll}>
                 {more ? (
                     museum.museumDescription && museum.museumDescription.length > 0 ? (
-                        <MyText>{museum.museumDescription[0].text}</MyText>
+                        <MyText>{t('museumInfo.Description')}</MyText>
                     ) : (
                         <MyText>{t('museumInfo.NoDetailedDescriptionAvailable')}</MyText>
                     )
