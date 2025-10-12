@@ -49,7 +49,7 @@ export function useDeadReckoning(initialPos = { x: 3.75, y: 0.3 }) {
 
             const now = Date.now();
             const angularSpeed = Math.abs(correctedZ.current) * (180 / Math.PI);
-            if (filteredValue > threshold && filteredValue > 0 && lastFiltered.current <= threshold && !isRising.current && angularSpeed < 120) {
+            if (filteredValue > threshold && filteredValue > 0 && lastFiltered.current <= threshold && !isRising.current && angularSpeed < 100) {
                 isRising.current = true;
                 lastPeak.current = filteredValue;
             } else if (filteredValue > threshold && isRising.current && filteredValue > lastPeak.current) {
