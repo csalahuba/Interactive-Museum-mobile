@@ -1,4 +1,4 @@
-import IndoorMap from './components/IndoorMap.android';
+import IndoorMap from './components/IndoorMap';
 
 export default function MuseumScreen() {
 
