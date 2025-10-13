@@ -11,7 +11,7 @@ import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SafeAreaView } from 'react-native';
+import { InteractionManager, SafeAreaView } from 'react-native';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import Toast from 'react-native-simple-toast';
 import { Button, Text } from 'tamagui';
@@ -145,15 +145,23 @@ export default function StreetMap() {
                         key={index}
                         coordinate={{
                             latitude: museum.latitude,
-                            longitude: museum.longitude
+                            longitude: museum.longitude,
                         }}
                         onPress={async () => {
-                            await AsyncStorage.setItem(MUSEUM_KEY, JSON.stringify({ id: museum.id, roomNumbers: museum.roomNumbers }));
-                            router.push('/MuseumInfo');
+                            await AsyncStorage.setItem(
+                                MUSEUM_KEY,
+                                JSON.stringify({ id: museum.id, roomNumbers: museum.roomNumbers })
+                            );
+
+                            InteractionManager.runAfterInteractions(() => {
+                                router.push('/MuseumInfo');
+                            });
                         }}
                     >
                         <MyMarker museum={museum} />
                     </Marker>
+
+
                 )) : null}
             </MapView>
             <MyTextInput

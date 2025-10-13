@@ -49,6 +49,20 @@
     },
     "indoorMap": {
         "IndoorMap": "Hartă de interior",
-        "ScanningIsActive": "Scanarea este activă"
+        "ScanningIsActive": "Scanarea este activă",
+        "Loading": "Încărcare...",
+        "noFloorPlan": "Nicio hartă sau dimensiune validă!"
+    },
+    "error": {
+        "MuseumLoad": "Nu s-a putut încărca muzeul!",
+        "MapLoad": "Nu s-a putut încărca harta interioară!",
+        "Permissions": "Nu toate permisiunile au fost acordate!",
+        "Permission": "Eroare de permisiune!",
+        "MuseumIndoorMap": "Nu au fost găsite date valide pentru hartă!",
+        "BeaconLoad": "Nu există beacon-uri în baza de date!"
+    },
+    "beaconScanning": {
+        "Started": "Scanarea beacon-urilor a început!",
+        "Stopped": "Scanarea beacon-urilor a fost oprită!"
     }
 }

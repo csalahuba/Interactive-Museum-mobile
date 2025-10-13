@@ -1,17 +1,30 @@
-/* eslint-disable react-native/no-color-literals */
-/* eslint-disable react-native/no-inline-styles */
-/* eslint-disable react-native/split-platform-components */
 import { getBeacons } from '@/src/api/services/beaconService';
 import { getMuseums } from '@/src/api/services/museumService';
-import { useIndoorPosition } from '@/src/hooks/useIndoorPosition';
+import { BeaconDto, MuseumDto } from '@/src/api/types';
+import MyText from '@/src/components/MyText';
+import indoorMapStyle from '@/src/designs/styles/indoorMapStyle';
+import { useDeadReckoning } from '@/src/hooks/useDeadReckoning';
+import { useTheme } from '@/src/providers/ThemeProvider';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { EmitterSubscription, NativeEventEmitter, NativeModules, PermissionsAndroid, Platform, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import {
+    ActivityIndicator,
+    EmitterSubscription,
+    NativeEventEmitter,
+    NativeModules,
+    PermissionsAndroid,
+    Platform,
+    View
+} from 'react-native';
 import base64 from 'react-native-base64';
 import Toast from 'react-native-simple-toast';
 import { G, Svg, SvgXml } from 'react-native-svg';
 import SvgPanZoom from 'react-native-svg-pan-zoom';
 import OverlayPoints from './OverlayPoints';
+
+const MUSEUM_KEY = 'chosen-museum';
 
 let BeaconModule: any;
 let beaconEvents: NativeEventEmitter | undefined;
@@ -22,8 +35,7 @@ if (Platform.OS === 'android') {
     beaconEvents = new NativeEventEmitter(BeaconForegroundService);
 }
 
-
-async function requestPermissions() {
+async function requestPermissions(t: any) {
     if (Platform.OS === 'android' && Platform.Version >= 31) {
         try {
             const granted = await PermissionsAndroid.requestMultiple([
@@ -35,7 +47,7 @@ async function requestPermissions() {
             ]);
             return Object.values(granted).every(v => v === PermissionsAndroid.RESULTS.GRANTED);
         } catch (err) {
-            Toast.show('Engedélyezési hiba: ' + err, Toast.SHORT);
+            Toast.show(t('error.Permission') + err, Toast.SHORT);
             return false;
         }
     }
@@ -43,52 +55,73 @@ async function requestPermissions() {
 }
 
 export default function IndoorMap() {
+    const { t } = useTranslation();
+    const { theme } = useTheme();
+
     const navigation = useNavigation();
-    const position = useIndoorPosition();
+    const positionReck = useDeadReckoning();
+
+    const [loading, setLoading] = useState(true);
     const [floorPlanXml, setFloorPlanXml] = useState('');
     const [beacons, setBeacons] = useState<any[]>([]);
     const [museum, setMuseum] = useState<any>(null);
+    const [museumId, setMuseumId] = useState<{ id: number, roomNumber: Array<number> } | null>(null);
 
     useEffect(() => {
+        AsyncStorage.getItem(MUSEUM_KEY)
+            .then((mus) => {
+                if (mus) setMuseumId(JSON.parse(mus));
+            })
+            .catch(() => {
+                Toast.show(t('error.MuseumLoad'), Toast.LONG);
+            });
+    }, []);
+
+    useEffect(() => {
+        if (!museumId) return;
+
         let subscription: EmitterSubscription | undefined;
 
         async function init() {
-            const hasPermission = await requestPermissions();
+            const hasPermission = await requestPermissions(t);
             if (!hasPermission) {
-                Toast.show('Nem minden engedély megadva', Toast.SHORT);
+                Toast.show(t('error.Permissions'), Toast.SHORT);
                 return;
             }
 
-            try {
-                const museumsResponse: any = await getMuseums(9);
-                if (museumsResponse && museumsResponse.length > 0) {
-                    setMuseum(museumsResponse[0]);
 
-                    if (museumsResponse) {
-                        let decoded = base64.decode(museumsResponse[0].floorPlan)
+            try {
+                setLoading(true);
+
+                const museums: MuseumDto[] = await getMuseums(museumId?.id);
+                if (museums && museums.length > 0) {
+                    setMuseum(museums[0]);
+
+                    if (museums[0].floorPlan) {
+                        let decoded = base64.decode(museums[0].floorPlan)
                             .replace(/<\?xml.*?\?>\s*/gi, '')
                             .replace(/<!DOCTYPE.*?>\s*/gi, '')
                             .trim();
-
                         setFloorPlanXml(decoded);
                     } else {
-                        Toast.show('Nincs érvényes térkép adat', Toast.LONG);
+                        Toast.show(t('error.MuseumIndoorMap'), Toast.LONG);
                     }
                 }
 
-                const beaconResponse: any = await getBeacons();
-                setBeacons(beaconResponse.data);
-                await BeaconModule.startScanning();
-                Toast.show('Beacon szkennelés elindult', Toast.SHORT);
+                const beacons: BeaconDto[] = await getBeacons(museumId?.id);
+                if (beacons != null && beacons.length > 0) {
+                    setBeacons(beacons);
+                    await BeaconModule.startScanning();
+                    Toast.show(t('beaconScanning.Started'), Toast.SHORT);
 
-                subscription = beaconEvents?.addListener("onBeaconsDetected", (beacons) => {
-                    console.log(`Beacon detected:`, JSON.stringify(beacons));
-                });
-
-
-            } catch (e) {
-                console.error(e);
-                Toast.show('Hiba: ' + e, Toast.LONG);
+                    subscription = beaconEvents?.addListener("onBeaconsDetected", () => { });
+                } else {
+                    Toast.show(t('error.BeaconLoad'), Toast.SHORT);
+                }
+            } catch (err) {
+                Toast.show(t('error.MapLoad') + err, Toast.LONG);
+            } finally {
+                setLoading(false);
             }
         }
 
@@ -97,26 +130,35 @@ export default function IndoorMap() {
         const unsubscribe = navigation.addListener('beforeRemove', () => {
             subscription?.remove();
             BeaconModule.stopScanning();
-            Toast.show('Beacon szkennelés leállt', Toast.SHORT);
+            Toast.show(t('beaconScanning.Stopped'), Toast.SHORT);
         });
 
-        return unsubscribe();
-    }, [navigation]);
-    if (!museum) {
-        return <View style={{ flex: 1, backgroundColor: '#fff' }} />;
-    }
+        return unsubscribe;
+    }, [navigation, museumId]);
 
-    if (!museum.floorPlanWidthSvg || !museum.floorPlanHeightSvg) {
+    if (loading) {
         return (
-            <View style={{ flex: 1, backgroundColor: '#fff' }}>
-                <Text>Nincs érvényes térkép méret</Text>
+            <View style={indoorMapStyle(theme).loadingView}>
+                <ActivityIndicator style={indoorMapStyle(theme).loadingActivityIndicator} />
+                <MyText>{t('indoorMap.Loading')}</MyText>
             </View>
         );
     }
 
+    if (!museum) {
+        return <View style={indoorMapStyle(theme).noMuseum} />;
+    }
+
+    if (!museum.floorPlanWidthSvg || !museum.floorPlanHeightSvg || !floorPlanXml) {
+        return (
+            <View style={indoorMapStyle(theme).noFloorPlan}>
+                <MyText>{t('indoorMap.noFloorPlan')}</MyText>
+            </View>
+        );
+    }
 
     return (
-        <View style={{ flex: 1, width: '100%', height: '100%' }}>
+        <View style={indoorMapStyle(theme).map}>
             <SvgPanZoom
                 canvasWidth={museum.floorPlanWidthSvg}
                 canvasHeight={museum.floorPlanHeightSvg}
@@ -134,7 +176,7 @@ export default function IndoorMap() {
                         <OverlayPoints
                             beacons={beacons}
                             rooms={[]}
-                            user={position ? { x: position.x, y: position.y } : undefined}
+                            user={positionReck ? { x: positionReck.x, y: positionReck.y } : undefined}
                             mapWidthMeters={museum.floorPlanWidth}
                             mapHeightMeters={museum.floorPlanHeight}
                             svgWidth={museum.floorPlanWidthSvg}
