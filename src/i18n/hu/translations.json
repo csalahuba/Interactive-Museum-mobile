@@ -54,7 +54,8 @@
         "NoDescriptionAvailable": "Nincs elérhető leírás",
         "StartJourney": "Látogasd meg",
         "More": "Több",
-        "Less": "Kevesebb"
+        "Less": "Kevesebb",
+        "CantLoadMuseum!": "Nem lehet betölteni a múzeumot!"
     },
     "questionnaire": {
         "Questionnaire": "Kérdőív",
@@ -63,7 +64,14 @@
         "NoQuestionsAvailable": "Nincs elérhető kérdés",
         "NoMuseumIDAvailable": "Nincs elérhető múzeum ID",
         "LoadingMuseumID...": "Múzeum ID betöltése...",
-        "PleaseAnswerAllQuestions": "Kérjük, válaszoljon minden kérdésre"
+        "PleaseAnswerAllQuestions": "Kérjük, válaszoljon minden kérdésre",
+        "NoSelectedMuseum": "Nincs kiválasztott múzeum",
+        "CantLoadMuseum!": "Nem lehet betölteni a múzeumot!",
+        "CantLoadQuestions!": "Nem lehet betölteni a kérdéseket!",
+        "MissingMuseumID": "Hiányzó múzeum ID",
+        "EvaluatingYourAnswers": "Válaszok értékelése...",
+        "FailedToEvaluateArtifacts!": " Nem sikerült értékelni a műtárgyakat!",
+        "NoMuseumDataFoundForID": "Nem található múzeum adat az ID-hez"
     },
     "indoorMap": {
         "IndoorMap": "Belső térkép",
