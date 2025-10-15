@@ -40,7 +40,16 @@
     "museumInfo": {
         "Header": "Museum information",
         "Back": "Back",
-        "Next": "Next"
+        "Next": "Next",
+        "LoadingMmuseumID...": "Loading museum ID...",
+        "NoMuseumIDAvailable": "No museum ID available",
+        "MuseumDataNotFound": "Museum data not found",
+        "NoImageAvailable": "No image available",
+        "NoDetailedDescriptionAvailable": "No detailed description available",
+        "NoDescriptionAvailable": "No description available",
+        "StartJourney": "Start journey",
+        "More": "More",
+        "Less": "Less"
     },
     "questionnaire": {
         "Questionnaire": "Questionnaire",

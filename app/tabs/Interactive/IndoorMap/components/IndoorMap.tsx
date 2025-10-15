@@ -81,14 +81,12 @@ export default function IndoorMap() {
         if (!museumId) return;
 
         let subscription: EmitterSubscription | undefined;
-
         async function init() {
             const hasPermission = await requestPermissions(t);
             if (!hasPermission) {
                 Toast.show(t('error.Permissions'), Toast.SHORT);
                 return;
             }
-
 
             try {
                 setLoading(true);

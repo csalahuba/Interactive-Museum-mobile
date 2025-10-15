@@ -45,7 +45,16 @@
     "museumInfo": {
         "Header": "Múzeum információ",
         "Back": "Vissza",
-        "Next": "Előre"
+        "Next": "Előre",
+        "LoadingMuseumID...": "Múzeum ID betöltése...",
+        "NoMuseumIDAvailable": "Nincs elérhető múzeum ID",
+        "MuseumDataNotFound": "Nem található múzeum adat",
+        "NoImageAvailable": "Nincs elérhető kép",
+        "NoDetailedDescriptionAvailable": "Nincs elérhető részletes leírás",
+        "NoDescriptionAvailable": "Nincs elérhető leírás",
+        "StartJourney": "Látogasd meg",
+        "More": "Több",
+        "Less": "Kevesebb"
     },
     "questionnaire": {
         "Questionnaire": "Kérdőív",
