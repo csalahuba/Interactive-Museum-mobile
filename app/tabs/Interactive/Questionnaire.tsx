@@ -31,16 +31,16 @@ export default function Questionnaire() {
     useEffect(() => {
         const loadMuseumId = async () => {
             try {
-                const msm = await AsyncStorage.getItem(MUSEUM_KEY);
-                if (msm) {
-                    const parsed = JSON.parse(msm);
+                const museumItem = await AsyncStorage.getItem(MUSEUM_KEY);
+                if (museumItem) {
+                    const parsed = JSON.parse(museumItem);
                     const museumNumber = typeof parsed === 'number' ? parsed : parsed.id;
                     setMuseumId(museumNumber);
                 } else {
-                    Toast.show('No museum selected!', Toast.LONG);
+                    Toast.show(t('questionnaire.NoSelectedMuseum'), Toast.LONG);
                 }
             } catch (err) {
-                Toast.show("Can't load museum!" + " " + err, Toast.LONG);
+                Toast.show(t('questionnaire.CantLoadMuseum') + " " + err, Toast.LONG);
             }
         };
         loadMuseumId();
@@ -55,7 +55,7 @@ export default function Questionnaire() {
                 const response: QuestionaireDto[] = await getQuestions(undefined, museumId);
                 setQuestions(response);
             } catch (error: any) {
-                Toast.show("Can't load questions!" + " " + error.message, Toast.LONG);
+                Toast.show(t('questionnaire.CantLoadQuestions') + " " + error.message, Toast.LONG);
             } finally {
                 setLoading(false);
             }
@@ -77,16 +77,15 @@ export default function Questionnaire() {
         return (
             <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
                 <MyText>{t('questionnaire.NoMuseumIDAvailable')}</MyText>
-                <MyButton title="Go Back" onPress={() => router.push('/ChoseMode')} />
+                <MyButton title={t('questionnaire.Back')} onPress={() => router.push('/ChoseMode')} />
             </View>
         );
     }
-
     if (questions.length === 0) {
         return (
             <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
                 <MyText>{t('questionnaire.NoQuestionsAvailable')}</MyText>
-                <MyButton title="Back" onPress={() => router.push('/ChoseMode')} />
+                <MyButton title={t('questionnaire.Back')} onPress={() => router.push('/ChoseMode')} />
             </View>
         );
     }
@@ -145,7 +144,7 @@ export default function Questionnaire() {
             }));
 
             if (!museumId) {
-                Toast.show("Missing museum ID!", Toast.LONG);
+                Toast.show(t('questionnaire.MissingMuseumID'), Toast.LONG);
                 return;
             }
 
@@ -155,14 +154,14 @@ export default function Questionnaire() {
             };
 
             try {
-                Toast.show('Evaluating your answers...', Toast.SHORT);
+                Toast.show(t('questionnaire.EvaluatingYourAnswers'), Toast.SHORT);
                 const evaluatedArtifacts = await getEvaluatedArtifacts(payload);
                 router.push({
                     pathname: '/tabs/Interactive/IndoorMap',
                     params: { results: JSON.stringify(evaluatedArtifacts) },
                 });
             } catch (error) {
-                Toast.show('Failed to evaluate artifacts!' + " " + error, Toast.LONG);
+                Toast.show(t('questionnaire.FailedToEvaluateArtifacts') + " " + error, Toast.LONG);
             }
         }
     };

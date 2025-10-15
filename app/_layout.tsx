@@ -1,5 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
 import { getMuseums } from '@/src/api/services/museumService';
+import { MuseumDto } from '@/src/api/types';
 import MyButton from '@/src/components/MyButton';
 import MyText from '@/src/components/MyText';
 import MyTitle from '@/src/components/MyTitle';
@@ -29,7 +30,7 @@ export default function RootLayout() {
   const { t } = useTranslation();
   const [showSplash, setShowSplash] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
-  const [museum, setMuseum] = useState<any | null>(null);
+  const [museum, setMuseum] = useState<MuseumDto | null>(null);
   const insets = useSafeAreaInsets();
 
   const player = useVideoPlayer(videoSource, player => {
@@ -53,14 +54,14 @@ export default function RootLayout() {
         const msm = await AsyncStorage.getItem(MUSEUM_KEY);
         const museumId = msm ? JSON.parse(msm) : 1;
 
-        const response: any = await getMuseums(museumId);
+        const response: MuseumDto[] = await getMuseums(museumId);
         if (response && response.length > 0) {
           setMuseum(response[0]);
         } else {
-          Toast.show('No museum data found for ID' + ' ' + museumId, Toast.SHORT);
+          Toast.show(t('questionnaire.NoMuseumDataFoundForID') + ' ' + museumId, Toast.SHORT);
         }
       } catch (e) {
-        Toast.show('Failed to load museum:' + ' ' + e, Toast.SHORT);
+        Toast.show(t('questionnaire.CantLoadMuseum!') + ' ' + e, Toast.SHORT);
 
       }
     };
@@ -109,7 +110,7 @@ export default function RootLayout() {
 }
 
 interface MainStackProps {
-  museum: any | null;
+  museum: MuseumDto | null;
 }
 
 function MainStack({ museum }: MainStackProps) {

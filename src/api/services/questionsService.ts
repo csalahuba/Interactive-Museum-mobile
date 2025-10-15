@@ -10,19 +10,23 @@ export const getQuestions = async (
     label?: string
 ): Promise<QuestionaireDto[]> => {
     try {
-        const params: any = {};
+        const params: Record<string, string | number> = {};
+
         if (id !== undefined) params.id = id;
         if (museumId !== undefined) params.museum = museumId;
         if (question !== undefined) params.question = question;
         if (label !== undefined) params.label = label;
 
         const response = await apiClient.get<QuestionaireDto[]>(ENDPOINTS.questions, { params });
+
+        console.log('Questions API response:', response.data);
         return response.data;
     } catch (error: any) {
         errorHandler(error);
         throw error;
     }
 };
+
 
 
 export const addQuestions = (questions: Array<QuestionaireDto>) => {

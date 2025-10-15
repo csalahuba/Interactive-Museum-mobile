@@ -67,23 +67,22 @@ export type QuestionaireDto = {
 
 
 export type MuseumDto = {
-    Id: number,
-    MuseumName: Array<{ lang: string, text: string }>,
-    MuseumDescription: Array<{ lang: string, text: string }>,
-    MuseumImage: number,
-    RoomNumber: Array<number>,
-    LatitudeMin: number,
-    LongitudeMin: number,
-    LatitudeMax: number,
-    LongitudeMax: number,
-    Artifacts: Array<ArtifactDtoOut>,
-    Beacons: Array<BeaconDto>,
-    FloorPlan: string,
-    FloorPlanWidth: number,
-    FloorPlanHeight: number,
-    FloorPlanWidthSvg: number,
-    FloorPlanHeightSvg: number
+    id: number;
+    museumName: Array<{ lang: string; text: string }>;
+    museumDescription: Array<{ lang: string; text: string }>;
+    museumImages: string[];
+    roomNumber?: number[];
+    latitude?: number;
+    longitude?: number;
+    floorPlan?: string;
+    floorPlanWidth?: number;
+    floorPlanHeight?: number;
+    floorPlanWidthSvg?: number;
+    floorPlanHeightSvg?: number;
+    artifacts?: Array<ArtifactDtoOut>;
+    beacons?: Array<BeaconDto>;
 };
+
 
 export type ArtifactProjectionDtoIn = {
     museumId: number;

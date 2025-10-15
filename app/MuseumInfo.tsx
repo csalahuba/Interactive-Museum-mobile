@@ -4,6 +4,7 @@
 import apiClient from '@/src/api/client';
 import ENDPOINTS from '@/src/api/endpoint';
 import { getMuseums } from '@/src/api/services/museumService';
+import { MuseumDto } from '@/src/api/types';
 import MyButton from '@/src/components/MyButton';
 import MyText from '@/src/components/MyText';
 import museumDetailStyle from '@/src/designs/styles/museumDetailStyle';
@@ -19,7 +20,7 @@ const MUSEUM_KEY = 'chosen-museum';
 
 export default function DefaultDetails() {
     const [museumId, setMuseumId] = useState<number | null>(null);
-    const [museum, setMuseum] = useState<any | null>(null);
+    const [museum, setMuseum] = useState<MuseumDto | null>(null);
     const [loading, setLoading] = useState(true);
     const [more, setMore] = useState(false);
     const { theme } = useTheme();
@@ -34,7 +35,7 @@ export default function DefaultDetails() {
                     setMuseumId(parsedId);
                 }
             } catch {
-                Toast.show("Can't load museum!", Toast.LONG);
+                Toast.show(t('museumInfo.CantLoadMuseum'), Toast.LONG);
             } finally {
                 setLoading(false);
             }
@@ -44,27 +45,32 @@ export default function DefaultDetails() {
 
     useEffect(() => {
         if (!museumId) return;
+
         const fetchMuseum = async () => {
             try {
-                let response: any[];
-                response = await getMuseums(museumId);
+                const response: MuseumDto[] = await getMuseums(museumId);
+                console.log('getMuseums response:', response);
+
                 if (!response || response.length === 0) {
                     const pathUrl = `${ENDPOINTS.museum}/${museumId}`;
-                    const pathResponse = await apiClient.get(pathUrl);
+                    const pathResponse = await apiClient.get<MuseumDto>(pathUrl);
                     if (pathResponse.data) {
                         setMuseum(pathResponse.data);
                         return;
                     }
                 }
+
                 if (response && response.length > 0) {
                     setMuseum(response[0]);
                 } else {
                     setMuseum(null);
                 }
             } catch (error) {
-                Toast.show(`Can't load museum! ${error}`, Toast.LONG);
+                console.error('Fetch error:', error);
+                Toast.show(t('museumInfo.CantLoadMuseum'), Toast.LONG);
             }
         };
+
         fetchMuseum();
     }, [museumId]);
 
@@ -75,6 +81,7 @@ export default function DefaultDetails() {
             </View>
         );
     }
+
     if (!museumId) {
         return (
             <View style={{ padding: 20 }}>
@@ -82,6 +89,7 @@ export default function DefaultDetails() {
             </View>
         );
     }
+
     if (!museum) {
         return (
             <ScrollView style={{ flex: 1 }}>
@@ -91,6 +99,7 @@ export default function DefaultDetails() {
             </ScrollView>
         );
     }
+
     return (
         <ScrollView style={{ flex: 1 }}>
             <ScrollView horizontal style={museumDetailStyle(theme).ImageScroll}>
@@ -118,24 +127,27 @@ export default function DefaultDetails() {
                     </View>
                 )}
             </ScrollView>
+
             <View style={museumDetailStyle(theme).ImageScroll}>
                 {more ? (
-                    museum.museumDescription && museum.museumDescription.length > 0 ? (
-                        <MyText>{t('museumInfo.Description')}</MyText>
+                    museum.museumDescription[0].text && museum.museumDescription[0].text.length > 0 ? (
+                        <MyText>{museum.museumDescription[0].text}</MyText>
                     ) : (
                         <MyText>{t('museumInfo.NoDetailedDescriptionAvailable')}</MyText>
                     )
-                ) : museum.museumDescription && museum.museumDescription.length > 0 ? (
+                ) : museum.museumDescription[0].text && museum.museumDescription[0].text.length > 0 ? (
                     <MyText>{museum.museumDescription[0].text.slice(0, 40) + '...'}</MyText>
                 ) : (
                     <MyText>{t('museumInfo.NoDescriptionAvailable')}</MyText>
                 )}
+
                 <MyButton
                     title={more ? t('museumInfo.Less') : t('museumInfo.More')}
                     style={museumDetailStyle(theme).button}
                     onPress={() => setMore(!more)}
                 />
             </View>
+
             <View style={museumDetailStyle(theme).descriptionContainer}>
                 <MyButton
                     title={t('museumInfo.StartJourney')}
