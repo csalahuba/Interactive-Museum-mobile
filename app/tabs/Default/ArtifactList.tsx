@@ -44,16 +44,16 @@ export default function ArtifactList() {
   useEffect(() => {
     if (museum != null) {
       getArtifacts(museum.id, undefined, undefined, search, selectedFloor)
-        .then((response: any) => {
+        .then((response: ArtifactDtoOut[]) => {
           if (search !== '') {
-            const filteredArtifacts = response.data.filter((artifact: any) => {
+            const filteredArtifacts = response.filter((artifact: any) => {
               const text = getArtifactNameText(artifact, lang);
               return text.toLowerCase().includes(search.toLowerCase().trim());
             });
             setArtifacts(filteredArtifacts);
           }
           else {
-            setArtifacts(response.data);
+            setArtifacts(response);
           }
         })
         .catch(() => {

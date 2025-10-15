@@ -63,6 +63,20 @@
     },
     "indoorMap": {
         "IndoorMap": "Belső térkép",
-        "ScanningIsActive": "A szkennelés aktív"
+        "ScanningIsActive": "A szkennelés aktív",
+        "Loading": "Betöltés...",
+        "noFloorPlan": "Nincs érvényes térkép vagy méret!"
+    },
+    "error": {
+        "MuseumLoad": "Nem lehet betölteni a múzeumokat!",
+        "MapLoad": "Nem lehet betölteni a beltéri térképet!",
+        "Permissions": "Nincs minden engedély megadva!",
+        "Permission": "Engedély hiba!",
+        "MuseumIndoorMap": "Nincs érvényes térkép adat!",
+        "BeaconLoad": "Nincsenek jeladók az adatbázisban!"
+    },
+    "beaconScanning": {
+        "Started": "Jeladó szkennelés elindult!",
+        "Stopped": "Jeladó szkennelés megállt!"
     }
 }

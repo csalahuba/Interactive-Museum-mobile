@@ -3,6 +3,10 @@
 # dependencies
 node_modules/
 
+# JetBrains IDE-k
+.idea/
+*.iml
+
 # Expo
 .expo/
 dist/
