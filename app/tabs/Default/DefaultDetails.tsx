@@ -1,4 +1,5 @@
 import { getArtifacts } from '@/src/api/services/artifactService';
+import { ArtifactDtoOut } from '@/src/api/types';
 import MyButton from '@/src/components/MyButton';
 import MyText from '@/src/components/MyText';
 import artifactDetailStyle from '@/src/designs/styles/artifactDetailStyle';
@@ -43,12 +44,12 @@ export default function DefaultDetails() {
 
         const fetchArtifact = async () => {
             try {
-                const response: any = await getArtifacts(undefined, artifactId);
-                if (response.data.length > 0) {
-                    setArtifact(response.data[0]);
-                    const detail = getArtifactDetailText(response.data[0], lang);
+                const artifacts: ArtifactDtoOut[] = await getArtifacts(undefined, artifactId);
+                if (artifacts.length > 0) {
+                    setArtifact(artifacts[0]);
+                    const detail = getArtifactDetailText(artifacts[0], lang);
 
-                    const shortDetail = getArtifactShortText(response.data[0], lang);
+                    const shortDetail = getArtifactShortText(artifacts[0], lang);
 
                     setDetail(detail);
                     setShortDetail(shortDetail);

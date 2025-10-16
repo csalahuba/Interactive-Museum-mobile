@@ -70,6 +70,20 @@
     },
     "indoorMap": {
         "IndoorMap": "Indoor map",
-        "ScanningIsActive": "Scanning is active"
+        "ScanningIsActive": "Scanning is active",
+        "Loading": "Loading...",
+        "noFloorPlan": "Can't find any valid map or map size!"
+    },
+    "error": {
+        "MuseumLoad": "Can't load museum!",
+        "MapLoad": "Can't load the indoor map!",
+        "Permissions": "Not all permission is granted!",
+        "Permission": "Permission error!",
+        "MuseumIndoorMap": "No valid map data was found!",
+        "BeaconLoad": "No beacons in the database!"
+    },
+    "beaconScanning": {
+        "Started": "Beacon scanning started!",
+        "Stopped": "Beacon scanning stopped!"
     }
 }

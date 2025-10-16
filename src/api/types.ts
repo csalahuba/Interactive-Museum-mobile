@@ -1,5 +1,6 @@
 export type BeaconDto = {
     id: number,
+    museum: number,
     uuid: string,
     major: number,
     minor: number,
@@ -36,16 +37,16 @@ export type ArtifactDtoIn = {
 };
 
 export type ArtifactDtoOut = {
-    Id: number,
-    Floor: number,
-    Room: number,
-    ArtifactName: Array<{ lang: string, text: string }>,
-    ShortArtifactDescription: Array<{ lang: string, text: string }>
-    ArtifactDescription: Array<{ lang: string, text: string }>,
-    ArtifactImage: Array<string>,
-    Labels: Array<Array<{ lang: string, text: string }>>,
-    MuseumId?: number,
-    Beacon?: BeaconDto
+    id: number,
+    floor: number,
+    room: number,
+    artifactName: Array<{ lang: string, text: string }>,
+    shortArtifactDescription: Array<{ lang: string, text: string }>
+    artifactDescription: Array<{ lang: string, text: string }>,
+    artifactImage: Array<string>,
+    labels: Array<Array<{ lang: string, text: string }>>,
+    museumId?: number,
+    beacon?: BeaconDto
 };
 
 export type MultiLanguage = {
