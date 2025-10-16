@@ -14,7 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { InteractionManager, SafeAreaView } from 'react-native';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import Toast from 'react-native-simple-toast';
-import { Button, Text } from 'tamagui';
+import { Button, Text, View } from 'tamagui';
 
 const MUSEUM_KEY = 'chosen-museum';
 
@@ -26,6 +26,7 @@ export default function StreetMap() {
     const [searchQuery, setSearchQuery] = useState('');
     const [museumIndex, setMuseumIndex] = useState(0);
     const [location, setLocation] = useState<Location.LocationObject | null>(null);
+    const [isNavigating, setIsNavigating] = useState(false);
     const mapRef = useRef<MapView>(null);
 
     const [region, setRegion] = useState({
@@ -66,6 +67,28 @@ export default function StreetMap() {
             else
                 setMuseumIndex(museumIndex + 1);
         }
+    };
+
+    const handleMarkerPress = async (museum: any) => {
+        if (isNavigating) return;
+
+        setIsNavigating(true);
+
+        setMuseumData([]);
+        Toast.show('Loading museum info...', Toast.SHORT);
+
+        mapRef.current?.animateCamera({ pitch: 0, heading: 0, zoom: 17 }, { duration: 0 });
+
+        await AsyncStorage.setItem(
+            MUSEUM_KEY,
+            JSON.stringify({ id: museum.id, roomNumbers: museum.roomNumbers })
+        );
+
+        setTimeout(() => {
+            InteractionManager.runAfterInteractions(() => {
+                router.push('/MuseumInfo');
+            });
+        }, 200);
     };
 
 
@@ -124,6 +147,7 @@ export default function StreetMap() {
         };
     }, []);
 
+
     return (
         <SafeAreaView style={streetMapStyle(theme).container}>
             <MapView
@@ -133,6 +157,7 @@ export default function StreetMap() {
                 style={streetMapStyle(theme).mapContainer}
                 showsUserLocation
                 showsMyLocationButton
+                pointerEvents={isNavigating ? 'none' : 'auto'}
                 customMapStyle={(mode == 'light' || (mode == 'system' && theme.border.val == '#000000')) ? mapStyleLight : mapStyleDark}
                 onRegionChangeComplete={(newRegion) => {
                     if (hasRegionChangedSignificantly(region, newRegion)) {
@@ -142,21 +167,13 @@ export default function StreetMap() {
             >
                 {region.latitudeDelta < 0.05 && museumData ? museumData.map((museum: any, index) => (
                     <Marker
-                        key={index}
+                        key={museum.id || index}
                         coordinate={{
                             latitude: museum.latitude,
                             longitude: museum.longitude,
                         }}
-                        onPress={async () => {
-                            await AsyncStorage.setItem(
-                                MUSEUM_KEY,
-                                JSON.stringify({ id: museum.id, roomNumbers: museum.roomNumbers })
-                            );
-
-                            InteractionManager.runAfterInteractions(() => {
-                                router.push('/MuseumInfo');
-                            });
-                        }}
+                        onPress={async () => handleMarkerPress(museum)}
+                        stopPropagation={true}
                     >
                         <MyMarker museum={museum} />
                     </Marker>
@@ -173,7 +190,13 @@ export default function StreetMap() {
                     <Button style={streetMapStyle(theme).prevButton} onPress={() => focusOnMuseum(museumIndex, 'Prev')}><Text color={theme.text.val}>{t('streetMap.Prev')}</Text></Button>
                     <Button style={streetMapStyle(theme).nextButton} onPress={() => focusOnMuseum(museumIndex, 'Next')}><Text color={theme.text.val}>{t('streetMap.Next')}</Text></Button>
                 </>)}
+            {isNavigating && (
+                <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center' }}>
+                    <Text color="white">Loading...</Text>
+                </View>
+            )}
         </SafeAreaView>
+
 
     );
 }
