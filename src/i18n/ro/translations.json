@@ -49,12 +49,24 @@
         "NoDescriptionAvailable": "Nicio descriere disponibilă",
         "StartJourney": "Începe călătoria",
         "More": "Mai mult",
-        "Less": "Mai puţin"
+        "Less": "Mai puţin",
+        "CantLoadMuseum!": "Nu se poate încărca muzeul!"
     },
     "questionnaire": {
         "Questionnaire": "Chestionar",
         "Back": "Înapoi",
-        "Next": "Înainte"
+        "Next": "Înainte",
+        "NoQuestionsAvailable": "Nicio întrebare disponibilă",
+        "NoMuseumIDAvailable": "Nu este disponibil niciun ID de muzeu",
+        "LoadingMuseumID...": "Se încarcă ID-ul muzeului...",
+        "PleaseAnswerAllQuestions": "Vă rugăm să răspundeți la toate întrebările",
+        "NoSelectedMuseum": "Niciun muzeu selectat",
+        "CantLoadMuseum!": "Nu se poate încărca muzeul!",
+        "CantLoadQuestions!": "Nu se pot încărca întrebările!",
+        "MissingMuseumID": "Lipsește ID-ul muzeului",
+        "EvaluatingYourAnswers": "Evaluarea răspunsurilor dvs....",
+        "FailedToEvaluateArtifacts!": "Nu s-au putut evalua artefactele!",
+        "NoMuseumDataFoundForID": "Nu s-au găsit date despre muzeu pentru ID-ul"
     },
     "indoorMap": {
         "IndoorMap": "Hartă de interior",

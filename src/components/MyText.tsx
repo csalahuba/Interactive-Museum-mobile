@@ -1,4 +1,5 @@
 import React from "react";
+import { TextStyle } from "react-native";
 import { Text } from "tamagui";
 import typography from "../designs/tokens/typography";
 import { useTheme } from "../providers/ThemeProvider";
@@ -7,7 +8,7 @@ type MyTextProps = {
     children: React.ReactNode,
     margin?: number,
     title?: boolean,
-    style?: any;
+    style?: TextStyle | TextStyle[];
 };
 
 const MyText: React.FC<MyTextProps> = ({ children, margin, title, style }) => {
