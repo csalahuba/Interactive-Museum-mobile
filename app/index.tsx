@@ -1,5 +1,6 @@
 import { getMuseumProjections } from '@/src/api/services/museumService';
 import MyMarker from '@/src/components/MyMarker';
+import MyText from '@/src/components/MyText';
 import MyTextInput from '@/src/components/MyTextInput';
 import mapStyleDark from '@/src/constants/mapStyleDark.json';
 import mapStyleLight from '@/src/constants/mapStyleLight.json';
@@ -75,7 +76,6 @@ export default function StreetMap() {
         setIsNavigating(true);
 
         setMuseumData([]);
-        Toast.show('Loading museum info...', Toast.SHORT);
 
         mapRef.current?.animateCamera({ pitch: 0, heading: 0, zoom: 17 }, { duration: 0 });
 
@@ -104,7 +104,7 @@ export default function StreetMap() {
                 })
                 .catch(() => {
                     setMuseumData([]);
-                    Toast.show('Can\'t load museums!', Toast.LONG);
+                    Toast.show(t('streetMap.NoMuseum'), Toast.LONG);
                 });
         } else if (region.latitudeDelta < 0.05 && searchQuery !== '') {
             getMuseumProjections(undefined, searchQuery, boundsSearch.latMin, boundsSearch.lonMin, boundsSearch.latMax, boundsSearch.lonMax)
@@ -113,7 +113,7 @@ export default function StreetMap() {
                 })
                 .catch(() => {
                     setMuseumData([]);
-                    Toast.show('Can\'t load museums!', Toast.LONG);
+                    Toast.show(t('streetMap.NoMuseum'), Toast.LONG);
                 });
         }
     }, [region, searchQuery]);
@@ -125,7 +125,7 @@ export default function StreetMap() {
         async function watchLocation() {
             let { status } = await Location.requestForegroundPermissionsAsync();
             if (status !== 'granted') {
-                Toast.show('Permission to access location was denied', Toast.LONG);
+                Toast.show(t('streetMap.NoPermission'), Toast.LONG);
                 return;
             }
 
@@ -164,6 +164,13 @@ export default function StreetMap() {
                         setRegion(newRegion);
                     }
                 }}
+                onPress={() => {
+                    if (museumData[museumIndex]) {
+                        handleMarkerPress(museumData[museumIndex]);
+                    } else {
+                        Toast.show(t('streetMap.NoSelectedMuseum'), Toast.LONG);
+                    }
+                }}
             >
                 {region.latitudeDelta < 0.05 && museumData ? museumData.map((museum: any, index) => (
                     <Marker
@@ -172,8 +179,7 @@ export default function StreetMap() {
                             latitude: museum.latitude,
                             longitude: museum.longitude,
                         }}
-                        onPress={async () => handleMarkerPress(museum)}
-                        stopPropagation={true}
+                        onPress={(e) => e.stopPropagation()}
                     >
                         <MyMarker museum={museum} />
                     </Marker>
@@ -191,8 +197,8 @@ export default function StreetMap() {
                     <Button style={streetMapStyle(theme).nextButton} onPress={() => focusOnMuseum(museumIndex, 'Next')}><Text color={theme.text.val}>{t('streetMap.Next')}</Text></Button>
                 </>)}
             {isNavigating && (
-                <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center' }}>
-                    <Text color="white">Loading...</Text>
+                <View style={streetMapStyle(theme).loading}>
+                    <MyText>{t('streetMap.Loading')}</MyText>
                 </View>
             )}
         </SafeAreaView>
