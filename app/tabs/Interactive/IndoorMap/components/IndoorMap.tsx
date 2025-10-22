@@ -4,7 +4,9 @@ import { BeaconDto, MuseumDto } from '@/src/api/types';
 import MyText from '@/src/components/MyText';
 import indoorMapStyle from '@/src/designs/styles/indoorMapStyle';
 import { useDeadReckoning } from '@/src/hooks/useDeadReckoning';
+import { useIndoorPosition } from '@/src/hooks/useIndoorPosition';
 import { useTheme } from '@/src/providers/ThemeProvider';
+import { fusePositions } from '@/src/utils/Fusion';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -59,7 +61,20 @@ export default function IndoorMap() {
     const { theme } = useTheme();
 
     const navigation = useNavigation();
-    const positionReck = useDeadReckoning();
+    const positionTril = useIndoorPosition();
+    const [reckInit, setReckInit] = useState<{ x: number, y: number } | null>(null);
+    const positionReck = useDeadReckoning(reckInit);
+    const [truePosition, setTruePosition] = useState({ x: 0, y: 0 });
+
+    useEffect(() => {
+        if (positionTril && !reckInit) {
+            setReckInit(positionTril);
+        }
+    }, [positionTril, reckInit]);
+
+    if (positionReck && positionTril) {
+        setTruePosition(fusePositions(positionTril, 0.5, positionReck, 0.55));
+    }
 
     const [loading, setLoading] = useState(true);
     const [floorPlanXml, setFloorPlanXml] = useState('');
@@ -174,7 +189,7 @@ export default function IndoorMap() {
                         <OverlayPoints
                             beacons={beacons}
                             rooms={[]}
-                            user={positionReck ? { x: positionReck.x, y: positionReck.y } : undefined}
+                            user={truePosition ? { x: truePosition.x, y: truePosition.y } : undefined}
                             mapWidthMeters={museum.floorPlanWidth}
                             mapHeightMeters={museum.floorPlanHeight}
                             svgWidth={museum.floorPlanWidthSvg}

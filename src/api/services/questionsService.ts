@@ -17,9 +17,9 @@ export const getQuestions = async (
         if (question !== undefined) params.question = question;
         if (label !== undefined) params.label = label;
 
+
         const response = await apiClient.get<QuestionaireDto[]>(ENDPOINTS.questions, { params });
 
-        console.log('Questions API response:', response.data);
         return response.data;
     } catch (error: any) {
         errorHandler(error);

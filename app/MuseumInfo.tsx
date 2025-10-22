@@ -49,7 +49,6 @@ export default function DefaultDetails() {
         const fetchMuseum = async () => {
             try {
                 const response: MuseumDto[] = await getMuseums(museumId);
-                console.log('getMuseums response:', response);
 
                 if (!response || response.length === 0) {
                     const pathUrl = `${ENDPOINTS.museum}/${museumId}`;
@@ -66,7 +65,6 @@ export default function DefaultDetails() {
                     setMuseum(null);
                 }
             } catch (error) {
-                console.error('Fetch error:', error);
                 Toast.show(t('museumInfo.CantLoadMuseum'), Toast.LONG);
             }
         };
