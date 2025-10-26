@@ -41,7 +41,7 @@ export function useIndoorPosition() {
         async function fetchBeaconMeta() {
             try {
                 const response: any = await beaconService.getBeacons();
-                const metaData = (response.data || []).map((b: any) => ({
+                const metaData = (response || []).map((b: any) => ({
                     id: b.id,
                     uuid: b.uuid,
                     major: b.major,
@@ -62,7 +62,6 @@ export function useIndoorPosition() {
         if (beaconMeta.length === 0) return;
         const eventEmitter = new NativeEventEmitter(NativeModules.BeaconModule);
         const subscription = eventEmitter.addListener('onBeaconsDetected', (data) => {
-            console.log(data)
             const detected = data
                 .filter((b: any) => b.distance > 0 && b.distance <= MAX_DISTANCE)
                 .map((b: any) => {

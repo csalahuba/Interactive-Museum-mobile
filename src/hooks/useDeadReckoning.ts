@@ -91,7 +91,6 @@ export function useDeadReckoning(initialPos: { x: number, y: number } | null) {
             if (samples.length >= 200) {
                 gyroBias.current = samples.reduce((a, b) => a + b, 0) / samples.length;
                 calibSub.remove();
-                console.log(`Gyro bias calibrated: ${gyroBias.current}`);
             }
         });
         return () => calibSub.remove();

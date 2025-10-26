@@ -65,7 +65,7 @@ export default function DefaultDetails() {
                     setMuseum(null);
                 }
             } catch (error) {
-                Toast.show(t('museumInfo.CantLoadMuseum'), Toast.LONG);
+                Toast.show(t('museumInfo.CantLoadMuseum') + ": " + error, Toast.LONG);
             }
         };
 
