@@ -35,7 +35,11 @@
         "Prev": "Anterior",
         "Next": "Următor",
         "Search": "Caută muzeu",
-        "Header": "Muzee"
+        "Header": "Muzee",
+        "Loading": "Încărcare...",
+        "NoMuseum": "Nu s-a putut încărca muzee!",
+        "NoPermission": "Nu avem permisiune pentru datele de locaţie!",
+        "NoSelectedMuseum": "Nu a fost selectat niciun muzeu!"
     },
     "museumInfo": {
         "Header": "Informații despre muzeul",

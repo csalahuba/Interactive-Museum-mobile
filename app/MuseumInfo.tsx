@@ -32,7 +32,7 @@ export default function DefaultDetails() {
                 const msm = await AsyncStorage.getItem(MUSEUM_KEY);
                 if (msm) {
                     const parsedId = JSON.parse(msm);
-                    setMuseumId(parsedId);
+                    setMuseumId(parsedId.id);
                 }
             } catch {
                 Toast.show(t('museumInfo.CantLoadMuseum'), Toast.LONG);

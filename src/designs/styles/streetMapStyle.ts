@@ -47,6 +47,16 @@ const streetMapStyle = (theme: Theme): any => {
             left: 10,
             color: theme.text.val,
             borderRadius: 20
+        },
+        loading: {
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: '00000088',
+            justifyContent: 'center',
+            alignItems: 'center'
         }
     };
 };
