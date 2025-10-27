@@ -2,7 +2,7 @@ import { Accelerometer, Gyroscope, Magnetometer } from "expo-sensors";
 import { useEffect, useRef, useState } from "react";
 import { createBandPassFilter, toMag } from "../utils/deadReckoningFunctions";
 
-export function useDeadReckoning(initialPos = { x: 3.75, y: 0.3 }) {
+export function useDeadReckoning(initialPos = { x: 0.3, y: 4 }) {
     const [position, setPosition] = useState<{ x: number; y: number }>(initialPos);
     const [heading, setHeading] = useState(180);
 

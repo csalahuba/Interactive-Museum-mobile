@@ -77,7 +77,9 @@
         "IndoorMap": "Belső térkép",
         "ScanningIsActive": "A szkennelés aktív",
         "Loading": "Betöltés...",
-        "noFloorPlan": "Nincs érvényes térkép vagy méret!"
+        "noFloorPlan": "Nincs érvényes térkép vagy méret!",
+        "unableToLoadTTS": "Nem lehet betölteni a TTS hangot!",
+        "ttsError": "TTS hiba: "
     },
     "error": {
         "MuseumLoad": "Nem lehet betölteni a múzeumokat!",

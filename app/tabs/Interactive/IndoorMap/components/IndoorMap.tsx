@@ -1,9 +1,11 @@
+import { getArtifacts } from '@/src/api/services/artifactService';
 import { getBeacons } from '@/src/api/services/beaconService';
 import { getMuseums } from '@/src/api/services/museumService';
-import { BeaconDto, MuseumDto } from '@/src/api/types';
+import { ArtifactDtoIn, BeaconDto, MuseumDto } from '@/src/api/types';
 import MyText from '@/src/components/MyText';
 import indoorMapStyle from '@/src/designs/styles/indoorMapStyle';
 import { useDeadReckoning } from '@/src/hooks/useDeadReckoning';
+import { useProximitySpeechAI } from '@/src/hooks/useProximitySpeechAI';
 import { useTheme } from '@/src/providers/ThemeProvider';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation } from 'expo-router';
@@ -55,16 +57,16 @@ async function requestPermissions(t: any) {
 }
 
 export default function IndoorMap() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { theme } = useTheme();
-
     const navigation = useNavigation();
     const positionReck = useDeadReckoning();
 
     const [loading, setLoading] = useState(true);
     const [floorPlanXml, setFloorPlanXml] = useState('');
-    const [beacons, setBeacons] = useState<any[]>([]);
-    const [museum, setMuseum] = useState<any>(null);
+    const [beacons, setBeacons] = useState<BeaconDto[]>([]);
+    const [museum, setMuseum] = useState<MuseumDto>();
+    const [artifacts, setArtifacts] = useState<ArtifactDtoIn[]>([]);
     const [museumId, setMuseumId] = useState<{ id: number, roomNumber: Array<number> } | null>(null);
 
     useEffect(() => {
@@ -76,6 +78,17 @@ export default function IndoorMap() {
                 Toast.show(t('error.MuseumLoad'), Toast.LONG);
             });
     }, []);
+
+
+    useProximitySpeechAI(
+        positionReck ? { x: positionReck.x, y: positionReck.y } : undefined,
+        artifacts,
+        i18n.language.startsWith('hu')
+            ? 'hu-hu'
+            : i18n.language.startsWith('ro')
+                ? 'ro-ro'
+                : 'en-us'
+    );
 
     useEffect(() => {
         if (!museumId) return;
@@ -96,7 +109,8 @@ export default function IndoorMap() {
                     setMuseum(museums[0]);
 
                     if (museums[0].floorPlan) {
-                        let decoded = base64.decode(museums[0].floorPlan)
+                        let decoded = base64
+                            .decode(museums[0].floorPlan)
                             .replace(/<\?xml.*?\?>\s*/gi, '')
                             .replace(/<!DOCTYPE.*?>\s*/gi, '')
                             .trim();
@@ -115,6 +129,12 @@ export default function IndoorMap() {
                     subscription = beaconEvents?.addListener("onBeaconsDetected", () => { });
                 } else {
                     Toast.show(t('error.BeaconLoad'), Toast.SHORT);
+                }
+                const artifacts: ArtifactDtoIn[] = await getArtifacts(museumId?.id);
+                if (artifacts && artifacts.length > 0) {
+                    setArtifacts(artifacts);
+                } else {
+                    Toast.show(t('error.ArtifactsLoad'), Toast.LONG);
                 }
             } catch (err) {
                 Toast.show(t('error.MapLoad') + err, Toast.LONG);
@@ -174,6 +194,7 @@ export default function IndoorMap() {
                         <OverlayPoints
                             beacons={beacons}
                             rooms={[]}
+                            artifacts={artifacts}
                             user={positionReck ? { x: positionReck.x, y: positionReck.y } : undefined}
                             mapWidthMeters={museum.floorPlanWidth}
                             mapHeightMeters={museum.floorPlanHeight}

@@ -19,7 +19,6 @@ export const getQuestions = async (
 
         const response = await apiClient.get<QuestionaireDto[]>(ENDPOINTS.questions, { params });
 
-        console.log('Questions API response:', response.data);
         return response.data;
     } catch (error: any) {
         errorHandler(error);
