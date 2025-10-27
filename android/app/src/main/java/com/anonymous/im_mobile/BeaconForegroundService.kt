@@ -4,8 +4,10 @@ import android.app.*
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.os.Build
 import android.os.IBinder
 import android.view.View
+import androidx.annotation.RequiresApi
 import com.facebook.react.bridge.*
 import com.facebook.react.modules.core.DeviceEventManagerModule
 import org.altbeacon.beacon.*
@@ -35,6 +37,7 @@ class BeaconForegroundService : Service(), BeaconConsumer {
         createNotificationChannel()
     }
 
+    @RequiresApi(Build.VERSION_CODES.Q)
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
 
         if (intent?.action == "STOP") {
@@ -58,7 +61,7 @@ class BeaconForegroundService : Service(), BeaconConsumer {
     }
 
     private fun createNotificationChannel() {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 
             val channelId = "beacon_scan_channel"
             val channelName = "Beacon Scanning"
@@ -69,28 +72,21 @@ class BeaconForegroundService : Service(), BeaconConsumer {
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.Q)
     private fun startForegroundNotification() {
         val channelId = "beacon_scan_channel"
         val notification =
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                            Notification.Builder(this, channelId)
-                        } else {
-                            Notification.Builder(this)
-                        }
-                        .setContentTitle("Beacon Scanning")
+                Notification.Builder(this, channelId)
+                    .setContentTitle("Beacon Scanning")
                         .setContentText("Scanning for beacons in the background")
                         .setSmallIcon(R.drawable.ic_beacon_notification)
                         .setCategory(Notification.CATEGORY_SERVICE)
                         .setOngoing(true)
-                        .setVisibility(View.VISIBLE)
+                        .setVisibility(Notification.VISIBILITY_PRIVATE)
                         .build()
 
         try {
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
-            } else {
-                startForeground(1, notification)
-            }
+            startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
         } catch (e: Exception) {
             sendErrorEvent("FOREGROUND_ERROR", "Failed to start foreground: ${e.message}")
         }

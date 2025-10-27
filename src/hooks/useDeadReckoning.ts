@@ -2,8 +2,8 @@ import { Accelerometer, Gyroscope, Magnetometer } from "expo-sensors";
 import { useEffect, useRef, useState } from "react";
 import { createBandPassFilter, toMag } from "../utils/deadReckoningFunctions";
 
-export function useDeadReckoning(initialPos = { x: 3.75, y: 0.3 }) {
-    const [position, setPosition] = useState<{ x: number; y: number }>(initialPos);
+export function useDeadReckoning(initialPos: { x: number, y: number } | null) {
+    const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
     const [heading, setHeading] = useState(180);
 
     const accelWindow = useRef<number[]>([]);
@@ -22,6 +22,10 @@ export function useDeadReckoning(initialPos = { x: 3.75, y: 0.3 }) {
     const alpha = 0.9;
 
     useEffect(() => {
+        if (!initialPos) return;
+
+        setPosition(initialPos);
+
         Accelerometer.setUpdateInterval(20);
         const stepScale = 0.95;
 
@@ -66,17 +70,19 @@ export function useDeadReckoning(initialPos = { x: 3.75, y: 0.3 }) {
                     dynamicStepLength = Math.min(Math.max(dynamicStepLength, 0.4), 1.0);
 
                     const headingRad = ((heading - 90) * Math.PI) / 180;
-                    setPosition((pos) => ({
-                        x: pos.x - (dynamicStepLength ? dynamicStepLength : 0) * Math.cos(headingRad),
-                        y: pos.y + (dynamicStepLength ? dynamicStepLength : 0) * Math.sin(headingRad),
-                    }));
+                    setPosition((pos) => (
+                        pos ? {
+                            x: pos.x - (dynamicStepLength ? dynamicStepLength : 0) * Math.cos(headingRad),
+                            y: pos.y + (dynamicStepLength ? dynamicStepLength : 0) * Math.sin(headingRad),
+                        } : initialPos
+                    ));
                 }
             }
             lastFiltered.current = filteredValue;
         });
 
         return () => sub.remove();
-    }, [heading]);
+    }, [initialPos, heading]);
 
     useEffect(() => {
         let samples: number[] = [];
@@ -85,7 +91,6 @@ export function useDeadReckoning(initialPos = { x: 3.75, y: 0.3 }) {
             if (samples.length >= 200) {
                 gyroBias.current = samples.reduce((a, b) => a + b, 0) / samples.length;
                 calibSub.remove();
-                console.log(`Gyro bias calibrated: ${gyroBias.current}`);
             }
         });
         return () => calibSub.remove();

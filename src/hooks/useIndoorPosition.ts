@@ -41,7 +41,7 @@ export function useIndoorPosition() {
         async function fetchBeaconMeta() {
             try {
                 const response: any = await beaconService.getBeacons();
-                const metaData = (response.data || []).map((b: any) => ({
+                const metaData = (response || []).map((b: any) => ({
                     id: b.id,
                     uuid: b.uuid,
                     major: b.major,
@@ -72,6 +72,7 @@ export function useIndoorPosition() {
                     return { x: meta.x, y: meta.y, r: b.distance };
                 })
                 .filter((b: any) => b !== null);
+
 
             detected.forEach((beacon: { x: any; y: any; r: any; }) => {
                 const index = lastBeacons.current.findIndex(
