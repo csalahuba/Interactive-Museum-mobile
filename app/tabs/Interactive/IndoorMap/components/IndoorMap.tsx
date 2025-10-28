@@ -72,9 +72,11 @@ export default function IndoorMap() {
         }
     }, [positionTril, reckInit]);
 
-    if (positionReck && positionTril) {
-        setTruePosition(fusePositions(positionTril, 0.5, positionReck, 0.55));
-    }
+    useEffect(() => {
+        if (positionReck && positionTril) {
+            setTruePosition(fusePositions(positionTril, 0.2, positionReck, 0.9));
+        }
+    }, [positionReck, positionTril]);
 
     const [loading, setLoading] = useState(true);
     const [floorPlanXml, setFloorPlanXml] = useState('');
