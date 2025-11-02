@@ -49,7 +49,6 @@ export default function DefaultDetails() {
         const fetchMuseum = async () => {
             try {
                 const response: MuseumDto[] = await getMuseums(museumId);
-
                 if (!response || response.length === 0) {
                     const pathUrl = `${ENDPOINTS.museum}/${museumId}`;
                     const pathResponse = await apiClient.get<MuseumDto>(pathUrl);

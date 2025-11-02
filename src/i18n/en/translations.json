@@ -76,7 +76,9 @@
         "IndoorMap": "Indoor map",
         "ScanningIsActive": "Scanning is active",
         "Loading": "Loading...",
-        "noFloorPlan": "Can't find any valid map or map size!"
+        "noFloorPlan": "Can't find any valid map or map size!",
+        "unableToLoadTTS": "Unable to load TTS audio!",
+        "ttsError": "TTS error: "
     },
     "error": {
         "MuseumLoad": "Can't load museum!",

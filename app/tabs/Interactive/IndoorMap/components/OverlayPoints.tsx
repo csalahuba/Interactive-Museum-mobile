@@ -1,17 +1,5 @@
-import React from 'react';
+import { ArtifactDtoIn, BeaconDto } from '@/src/api/types';
 import { Circle, Text } from 'react-native-svg';
-
-type Beacon = {
-    id: number;
-    uuid: string;
-    major: number;
-    minor: number;
-    rssi: number;
-    distance: number;
-    lastSeen: number;
-    coordinateX: number;
-    coordinateY: number;
-};
 
 type Room = {
     id: string | number;
@@ -25,9 +13,12 @@ type User = {
     y: number;
 };
 
+
+
 type OverlayPointsProps = {
-    beacons: Beacon[];
+    beacons: BeaconDto[];
     rooms: Room[];
+    artifacts: ArtifactDtoIn[];
     user?: User;
     mapWidthMeters: number;
     mapHeightMeters: number;
@@ -55,6 +46,7 @@ function meterToSvgCoords(
 export default function OverlayPoints({
     beacons,
     rooms,
+    artifacts,
     user,
     mapWidthMeters,
     mapHeightMeters,
@@ -108,6 +100,28 @@ export default function OverlayPoints({
                     );
                 })
             }
+            {artifacts.map((artifact) => {
+                const { svgX, svgY } = meterToSvgCoords(
+                    artifact.coordinateX,
+                    artifact.coordinateY,
+                    mapWidthMeters,
+                    mapHeightMeters,
+                    svgWidth,
+                    svgHeight
+                );
+                return (
+                    <Circle
+                        key={`artifact-${artifact.id}`}
+                        cx={svgX}
+                        cy={svgY}
+                        r={6}
+                        fill="purple"
+                        stroke="white"
+                        strokeWidth={1}
+                        opacity={0.9}
+                    />
+                );
+            })}
             {user && (() => {
                 const { svgX, svgY } = meterToSvgCoords(
                     user.x,
