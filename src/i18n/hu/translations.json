@@ -40,7 +40,11 @@
         "Prev": "Előző",
         "Next": "Következő",
         "Search": "Múzeum keresés",
-        "Header": "Múzeumok"
+        "Header": "Múzeumok",
+        "Loading": "Betöltés...",
+        "NoMuseum": "Nem lehet betölteni a múzeumokat!",
+        "NoPermission": "Hely adatokhoz való hozzáférés megtagadva!",
+        "NoSelectedMuseum": "Nincs kiválasztott múzeum!"
     },
     "museumInfo": {
         "Header": "Múzeum információ",

@@ -54,7 +54,7 @@ export default function RootLayout() {
         const msm = await AsyncStorage.getItem(MUSEUM_KEY);
         const museumId = msm ? JSON.parse(msm) : 1;
 
-        const response: MuseumDto[] = await getMuseums(museumId);
+        const response: MuseumDto[] = await getMuseums(museumId.id);
         if (response && response.length > 0) {
           setMuseum(response[0]);
         } else {

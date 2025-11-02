@@ -35,7 +35,11 @@
         "Prev": "Previous",
         "Next": "Next",
         "Search": "Search museum",
-        "Header": "Museums"
+        "Header": "Museums",
+        "Loading": "Loading...",
+        "NoMuseum": "Can't load museums!",
+        "NoPermission": "Permission to access location was denied",
+        "NoSelectedMuseum": "No museum selected!"
     },
     "museumInfo": {
         "Header": "Museum information",
