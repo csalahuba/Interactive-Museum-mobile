@@ -3,15 +3,15 @@ import { NativeEventEmitter, NativeModules } from 'react-native';
 import beaconService from '../api/services/beaconService';
 import { KalmanFilter } from '../utils/KalmanFilter';
 
-const MAX_DISTANCE = 15;
+const MAX_DISTANCE = 30;
 const MIN_BEACONS_FOR_POSITION = 3;
 
 function weightedCentroid(beacons: any[]) {
     if (beacons.length === 0) return null;
 
-    const WEIGHT_EXPONENT = 1.5;
+    const WEIGHT_EXPONENT = 1.3;
     const MIN_DISTANCE = 1.0;
-    const MAX_WEIGHT = 10;
+    const MAX_WEIGHT = 9;
 
     let totalWeight = 0;
     let x = 0;
@@ -34,8 +34,8 @@ export function useIndoorPosition() {
     const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
     const [beaconMeta, setBeaconMeta] = useState<any[]>([]);
     const lastBeacons = useRef<any[]>([]);
-    const kalmanX = useRef(new KalmanFilter({ R: 1, Q: 3 }));
-    const kalmanY = useRef(new KalmanFilter({ R: 1, Q: 3 }));
+    const kalmanX = useRef(new KalmanFilter({ R: 0.75, Q: 2 }));
+    const kalmanY = useRef(new KalmanFilter({ R: 0.75, Q: 2 }));
 
     useEffect(() => {
         async function fetchBeaconMeta() {

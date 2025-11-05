@@ -70,8 +70,8 @@ export type QuestionaireDto = {
 
 export type MuseumDto = {
     id: number;
-    museumName: Array<{ lang: string; text: string }>;
-    museumDescription: Array<{ lang: string; text: string }>;
+    museumName: Array<MultiLanguage>;
+    museumDescription: Array<MultiLanguage>;
     museumImages: string[];
     roomNumber: number[];
     latitude: number;
