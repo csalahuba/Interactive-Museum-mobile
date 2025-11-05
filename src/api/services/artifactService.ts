@@ -8,12 +8,12 @@ import {
     BeaconDto
 } from '../types';
 
-export const getArtifacts = async (museumId?: number, artifactId?: number, museumName?: string, artifactName?: string, floor?: number, room?: number, labels?: Array<string>, beacon?: number): Promise<ArtifactDtoOut[]> => {
+export const getArtifacts = async (museumId?: number, artifactId?: number, museumName?: string, artifactName?: string, floor?: number, room?: number, labels?: Array<string>, beacon?: number): Promise<ArtifactDtoIn[]> => {
     try {
         const response = await apiClient.get(ENDPOINTS.artifact, {
             params: { museumId, artifactId, museumName, artifactName, floor, room, labels, beacon }
         });
-        return response.data as ArtifactDtoOut[];
+        return response.data as ArtifactDtoIn[];
     } catch (error) {
         errorHandler(error);
         throw error;

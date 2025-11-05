@@ -40,7 +40,11 @@
         "Prev": "Előző",
         "Next": "Következő",
         "Search": "Múzeum keresés",
-        "Header": "Múzeumok"
+        "Header": "Múzeumok",
+        "Loading": "Betöltés...",
+        "NoMuseum": "Nem lehet betölteni a múzeumokat!",
+        "NoPermission": "Hely adatokhoz való hozzáférés megtagadva!",
+        "NoSelectedMuseum": "Nincs kiválasztott múzeum!"
     },
     "museumInfo": {
         "Header": "Múzeum információ",
@@ -77,7 +81,9 @@
         "IndoorMap": "Belső térkép",
         "ScanningIsActive": "A szkennelés aktív",
         "Loading": "Betöltés...",
-        "noFloorPlan": "Nincs érvényes térkép vagy méret!"
+        "noFloorPlan": "Nincs érvényes térkép vagy méret!",
+        "unableToLoadTTS": "Nem lehet betölteni a TTS hangot!",
+        "ttsError": "TTS hiba: "
     },
     "error": {
         "MuseumLoad": "Nem lehet betölteni a múzeumokat!",

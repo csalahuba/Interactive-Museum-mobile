@@ -7,46 +7,47 @@ export type BeaconDto = {
     txPower?: number,
     powerFromOneMeter?: number,
     label: string,
-    CoordinateX: number,
-    CoordinateY: number
+    coordinateX: number,
+    coordinateY: number
 };
 
 export type Beacons = {
-    Id: number,
-    UUID: string,
-    Major: number,
-    Minor: number,
-    TxPower?: number,
-    PowerFromOneMeter?: number,
-    Label: string,
-    CoordinateX: number,
-    CoordinateY: number
+    id: number,
+    uuid: string,
+    major: number,
+    minor: number,
+    txPower?: number,
+    powerFromOneMeter?: number,
+    label: string,
+    coordinateX: number,
+    coordinateY: number
 };
 
 export type ArtifactDtoIn = {
-    Id: number,
-    Floor: number,
-    Room: number,
-    ArtifactName: Array<{ lang: string, text: string }>,
-    ShortArtifactDescription: Array<{ lang: string, text: string }>
-    ArtifactDescription: Array<{ lang: string, text: string }>,
-    ArtifactImage: number,
-    Labels: Array<Array<{ lang: string, text: string }>>,
-    MuseumId: number,
-    Beacon?: Beacons
+    id: number;
+    floor: number;
+    room: number;
+    artifactName: Array<{ lang: string, text: string }>;
+    artifactDescription: Array<{ lang: string, text: string }>;
+    artifactImage: Array<string>;
+    labels: Array<Array<{ lang: string, text: string }>>;
+    museumId: number;
+    coordinateX: number;
+    coordinateY: number;
 };
+
 
 export type ArtifactDtoOut = {
     id: number,
     floor: number,
     room: number,
     artifactName: Array<{ lang: string, text: string }>,
-    shortArtifactDescription: Array<{ lang: string, text: string }>
     artifactDescription: Array<{ lang: string, text: string }>,
     artifactImage: Array<string>,
     labels: Array<Array<{ lang: string, text: string }>>,
     museumId?: number,
-    beacon?: BeaconDto
+    coordinateX: number;
+    coordinateY: number;
 };
 
 export type MultiLanguage = {
@@ -69,19 +70,19 @@ export type QuestionaireDto = {
 
 export type MuseumDto = {
     id: number;
-    museumName: Array<{ lang: string; text: string }>;
-    museumDescription: Array<{ lang: string; text: string }>;
+    museumName: Array<MultiLanguage>;
+    museumDescription: Array<MultiLanguage>;
     museumImages: string[];
-    roomNumber?: number[];
-    latitude?: number;
-    longitude?: number;
-    floorPlan?: string;
-    floorPlanWidth?: number;
-    floorPlanHeight?: number;
-    floorPlanWidthSvg?: number;
-    floorPlanHeightSvg?: number;
-    artifacts?: Array<ArtifactDtoOut>;
-    beacons?: Array<BeaconDto>;
+    roomNumber: number[];
+    latitude: number;
+    longitude: number;
+    floorPlan: string;
+    floorPlanWidth: number;
+    floorPlanHeight: number;
+    floorPlanWidthSvg: number;
+    floorPlanHeightSvg: number;
+    artifacts: Array<ArtifactDtoOut>;
+    beacons: Array<BeaconDto>;
 };
 
 

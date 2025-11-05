@@ -35,7 +35,11 @@
         "Prev": "Anterior",
         "Next": "Următor",
         "Search": "Caută muzeu",
-        "Header": "Muzee"
+        "Header": "Muzee",
+        "Loading": "Încărcare...",
+        "NoMuseum": "Nu s-a putut încărca muzee!",
+        "NoPermission": "Nu avem permisiune pentru datele de locaţie!",
+        "NoSelectedMuseum": "Nu a fost selectat niciun muzeu!"
     },
     "museumInfo": {
         "Header": "Informații despre muzeul",
@@ -72,7 +76,9 @@
         "IndoorMap": "Hartă de interior",
         "ScanningIsActive": "Scanarea este activă",
         "Loading": "Încărcare...",
-        "noFloorPlan": "Nicio hartă sau dimensiune validă!"
+        "noFloorPlan": "Nicio hartă sau dimensiune validă!",
+        "unableToLoadTTS": "Nu se poate încărca audio TTS!",
+        "ttsError": "Eroare TTS: "
     },
     "error": {
         "MuseumLoad": "Nu s-a putut încărca muzeul!",

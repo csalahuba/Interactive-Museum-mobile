@@ -32,7 +32,7 @@ export default function DefaultDetails() {
                 const msm = await AsyncStorage.getItem(MUSEUM_KEY);
                 if (msm) {
                     const parsedId = JSON.parse(msm);
-                    setMuseumId(parsedId);
+                    setMuseumId(parsedId.id);
                 }
             } catch {
                 Toast.show(t('museumInfo.CantLoadMuseum'), Toast.LONG);
@@ -49,7 +49,6 @@ export default function DefaultDetails() {
         const fetchMuseum = async () => {
             try {
                 const response: MuseumDto[] = await getMuseums(museumId);
-
                 if (!response || response.length === 0) {
                     const pathUrl = `${ENDPOINTS.museum}/${museumId}`;
                     const pathResponse = await apiClient.get<MuseumDto>(pathUrl);
