@@ -2,7 +2,7 @@ import { Accelerometer, Gyroscope, Magnetometer } from "expo-sensors";
 import { useEffect, useRef, useState } from "react";
 import { createBandPassFilter, toMag } from "../utils/deadReckoningFunctions";
 
-export function useDeadReckoning(initialPos: { x: number, y: number } | null) {
+export function useDeadReckoning(initialPos: { x: number, y: number } | null, rotation: number) {
     const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
     const [heading, setHeading] = useState(0);
     const [isFirstPos, setIsFirstPos] = useState(true);
@@ -132,10 +132,13 @@ export function useDeadReckoning(initialPos: { x: number, y: number } | null) {
                 residualGyroBias.current = BIAS_ALPHA * correctedZ.current + (1 - BIAS_ALPHA) * residualGyroBias.current;
 
                 const zaruAlpha = 0.7;
-                const fused = zaruAlpha * integratedHeading.current + (1 - zaruAlpha) * magnetHeading.current;
+                let fused = zaruAlpha * integratedHeading.current + (1 - zaruAlpha) * magnetHeading.current;
+                fused = (fused + rotation) % 360;
+                console.log(fused);
                 setHeading(fused);
             } else {
-                const fused = dynamicAlpha * integratedHeading.current + (1 - dynamicAlpha) * magnetHeading.current;
+                let fused = dynamicAlpha * integratedHeading.current + (1 - dynamicAlpha) * magnetHeading.current;
+                fused = (fused + rotation) % 360;
                 setHeading(fused);
             }
         });
