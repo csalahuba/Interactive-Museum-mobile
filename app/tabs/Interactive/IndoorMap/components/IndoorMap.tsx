@@ -63,9 +63,10 @@ export default function IndoorMap() {
     const { theme } = useTheme();
     const navigation = useNavigation();
     const positionTril = useIndoorPosition();
+    const [rotation, setRotation] = useState(0);
     const [reckInit, setReckInit] = useState<{ x: number, y: number } | null>(null);
-    const positionReck = useDeadReckoning(reckInit);
-    const [truePosition, setTruePosition] = useState({ x: 0, y: 0 });
+    const positionReck = useDeadReckoning(reckInit, rotation);
+    const [truePosition, setTruePosition] = useState({ x: 3.55, y: 0.25 });
 
     useEffect(() => {
         if (positionTril && !reckInit) {
@@ -79,12 +80,13 @@ export default function IndoorMap() {
         }
     }, [positionReck, positionTril]);
 
+
     const [loading, setLoading] = useState(true);
     const [floorPlanXml, setFloorPlanXml] = useState('');
     const [beacons, setBeacons] = useState<BeaconDto[]>([]);
     const [museum, setMuseum] = useState<MuseumDto>();
     const [artifacts, setArtifacts] = useState<ArtifactDtoIn[]>([]);
-    const [museumId, setMuseumId] = useState<{ id: number, roomNumber: Array<number> } | null>(null);
+    const [museumId, setMuseumId] = useState<{ id: number, roomNumber: Array<number>, rotation: number } | null>(null);
 
     useEffect(() => {
         AsyncStorage.getItem(MUSEUM_KEY)
@@ -109,6 +111,8 @@ export default function IndoorMap() {
 
     useEffect(() => {
         if (!museumId) return;
+
+        setRotation(museumId.rotation);
 
         let subscription: EmitterSubscription | undefined;
         async function init() {

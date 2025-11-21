@@ -81,7 +81,7 @@ export default function StreetMap() {
 
         await AsyncStorage.setItem(
             MUSEUM_KEY,
-            JSON.stringify({ id: museum.id, roomNumbers: museum.roomNumbers })
+            JSON.stringify({ id: museum.id, roomNumbers: museum.roomNumbers, rotation: museum.floorPlanRotation })
         );
 
         setTimeout(() => {

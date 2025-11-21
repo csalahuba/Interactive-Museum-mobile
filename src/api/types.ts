@@ -81,8 +81,8 @@ export type MuseumDto = {
     floorPlanHeight: number;
     floorPlanWidthSvg: number;
     floorPlanHeightSvg: number;
-    artifacts: Array<ArtifactDtoOut>;
-    beacons: Array<BeaconDto>;
+    floorPlanRotation: number;
+    isInteractive: boolean;
 };
 
 
