@@ -29,6 +29,9 @@ export default function StreetMap() {
     const [location, setLocation] = useState<Location.LocationObject | null>(null);
     const [isNavigating, setIsNavigating] = useState(false);
     const mapRef = useRef<MapView>(null);
+    const markersReadyRef = useRef(false);
+    const isProcessingRef = useRef(false);
+    const blockMapMutationsRef = useRef(false);
 
     const [region, setRegion] = useState({
         latitude: location?.coords.latitude ?? 46.539621,
@@ -71,24 +74,34 @@ export default function StreetMap() {
     };
 
     const handleMarkerPress = async (museum: any) => {
-        if (isNavigating) return;
+        // Guard: do nothing if already processing
+        if (isProcessingRef.current) return;
+        // Immediately block subsequent presses and map mutations
+        isProcessingRef.current = true;
+        blockMapMutationsRef.current = true;
+        if (isNavigating || !markersReadyRef.current) {
+            isProcessingRef.current = false;
+            blockMapMutationsRef.current = false;
+            return;
+        }
 
-        setIsNavigating(true);
+        // Defer state change until after current native press finishes
+        requestAnimationFrame(() => setIsNavigating(true));
 
-        setMuseumData([]);
-
-        mapRef.current?.animateCamera({ pitch: 0, heading: 0, zoom: 17 }, { duration: 0 });
-
-        await AsyncStorage.setItem(
-            MUSEUM_KEY,
-            JSON.stringify({ id: museum.id, roomNumbers: museum.roomNumbers, rotation: museum.floorPlanRotation })
-        );
-
-        setTimeout(() => {
-            InteractionManager.runAfterInteractions(() => {
-                router.push('/MuseumInfo');
+        try {
+            await new Promise<void>((resolve) => {
+                InteractionManager.runAfterInteractions(() => resolve());
             });
-        }, 200);
+            await AsyncStorage.setItem(
+                MUSEUM_KEY,
+                JSON.stringify({ id: museum.id, roomNumbers: museum.roomNumbers, rotation: museum.floorPlanRotation })
+            );
+            router.push('/MuseumInfo');
+        } catch (error) {
+            setIsNavigating(false);
+            isProcessingRef.current = false;
+            blockMapMutationsRef.current = false;
+        }
     };
 
 
@@ -147,6 +160,25 @@ export default function StreetMap() {
         };
     }, []);
 
+    useEffect(() => {
+        setIsNavigating(false);
+        markersReadyRef.current = false;
+        isProcessingRef.current = false;
+        blockMapMutationsRef.current = false;
+
+        return () => { };
+    }, []);
+
+    useEffect(() => {
+        if (museumData.length > 0 && !markersReadyRef.current) {
+            const timer = setTimeout(() => {
+                markersReadyRef.current = true;
+            }, 1500);
+
+            return () => clearTimeout(timer);
+        }
+    }, [museumData]);
+
 
     return (
         <SafeAreaView style={streetMapStyle(theme).container}>
@@ -160,34 +192,29 @@ export default function StreetMap() {
                 pointerEvents={isNavigating ? 'none' : 'auto'}
                 customMapStyle={(mode == 'light' || (mode == 'system' && theme.border.val == '#000000')) ? mapStyleLight : mapStyleDark}
                 onRegionChangeComplete={(newRegion) => {
+                    if (isNavigating || blockMapMutationsRef.current) return;
                     if (hasRegionChangedSignificantly(region, newRegion)) {
                         setRegion(newRegion);
                     }
                 }}
-                onPress={() => {
-                    if (museumData[museumIndex]) {
-                        handleMarkerPress(museumData[museumIndex]);
-                    } else {
-                        Toast.show(t('streetMap.NoSelectedMuseum'), Toast.LONG);
-                    }
-                }}
             >
-                {region.latitudeDelta < 0.05 && museumData ? museumData.map((museum: any) => (
+                {region.latitudeDelta < 0.05 && museumData && museumData.length > 0 && museumData.map((museum: any) => (
                     <Marker
                         key={museum.id}
                         coordinate={{
                             latitude: museum.latitude,
                             longitude: museum.longitude,
                         }}
+                        tracksViewChanges={!markersReadyRef.current}
                         onPress={(e) => {
-                            e.stopPropagation();
+                            e.stopPropagation?.();
+                            if (isProcessingRef.current || !markersReadyRef.current || isNavigating || blockMapMutationsRef.current) return;
+                            handleMarkerPress(museum);
                         }}
                     >
                         <MyMarker museum={museum} />
                     </Marker>
-
-
-                )) : null}
+                ))}
             </MapView>
             <MyTextInput
                 placeholder={t('streetMap.Search')}
