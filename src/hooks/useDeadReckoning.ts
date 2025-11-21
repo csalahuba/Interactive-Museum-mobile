@@ -134,7 +134,6 @@ export function useDeadReckoning(initialPos: { x: number, y: number } | null, ro
                 const zaruAlpha = 0.7;
                 let fused = zaruAlpha * integratedHeading.current + (1 - zaruAlpha) * magnetHeading.current;
                 fused = (fused + rotation) % 360;
-                console.log(fused);
                 setHeading(fused);
             } else {
                 let fused = dynamicAlpha * integratedHeading.current + (1 - dynamicAlpha) * magnetHeading.current;
