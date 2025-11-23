@@ -36,7 +36,7 @@ export default function ArtifactList() {
           setMuseum(JSON.parse(mus));
         setLoad(false);
       })
-      .catch((e) => {
+      .catch(() => {
         Toast.show(t('artifactList.CantLoadMuseum'), Toast.LONG);
       });
   }, []);

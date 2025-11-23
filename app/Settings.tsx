@@ -26,7 +26,7 @@ export default function Settings() {
                     setLang(lang);
                 }
             })
-            .catch((e) => {
+            .catch(() => {
                 Toast.show(t('settings.LangDetectFail'), Toast.LONG);
             });
     }, []);

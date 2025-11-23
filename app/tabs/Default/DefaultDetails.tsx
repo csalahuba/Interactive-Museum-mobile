@@ -31,7 +31,7 @@ export default function DefaultDetails() {
                 if (atf) {
                     setArtifactId(JSON.parse(atf));
                 }
-            } catch (e) {
+            } catch {
                 Toast.show(t('defaultDetails.CantLoadArtifacts'), Toast.LONG);
             }
         };
@@ -54,7 +54,7 @@ export default function DefaultDetails() {
                     setDetail(detail);
                     setShortDetail(shortDetail);
                 }
-            } catch (e) {
+            } catch {
                 Toast.show(t('defaultDetails.CantLoadArtifacts'), Toast.LONG);
             }
         };
