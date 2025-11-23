@@ -1,7 +1,7 @@
 import { getArtifacts } from '@/src/api/services/artifactService';
 import { getBeacons } from '@/src/api/services/beaconService';
 import { getMuseums } from '@/src/api/services/museumService';
-import { ArtifactDtoIn, BeaconDto, MuseumDto } from '@/src/api/types';
+import { ArtifactDto, BeaconDto, MuseumDto } from '@/src/api/types';
 import MyText from '@/src/components/MyText';
 import indoorMapStyle from '@/src/designs/styles/indoorMapStyle';
 import { useDeadReckoning } from '@/src/hooks/useDeadReckoning';
@@ -85,7 +85,7 @@ export default function IndoorMap() {
     const [floorPlanXml, setFloorPlanXml] = useState('');
     const [beacons, setBeacons] = useState<BeaconDto[]>([]);
     const [museum, setMuseum] = useState<MuseumDto>();
-    const [artifacts, setArtifacts] = useState<ArtifactDtoIn[]>([]);
+    const [artifacts, setArtifacts] = useState<ArtifactDto[]>([]);
     const [museumId, setMuseumId] = useState<{ id: number, roomNumber: Array<number>, rotation: number } | null>(null);
 
     useEffect(() => {
@@ -131,7 +131,7 @@ export default function IndoorMap() {
 
                     if (museums[0].floorPlan) {
                         let decoded = base64
-                            .decode(museums[0].floorPlan)
+                            .decode(museums[0].floorPlan[0])
                             .replace(/<\?xml.*?\?>\s*/gi, '')
                             .replace(/<!DOCTYPE.*?>\s*/gi, '')
                             .trim();
@@ -151,7 +151,7 @@ export default function IndoorMap() {
                 } else {
                     Toast.show(t('error.BeaconLoad'), Toast.SHORT);
                 }
-                const artifacts: ArtifactDtoIn[] = await getArtifacts(museumId?.id);
+                const artifacts: ArtifactDto[] = await getArtifacts(museumId?.id);
                 if (artifacts && artifacts.length > 0) {
                     setArtifacts(artifacts);
                 } else {
@@ -199,28 +199,28 @@ export default function IndoorMap() {
     return (
         <View style={indoorMapStyle(theme).map}>
             <SvgPanZoom
-                canvasWidth={museum.floorPlanWidthSvg}
-                canvasHeight={museum.floorPlanHeightSvg}
+                canvasWidth={museum.floorPlanWidthSvg[0]}
+                canvasHeight={museum.floorPlanHeightSvg[0]}
                 minScale={0.1}
                 maxScale={5}
                 initialScale={1}
             >
-                <Svg width={museum.floorPlanWidthSvg} height={museum.floorPlanHeightSvg}>
+                <Svg width={museum.floorPlanWidthSvg[0]} height={museum.floorPlanHeightSvg[0]}>
                     <G>
                         <SvgXml
                             xml={floorPlanXml}
-                            width={museum.floorPlanWidthSvg}
-                            height={museum.floorPlanHeightSvg}
+                            width={museum.floorPlanWidthSvg[0]}
+                            height={museum.floorPlanHeightSvg[0]}
                         />
                         <OverlayPoints
                             beacons={beacons}
                             rooms={[]}
                             artifacts={artifacts}
                             user={truePosition ? { x: truePosition.x, y: truePosition.y } : undefined}
-                            mapWidthMeters={museum.floorPlanWidth}
-                            mapHeightMeters={museum.floorPlanHeight}
-                            svgWidth={museum.floorPlanWidthSvg}
-                            svgHeight={museum.floorPlanHeightSvg}
+                            mapWidthMeters={museum.floorPlanWidth[0]}
+                            mapHeightMeters={museum.floorPlanHeight[0]}
+                            svgWidth={museum.floorPlanWidthSvg[0]}
+                            svgHeight={museum.floorPlanHeightSvg[0]}
                         />
                     </G>
                 </Svg>

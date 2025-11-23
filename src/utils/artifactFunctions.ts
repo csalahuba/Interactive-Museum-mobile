@@ -16,8 +16,8 @@ export function getArtifactDetailText(artifact: any, lang: string, fallback: str
 
 export function getArtifactShortText(artifact: any, lang: string, fallback: string = 'EN') {
     return (
-        artifact.shortArtifactDescription.find((e: any) => e.lang === lang)?.text ||
-        artifact.shortArtifactDescription.find((e: any) => e.lang === fallback)?.text ||
+        artifact.artifactDescription.find((e: any) => e.lang === lang)?.text.slice(0, 40) + '...' ||
+        artifact.artifactDescription.find((e: any) => e.lang === fallback)?.text.slice(0, 40) + '...' ||
         ''
     );
 }

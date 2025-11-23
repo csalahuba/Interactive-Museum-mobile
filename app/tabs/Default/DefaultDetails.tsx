@@ -1,5 +1,5 @@
 import { getArtifacts } from '@/src/api/services/artifactService';
-import { ArtifactDtoOut } from '@/src/api/types';
+import { ArtifactDto } from '@/src/api/types';
 import MyButton from '@/src/components/MyButton';
 import MyText from '@/src/components/MyText';
 import artifactDetailStyle from '@/src/designs/styles/artifactDetailStyle';
@@ -19,8 +19,8 @@ export default function DefaultDetails() {
     const [artifact, setArtifact] = useState<any | null>(null);
     const [more, setMore] = useState(false);
     const { theme } = useTheme();
-    const [details, setDetail] = useState();
-    const [shortDetails, setShortDetail] = useState();
+    const [details, setDetail] = useState<string>('');
+    const [shortDetails, setShortDetail] = useState<string>('');
 
     const lang = i18n.language.toUpperCase();
 
@@ -32,7 +32,7 @@ export default function DefaultDetails() {
                     setArtifactId(JSON.parse(atf));
                 }
             } catch (e) {
-                Toast.show('Can\'t load artifactId:' + e, Toast.LONG);
+                Toast.show(t('defaultDetails.CantLoadArtifacts'), Toast.LONG);
             }
         };
 
@@ -44,7 +44,7 @@ export default function DefaultDetails() {
 
         const fetchArtifact = async () => {
             try {
-                const artifacts: ArtifactDtoOut[] = await getArtifacts(undefined, artifactId);
+                const artifacts: ArtifactDto[] = await getArtifacts(undefined, artifactId);
                 if (artifacts.length > 0) {
                     setArtifact(artifacts[0]);
                     const detail = getArtifactDetailText(artifacts[0], lang);
@@ -55,7 +55,7 @@ export default function DefaultDetails() {
                     setShortDetail(shortDetail);
                 }
             } catch (e) {
-                console.log('Can\'t load artifact!' + e);
+                Toast.show(t('defaultDetails.CantLoadArtifacts'), Toast.LONG);
             }
         };
 
@@ -66,11 +66,13 @@ export default function DefaultDetails() {
     return (
         <ScrollView>
             <ScrollView horizontal style={artifactDetailStyle(theme).ImageScroll}>
-                {artifact ? artifact.artifactImages.map((image: any, index: number) => (<Image
-                    key={index}
-                    source={{ uri: `data:image/jpeg;base64,${image}` }}
-                    style={artifactDetailStyle(theme).Image}
-                />)) : null}
+                {artifact ? artifact.artifactImages.map((image: any, index: number) => (
+                    <Image
+                        key={index}
+                        source={{ uri: `data:image/jpeg;base64,${image}` }}
+                        style={artifactDetailStyle(theme).Image}
+                    />
+                )) : null}
             </ScrollView>
             <View style={artifactDetailStyle(theme).ImageScroll}>
                 {artifact ? (!more ? <MyText>{shortDetails}</MyText> : <MyText>{details}</MyText>) : null}

@@ -4,11 +4,10 @@ export type BeaconDto = {
     uuid: string,
     major: number,
     minor: number,
-    txPower?: number,
-    powerFromOneMeter?: number,
     label: string,
     coordinateX: number,
-    coordinateY: number
+    coordinateY: number,
+    roomNr: number
 };
 
 export type Beacons = {
@@ -16,36 +15,21 @@ export type Beacons = {
     uuid: string,
     major: number,
     minor: number,
-    txPower?: number,
-    powerFromOneMeter?: number,
     label: string,
     coordinateX: number,
-    coordinateY: number
+    coordinateY: number,
+    roomNr: number
 };
 
-export type ArtifactDtoIn = {
+export type ArtifactDto = {
     id: number;
     floor: number;
     room: number;
-    artifactName: Array<{ lang: string, text: string }>;
-    artifactDescription: Array<{ lang: string, text: string }>;
+    artifactName: Array<MultiLanguage>;
+    artifactDescription: Array<MultiLanguage>;
     artifactImage: Array<string>;
-    labels: Array<Array<{ lang: string, text: string }>>;
+    labels: Array<LabelType>;
     museumId: number;
-    coordinateX: number;
-    coordinateY: number;
-};
-
-
-export type ArtifactDtoOut = {
-    id: number,
-    floor: number,
-    room: number,
-    artifactName: Array<{ lang: string, text: string }>,
-    artifactDescription: Array<{ lang: string, text: string }>,
-    artifactImage: Array<string>,
-    labels: Array<Array<{ lang: string, text: string }>>,
-    museumId?: number,
     coordinateX: number;
     coordinateY: number;
 };
@@ -72,26 +56,41 @@ export type MuseumDto = {
     id: number;
     museumName: Array<MultiLanguage>;
     museumDescription: Array<MultiLanguage>;
-    museumImages: string[];
-    roomNumber: number[];
+    museumImages: Array<string>;
+    roomNumber: Array<FloorOfRooms>;
+    nrOfFloors: number;
     latitude: number;
     longitude: number;
-    floorPlan: string;
-    floorPlanWidth: number;
-    floorPlanHeight: number;
-    floorPlanWidthSvg: number;
-    floorPlanHeightSvg: number;
+    floorPlan: Array<string>;
+    floorPlanWidth: Array<number>;
+    floorPlanHeight: Array<number>;
+    floorPlanWidthSvg: Array<number>;
+    floorPlanHeightSvg: Array<number>;
     floorPlanRotation: number;
     isInteractive: boolean;
 };
 
+export type MuseumProjectionDto = {
+    id: number;
+    museumImages: string;
+    roomNumber: Array<FloorOfRooms>;
+    latitude: number;
+    longitude: number;
+    floorPlanRotation: number;
+};
 
-export type ArtifactProjectionDtoIn = {
+export type FloorOfRooms = {
+    floor: number;
+    room: number;
+};
+
+
+export type ArtifactValuationDtoIn = {
     museumId: number;
     labels: Array<LabelType>;
 };
 
-export type ArtifactProjectionDtoOut = {
+export type ArtifactValuationDtoOut = {
     ArtifactId: number;
     ArtifactName: Array<MultiLanguage>;
     Weight: number;
@@ -106,14 +105,14 @@ export type EvaluationResult = {
 type myTypes = {
     Beacons: Beacons;
     BeaconDto: BeaconDto;
-    ArtifactDtoIn: ArtifactDtoIn;
-    ArtifactDtoOut: ArtifactDtoOut;
+    ArtifactDto: ArtifactDto;
     MuseumDto: MuseumDto;
+    MuseumProjectionDto: MuseumProjectionDto;
     QuestionaireDto: QuestionaireDto;
     MultiLanguage: MultiLanguage;
     LabelType: LabelType;
-    ArtifactProjectionDtoIn: ArtifactProjectionDtoIn;
-    ArtifactProjectionDtoOut: ArtifactProjectionDtoOut;
+    ArtifactValuationDtoIn: ArtifactValuationDtoIn;
+    ArtifactValuationDtoOut: ArtifactValuationDtoOut;
     EvaluationResult: EvaluationResult;
 };
 export default myTypes;

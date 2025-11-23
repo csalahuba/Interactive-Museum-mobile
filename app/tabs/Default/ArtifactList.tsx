@@ -1,5 +1,5 @@
 import { getArtifacts } from '@/src/api/services/artifactService';
-import { ArtifactDtoOut } from '@/src/api/types';
+import { ArtifactDto } from '@/src/api/types';
 import MyCard from '@/src/components/MyCard';
 import MyText from '@/src/components/MyText';
 import artifactListStyle from '@/src/designs/styles/artifactListStyle';
@@ -21,7 +21,7 @@ export default function ArtifactList() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const [museum, setMuseum] = useState<{ id: number, roomNumbers: Array<number> } | null>(null);
-  const [artifacts, setArtifacts] = useState<ArtifactDtoOut[]>([]);
+  const [artifacts, setArtifacts] = useState<ArtifactDto[]>([]);
   const [isLoading, setLoad] = useState(true);
   const [selectedFloor, setSelectedFloor] = useState<number>();
   const { search } = useSearch();
@@ -37,14 +37,14 @@ export default function ArtifactList() {
         setLoad(false);
       })
       .catch((e) => {
-        console.error('Can\'t load museum:', e);
+        Toast.show(t('artifactList.CantLoadMuseum'), Toast.LONG);
       });
   }, []);
 
   useEffect(() => {
     if (museum != null) {
       getArtifacts(museum.id, undefined, undefined, search, selectedFloor)
-        .then((response: ArtifactDtoOut[]) => {
+        .then((response: ArtifactDto[]) => {
           if (search !== '') {
             const filteredArtifacts = response.filter((artifact: any) => {
               const text = getArtifactNameText(artifact, lang);
@@ -58,7 +58,7 @@ export default function ArtifactList() {
         })
         .catch(() => {
           setArtifacts([]);
-          Toast.show('Can\'t load artifacts!', Toast.LONG);
+          Toast.show(t('artifactList.CantLoadArtifacts'), Toast.LONG);
         });
     }
   }, [isLoading, search, selectedFloor]);

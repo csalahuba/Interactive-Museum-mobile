@@ -1,4 +1,5 @@
 import { getMuseumProjections } from '@/src/api/services/museumService';
+import { MuseumProjectionDto } from '@/src/api/types';
 import MyMarker from '@/src/components/MyMarker';
 import MyText from '@/src/components/MyText';
 import MyTextInput from '@/src/components/MyTextInput';
@@ -99,7 +100,7 @@ export default function StreetMap() {
 
         if (region.latitudeDelta < 0.05 && searchQuery === '') {
             getMuseumProjections(undefined, undefined, boundsRegion.latMin, boundsRegion.lonMin, boundsRegion.latMax, boundsRegion.lonMax)
-                .then((response) => {
+                .then((response: MuseumProjectionDto[]) => {
                     setMuseumData(response);
                 })
                 .catch(() => {
@@ -108,7 +109,7 @@ export default function StreetMap() {
                 });
         } else if (region.latitudeDelta < 0.05 && searchQuery !== '') {
             getMuseumProjections(undefined, searchQuery, boundsSearch.latMin, boundsSearch.lonMin, boundsSearch.latMax, boundsSearch.lonMax)
-                .then((response) => {
+                .then((response: MuseumProjectionDto[]) => {
                     setMuseumData(response);
                 })
                 .catch(() => {
