@@ -14,23 +14,22 @@
         "Themes": "Téma:",
         "Light": "Világos",
         "Dark": "Sötét",
-        "System": "Rendszer"
+        "System": "Rendszer",
+        "LangDetectFail": "Nem sikerült a nyelv felismerése"
     },
     "artifactList": {
         "Search": "Keresés",
-        "Floor": "Szint:",
+        "Floor": "Szint:  ",
         "AllFloors": "Összes szint",
-        "Floors": "Szint"
-    },
-    "default": {
-        "Default": "Alap",
-        "More": "Tovább",
-        "Back": "Vissza"
+        "Floors": "Szint",
+        "CantLoadMuseum": "Nem lehet betölteni a múzeumot",
+        "CantLoadArtifacts": "Nem lehet betölteni a műtárgyakat"
     },
     "defaultDetails": {
         "DefaultDetails": "Részletek",
         "Less": "Kevesebb",
-        "More": "Több"
+        "More": "Több",
+        "CantLoadArtifacts": "Nem lehet betölteni a műtárgyakat"
     },
     "tabs": {
         "Default": "Alap",
@@ -64,17 +63,18 @@
     "questionnaire": {
         "Questionnaire": "Kérdőív",
         "Back": "Vissza",
-        "Next": "Előre",
+        "Next": "Következő",
+        "Finish": "Befejezés",
         "NoQuestionsAvailable": "Nincs elérhető kérdés",
         "NoMuseumIDAvailable": "Nincs elérhető múzeum ID",
         "LoadingMuseumID...": "Múzeum ID betöltése...",
         "PleaseAnswerAllQuestions": "Kérjük, válaszoljon minden kérdésre",
         "NoSelectedMuseum": "Nincs kiválasztott múzeum",
-        "CantLoadMuseum!": "Nem lehet betölteni a múzeumot!",
-        "CantLoadQuestions!": "Nem lehet betölteni a kérdéseket!",
+        "CantLoadMuseum": "Nem lehet betölteni a múzeumot",
+        "CantLoadQuestions": "Nem lehet betölteni a kérdéseket",
         "MissingMuseumID": "Hiányzó múzeum ID",
         "EvaluatingYourAnswers": "Válaszok értékelése...",
-        "FailedToEvaluateArtifacts!": " Nem sikerült értékelni a műtárgyakat!",
+        "FailedToEvaluateArtifacts": "Nem sikerült értékelni a műtárgyakat",
         "NoMuseumDataFoundForID": "Nem található múzeum adat az ID-hez"
     },
     "indoorMap": {

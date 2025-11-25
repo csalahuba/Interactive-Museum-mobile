@@ -14,18 +14,22 @@
         "Themes": "Themes:",
         "Light": "Light",
         "Dark": "Dark",
-        "System": "System"
+        "System": "System",
+        "LangDetectFail": "Language detection failed"
     },
     "artifactList": {
         "Search": "Search",
-        "Floor": "Floor:",
+        "Floor": "Floor:  ",
         "AllFloors": "All Floors",
-        "Floors": "Floor"
+        "Floors": "Floor",
+        "CantLoadMuseum": "Can't load museum",
+        "CantLoadArtifacts": "Can't load artifacts"
     },
     "defaultDetails": {
         "DefaultDetails": "Details",
         "Less": "Less",
-        "More": "More"
+        "More": "More",
+        "CantLoadArtifacts": "Can't load artifacts"
     },
     "tabs": {
         "Default": "Default",
@@ -60,16 +64,17 @@
         "Questionnaire": "Questionnaire",
         "Back": "Back",
         "Next": "Next",
+        "Finish": "Finish",
         "NoQuestionsAvailable": "No questions available",
         "NoMuseumIDAvailable": "No museum ID available",
-        "LoadingMmuseumID...": "Loading museum ID...",
+        "LoadingMuseumID...": "Loading museum ID...",
         "PleaseAnswerAllQuestions": "Please answer all questions",
         "NoSelectedMuseum": "No selected museum",
-        "CantLoadMuseum!": "Can't load museum!",
-        "CantLoadQuestions!": "Can't load questions!",
+        "CantLoadMuseum": "Can't load museum",
+        "CantLoadQuestions": "Can't load questions",
         "MissingMuseumID": "Missing museum ID",
         "EvaluatingYourAnswers": "Evaluating your answers...",
-        "FailedToEvaluateArtifacts!": "Failed to evaluate artifacts!",
+        "FailedToEvaluateArtifacts": "Failed to evaluate artifacts",
         "NoMuseumDataFoundForID": "No museum data found for ID"
     },
     "indoorMap": {
