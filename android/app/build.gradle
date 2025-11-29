@@ -175,7 +175,6 @@ dependencies {
         implementation jscFlavor
     }
 
-    // Google Play Services Maps - explicit version for stability
     implementation("com.google.android.gms:play-services-maps:18.2.0")
 }
 repositories {

@@ -29,7 +29,6 @@ export default function StreetMap() {
     const [isNavigating, setIsNavigating] = useState(false);
 
     const mapRef = useRef<MapView>(null);
-    const markersReadyRef = useRef(false);
     const isProcessingRef = useRef(false);
     const blockMapMutationsRef = useRef(false);
 
@@ -124,30 +123,12 @@ export default function StreetMap() {
                 }
             );
         }
-
         watchLocation();
 
         return () => {
             subscription?.remove();
         };
     }, []);
-
-    useEffect(() => {
-        setIsNavigating(false);
-        markersReadyRef.current = false;
-        isProcessingRef.current = false;
-        blockMapMutationsRef.current = false;
-    }, []);
-
-    useEffect(() => {
-        if (museumData.length > 0 && !markersReadyRef.current) {
-            const timer = setTimeout(() => {
-                markersReadyRef.current = true;
-            }, 1500);
-
-            return () => clearTimeout(timer);
-        }
-    }, [museumData]);
 
     return (
         <SafeAreaView style={streetMapStyle(theme).container}>
@@ -194,7 +175,7 @@ export default function StreetMap() {
                         >
                             <MyMarker
                                 museum={museum}
-                                onPress={() => handleMarkerPress(museum, isProcessingRef, blockMapMutationsRef, isNavigating, markersReadyRef, setIsNavigating, router, MUSEUM_KEY)}
+                                onPress={() => handleMarkerPress(museum, isProcessingRef, blockMapMutationsRef, isNavigating, setIsNavigating, router, MUSEUM_KEY)}
                             />
                         </View>
                     );

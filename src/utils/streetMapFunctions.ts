@@ -86,7 +86,6 @@ export const handleMarkerPress = async (
     isProcessingRef: React.MutableRefObject<boolean>,
     blockMapMutationsRef: React.MutableRefObject<boolean>,
     isNavigating: boolean,
-    markersReadyRef: React.MutableRefObject<boolean>,
     setIsNavigating: Function,
     router: any,
     MUSEUM_KEY: string
@@ -96,7 +95,7 @@ export const handleMarkerPress = async (
     isProcessingRef.current = true;
     blockMapMutationsRef.current = true;
 
-    if (isNavigating || !markersReadyRef.current) {
+    if (isNavigating) {
         isProcessingRef.current = false;
         blockMapMutationsRef.current = false;
         return;
