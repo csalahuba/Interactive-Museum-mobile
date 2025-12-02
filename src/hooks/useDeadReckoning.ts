@@ -170,7 +170,7 @@ export function useDeadReckoning(initialPos: { x: number, y: number } | null, ro
 
             magnetHeading.current = angle;
 
-            if (!isHeadingInitialized.current && normG > 0) { // Ensure gravity is somewhat initialized
+            if (!isHeadingInitialized.current && normG > 0) {
                 integratedHeading.current = angle;
                 setHeading(angle);
                 isHeadingInitialized.current = true;

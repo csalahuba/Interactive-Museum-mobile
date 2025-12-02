@@ -1,21 +1,25 @@
 import React from "react";
-import { Image, View } from "tamagui";
+import { Image, TouchableOpacity } from "react-native";
 import streetMapStyle from "../designs/styles/streetMapStyle";
 import { useTheme } from "../providers/ThemeProvider";
 
 type MyMarkerProps = {
-    museum: any
+    museum: any;
+    onPress: () => void;
 };
 
-const MyMarker: React.FC<MyMarkerProps> = ({ museum }) => {
+const MyMarker: React.FC<MyMarkerProps> = ({ museum, onPress }) => {
     const { theme } = useTheme();
     return (
-        <View style={streetMapStyle(theme).markerBubble}>
+        <TouchableOpacity
+            onPress={onPress}
+            style={streetMapStyle(theme).markerBubble}
+        >
             <Image
                 source={{ uri: `data:image/jpeg;base64,${museum.museumImages}` }}
                 style={streetMapStyle(theme).markerImage}
             />
-        </View>
+        </TouchableOpacity>
     );
 };
 

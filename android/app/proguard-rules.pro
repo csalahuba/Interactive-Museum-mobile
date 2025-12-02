@@ -12,3 +12,9 @@
 -keep class com.facebook.react.turbomodule.** { *; }
 
 # Add any project specific keep options here:
+
+# Google Maps / Play Services keep rules to avoid stripping critical classes
+-keep class com.google.android.gms.maps.** { *; }
+-keep class com.google.maps.api.android.** { *; }
+# If Places SDK is in use, keep its classes as well
+-keep class com.google.android.libraries.places.** { *; }

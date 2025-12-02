@@ -1,6 +1,6 @@
 import { Theme } from "@/src/providers/ThemeProvider";
 
-const streetMapStyle = (theme: Theme): any => {
+const streetMapStyle = (theme: Theme, p?: { x: number, y: number }): any => {
     return {
         container: {
             flex: 1,
@@ -9,6 +9,19 @@ const streetMapStyle = (theme: Theme): any => {
         mapContainer: {
             flex: 1
         },
+        overlayView: {
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            pointerEvents: 'box-none'
+        },
+        markerView: {
+            position: 'absolute',
+            left: p !== undefined ? p.x - 30 : 0,
+            top: p !== undefined ? p.y - 30 : 0,
+        },
         markerBubble: {
             width: 35,
             height: 35,
@@ -16,13 +29,15 @@ const streetMapStyle = (theme: Theme): any => {
             backgroundColor: theme.tab_active.val,
             justifyContent: 'center',
             alignItems: 'center',
-            elevation: 4
+            elevation: 4,
+            overflow: 'hidden',
+            borderWidth: 2,
+            borderColor: theme.tab_active.val
         },
         markerImage: {
-            width: 30,
-            height: 30,
-            borderRadius: 22,
-            resizeMode: 'cover',
+            width: '100%',
+            height: '100%',
+            resizeMode: 'cover'
         },
         nextButton: {
             position: 'absolute',
