@@ -1,7 +1,7 @@
 /* eslint-disable react-native/no-inline-styles */
 import { getEvaluatedArtifacts } from '@/src/api/services/artifactService';
 import { getQuestions } from '@/src/api/services/questionsService';
-import { ArtifactProjectionDtoIn, LabelType, QuestionaireDto } from '@/src/api/types';
+import { ArtifactValuationDtoIn, LabelType, QuestionaireDto } from '@/src/api/types';
 import MyButton from '@/src/components/MyButton';
 import MyText from '@/src/components/MyText';
 import questionnaireStyle from '@/src/designs/styles/questionnaireStyle';
@@ -148,7 +148,7 @@ export default function Questionnaire() {
                 return;
             }
 
-            const payload: ArtifactProjectionDtoIn = {
+            const payload: ArtifactValuationDtoIn = {
                 museumId,
                 labels,
             };
@@ -219,13 +219,13 @@ export default function Questionnaire() {
                 >
                     <View style={{ flex: 1, alignItems: 'flex-start' }}>
                         {!isFirstGroup && (
-                            <MyButton title="Back" onPress={handleBack} style={[styles.button, { width: 120 }]} />
+                            <MyButton title={t('questionnaire.Back')} onPress={handleBack} style={[styles.button, { width: 120 }]} />
                         )}
                     </View>
 
                     <View style={{ flex: 1, alignItems: 'flex-end' }}>
                         <MyButton
-                            title={isLastGroup ? 'Finish' : 'Next'}
+                            title={isLastGroup ? t('questionnaire.Finish') : t('questionnaire.Next')}
                             onPress={handleNext}
                             style={[styles.button, { width: 120 }]}
                         />

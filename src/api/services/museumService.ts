@@ -1,7 +1,7 @@
 import apiClient from '../client';
 import ENDPOINTS from '../endpoint';
 import errorHandler from '../errorHandler';
-import { MuseumDto } from '../types';
+import { MuseumDto, MuseumProjectionDto } from '../types';
 
 export const getMuseums = (museumId?: number) => {
     return apiClient.get<MuseumDto[]>(ENDPOINTS.museum, {
@@ -15,7 +15,7 @@ export const getMuseums = (museumId?: number) => {
 };
 
 export const getMuseumProjections = (museumId?: number, museumName?: string, latitudeMin?: number, longitudeMin?: number, latitudeMax?: number, longitudeMax?: number) => {
-    return apiClient.get(ENDPOINTS.museumProjection, {
+    return apiClient.get<MuseumProjectionDto[]>(ENDPOINTS.museumProjection, {
         params: { id: museumId, museumName: museumName, latitudeMin: latitudeMin, longitudeMin: longitudeMin, latitudeMax: latitudeMax, longitudeMax: longitudeMax }
     })
         .then((response) => response.data)

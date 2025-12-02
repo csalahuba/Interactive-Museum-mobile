@@ -14,18 +14,22 @@
         "Themes": "Teme:",
         "Light": "Luminos",
         "Dark": "Întunecat",
-        "System": "Sistem"
+        "System": "Sistem",
+        "LangDetectFail": "Detectarea limbii a eșuat"
     },
     "artifactList": {
         "Search": "Caută",
-        "Floor": "Etaj:",
+        "Floor": "Etaj:  ",
         "AllFloors": "Toate Etaje",
-        "Floors": "Etaj"
+        "Floors": "Etaj",
+        "CantLoadMuseum": "Nu se poate încărca muzeul",
+        "CantLoadArtifacts": "Nu se pot încărca artefactele"
     },
     "defaultDetails": {
         "DefaultDetails": "Detalii",
         "Less": "Mai puţin",
-        "More": "Mai mult"
+        "More": "Mai mult",
+        "CantLoadArtifacts": "Nu se pot încărca artefactele"
     },
     "tabs": {
         "Default": "Bază",
@@ -59,18 +63,19 @@
     "questionnaire": {
         "Questionnaire": "Chestionar",
         "Back": "Înapoi",
-        "Next": "Înainte",
+        "Next": "Următorul",
+        "Finish": "Finalizare",
         "NoQuestionsAvailable": "Nicio întrebare disponibilă",
         "NoMuseumIDAvailable": "Nu este disponibil niciun ID de muzeu",
         "LoadingMuseumID...": "Se încarcă ID-ul muzeului...",
         "PleaseAnswerAllQuestions": "Vă rugăm să răspundeți la toate întrebările",
         "NoSelectedMuseum": "Niciun muzeu selectat",
-        "CantLoadMuseum!": "Nu se poate încărca muzeul!",
-        "CantLoadQuestions!": "Nu se pot încărca întrebările!",
+        "CantLoadMuseum": "Nu se poate încărca muzeul",
+        "CantLoadQuestions": "Nu se pot încărca întrebările",
         "MissingMuseumID": "Lipsește ID-ul muzeului",
-        "EvaluatingYourAnswers": "Evaluarea răspunsurilor dvs....",
-        "FailedToEvaluateArtifacts!": "Nu s-au putut evalua artefactele!",
-        "NoMuseumDataFoundForID": "Nu s-au găsit date despre muzeu pentru ID-ul"
+        "EvaluatingYourAnswers": "Evaluarea răspunsurilor dvs.",
+        "FailedToEvaluateArtifacts": "Nu s-au putut evalua artefactele",
+        "NoMuseumDataFoundForID": "Nu s-au găsit date despre muzeu pentru ID"
     },
     "indoorMap": {
         "IndoorMap": "Hartă de interior",

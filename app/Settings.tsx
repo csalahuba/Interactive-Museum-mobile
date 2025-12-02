@@ -6,6 +6,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import Toast from 'react-native-simple-toast';
 import { View } from 'tamagui';
 import i18n from '../src/i18n/Translation';
 
@@ -25,8 +26,8 @@ export default function Settings() {
                     setLang(lang);
                 }
             })
-            .catch((e) => {
-                console.error('Language detection failed:', e);
+            .catch(() => {
+                Toast.show(t('settings.LangDetectFail'), Toast.LONG);
             });
     }, []);
 
